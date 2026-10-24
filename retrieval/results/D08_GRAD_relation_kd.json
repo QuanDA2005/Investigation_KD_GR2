@@ -1,0 +1,43 @@
+{
+  "method": "relation_kd",
+  "checkpoint": "results/W2_relation_kd20/student",
+  "teacher": "sentence-transformers/all-mpnet-base-v2",
+  "batch": 4,
+  "seed": 42,
+  "fit_pairs": 640,
+  "sample_pair_ids": [
+    [
+      "1214",
+      "14407673"
+    ],
+    [
+      "1038",
+      "16287725"
+    ],
+    [
+      "277",
+      "14376683"
+    ],
+    [
+      "221",
+      "19205437"
+    ]
+  ],
+  "loss_supervised": 0.0022758832201361656,
+  "loss_kd": 0.027076762169599533,
+  "lambda": 0.5,
+  "loss_total": 0.015814263373613358,
+  "supervised_gradient_norm": 0.0679711289235826,
+  "weighted_kd_gradient_norm": 0.37582449433518544,
+  "kd_to_supervised_gradient_norm_ratio": 5.529178348026423,
+  "gradient_cosine": -0.6149976976583273,
+  "parameter_group_metrics": {
+    "base_encoder": {
+      "supervised_grad_norm": 0.0679711289235826,
+      "weighted_kd_grad_norm": 0.37582449433518544,
+      "kd_to_supervised_grad_norm_ratio": 5.529178348026423,
+      "gradient_cosine": -0.6149976976583273
+    }
+  },
+  "note": "Diagnostic of one fixed FIT batch at one checkpoint; no parameter updates. Ratios are not statistical evidence or direct retrieval gains."
+}

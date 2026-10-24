@@ -1,0 +1,101 @@
+{
+  "source": {
+    "sft": "results/D07_sft20_projected/student",
+    "kd": "results/W2_output_mse20/student",
+    "dev_subset": "train hash dev",
+    "sft_errors": "results/D07_sft20_error_cases.json",
+    "kd_errors": "results/W2_kd20_error_cases.json"
+  },
+  "weights": {
+    "shared_tensors": 104,
+    "changed_tensors": 102,
+    "only_sft": [],
+    "only_kd": [],
+    "max_abs_weight_difference": 0.00019843876361846924,
+    "weight_rmse": 4.189602244512671e-07,
+    "largest_parameter_differences": [
+      {
+        "name": "0.model.embeddings.word_embeddings.weight",
+        "max_abs_diff": 0.00019843876361846924
+      },
+      {
+        "name": "kd_projection.linear.weight",
+        "max_abs_diff": 4.1287392377853394e-05
+      },
+      {
+        "name": "0.model.encoder.layer.5.output.LayerNorm.bias",
+        "max_abs_diff": 4.071369767189026e-05
+      },
+      {
+        "name": "0.model.encoder.layer.5.output.dense.weight",
+        "max_abs_diff": 4.044175148010254e-05
+      },
+      {
+        "name": "0.model.encoder.layer.5.attention.output.dense.weight",
+        "max_abs_diff": 4.019588232040405e-05
+      },
+      {
+        "name": "0.model.encoder.layer.4.intermediate.dense.weight",
+        "max_abs_diff": 4.011578857898712e-05
+      },
+      {
+        "name": "0.model.encoder.layer.5.intermediate.dense.weight",
+        "max_abs_diff": 4.0084123611450195e-05
+      },
+      {
+        "name": "0.model.encoder.layer.3.output.dense.weight",
+        "max_abs_diff": 3.991276025772095e-05
+      },
+      {
+        "name": "0.model.encoder.layer.3.intermediate.dense.weight",
+        "max_abs_diff": 3.98978590965271e-05
+      },
+      {
+        "name": "0.model.encoder.layer.5.attention.self.value.weight",
+        "max_abs_diff": 3.986433148384094e-05
+      },
+      {
+        "name": "0.model.encoder.layer.4.attention.self.value.weight",
+        "max_abs_diff": 3.9773061871528625e-05
+      },
+      {
+        "name": "0.model.encoder.layer.4.output.dense.weight",
+        "max_abs_diff": 3.934185951948166e-05
+      }
+    ]
+  },
+  "query_embeddings": {
+    "shape": [
+      12,
+      768
+    ],
+    "max_abs": 7.434934377670288e-05,
+    "rmse": 1.7129500894118505e-05,
+    "mean_cosine_between_versions": 0.9999999403953552
+  },
+  "document_embeddings": {
+    "shape": [
+      64,
+      768
+    ],
+    "max_abs": 0.00011608749628067017,
+    "rmse": 2.5187832434018e-05,
+    "mean_cosine_between_versions": 0.9999997615814209
+  },
+  "sample_scores": {
+    "n_queries": 12,
+    "n_docs": 64,
+    "max_abs_difference": 0.00019213557243347168,
+    "rmse": 5.824426261824556e-05,
+    "changed_top10_order_queries": 0
+  },
+  "full_dev_rankings": {
+    "available": true,
+    "warnings": [],
+    "paired_queries": 169,
+    "changed_top10_order": 2,
+    "changed_top10_membership": 0,
+    "changed_ndcg10": 0
+  },
+  "interpretation_note": "Same nDCG does not imply identical weights, embeddings, scores, or rankings. Diagnostic samples are NOT a new benchmark."
+}

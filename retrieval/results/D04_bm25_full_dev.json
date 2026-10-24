@@ -1,0 +1,11 @@
+{
+  "model": "BM25Okapi (rank-bm25, regex lowercased tokenizer)",
+  "split": "train",
+  "subset": "dev",
+  "ndcg@10": 0.6708927085509969,
+  "recall@10": 0.8096646942800788,
+  "n_queries": 169,
+  "n_documents": 5183,
+  "elapsed_seconds_corpus_and_queries": 2.4299559000646695,
+  "note": "Baseline prototype tokenizer; NOT production BM25 with stemmer/preprocessing"
+}

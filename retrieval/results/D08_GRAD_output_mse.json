@@ -1,0 +1,49 @@
+{
+  "method": "output_mse",
+  "checkpoint": "results/W2_output_mse20/student",
+  "teacher": "sentence-transformers/all-mpnet-base-v2",
+  "batch": 4,
+  "seed": 42,
+  "fit_pairs": 640,
+  "sample_pair_ids": [
+    [
+      "1214",
+      "14407673"
+    ],
+    [
+      "1038",
+      "16287725"
+    ],
+    [
+      "277",
+      "14376683"
+    ],
+    [
+      "221",
+      "19205437"
+    ]
+  ],
+  "loss_supervised": 0.0014870291342958808,
+  "loss_kd": 0.0026185347232967615,
+  "lambda": 0.5,
+  "loss_total": 0.0027962964959442616,
+  "supervised_gradient_norm": 0.0514373401815307,
+  "weighted_kd_gradient_norm": 0.0016535164980347452,
+  "kd_to_supervised_gradient_norm_ratio": 0.03214622863855748,
+  "gradient_cosine": 0.06808951505584714,
+  "parameter_group_metrics": {
+    "base_encoder": {
+      "supervised_grad_norm": 0.05022109642191269,
+      "weighted_kd_grad_norm": 0.0015092013679496737,
+      "kd_to_supervised_grad_norm_ratio": 0.030051143353596165,
+      "gradient_cosine": 0.07538786703739354
+    },
+    "projection_head": {
+      "supervised_grad_norm": 0.011119417211862367,
+      "weighted_kd_grad_norm": 0.0006755945827579744,
+      "kd_to_supervised_grad_norm_ratio": 0.060758092792600644,
+      "gradient_cosine": 0.010283765263015127
+    }
+  },
+  "note": "Diagnostic of one fixed FIT batch at one checkpoint; no parameter updates. Ratios are not statistical evidence or direct retrieval gains."
+}

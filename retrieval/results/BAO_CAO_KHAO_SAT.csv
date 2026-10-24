@@ -1,0 +1,4 @@
+﻿phase,model,split,subset,n_queries,ndcg@10,recall@10,model_params,cpu_p50_ms,cpu_p95_ms
+Frozen pretrained,sentence-transformers/all-mpnet-base-v2,train,dev,169,0.6699786811750602,0.8106508875739645,109486464,35.69170000264421,39.55839998088777
+Frozen pretrained,sentence-transformers/all-MiniLM-L6-v2,train,dev,169,0.6533542019089418,0.7958579881656804,22713216,7.59694998851046,10.134904982987791
+Đối chứng BM25,"BM25Okapi (rank-bm25, regex lowercased tokenizer)",train,dev,169,0.6708927085509969,0.8096646942800788,,,

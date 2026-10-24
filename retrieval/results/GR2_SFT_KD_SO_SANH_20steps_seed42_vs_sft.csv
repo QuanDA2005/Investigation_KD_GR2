@@ -1,0 +1,4 @@
+﻿kd,matched_sft,n_queries,mean_delta_ndcg10_kd_minus_sft,bootstrap95_low,bootstrap95_high,n_kd_better,n_kd_worse,n_equal
+results\W2_score_kd20\student,results\D07_sft20\student,169,-0.01079902438950615,-0.023569525818439015,0.0009248554157975495,11,18,140
+results\W2_relation_kd20\student,results\D07_sft20\student,169,0.0003561099921368358,-0.0013329054382963741,0.0024675363161235364,4,3,162
+results\W2_output_mse20\student,results\D07_sft20_projected\student,169,0.0,0.0,0.0,0,0,169

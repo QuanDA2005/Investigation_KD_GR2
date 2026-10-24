@@ -1,0 +1,40 @@
+[
+  {
+    "ndcg@10": 0.785402395702674,
+    "recall@10": 1.0,
+    "n_queries": 3,
+    "model": "sentence-transformers/all-mpnet-base-v2",
+    "split": "train",
+    "subset": "dev",
+    "n_docs": 5183,
+    "model_params": 109486464,
+    "embedding_dim": 768,
+    "runtime_device": "cuda",
+    "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+    "cpu_p50_ms": 35.869100014679134,
+    "cpu_p95_ms": 37.436990009155124,
+    "gpu_or_cpu_query_seconds": 0.01644460007082671,
+    "corpus_embed_seconds_this_run": 66.43131290003657,
+    "model_max_seq_length": 384,
+    "note": "CPU times on THIS computer; not portable or on-device evidence. Model params != model file MiB."
+  },
+  {
+    "ndcg@10": 1.0,
+    "recall@10": 1.0,
+    "n_queries": 3,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "split": "train",
+    "subset": "dev",
+    "n_docs": 5183,
+    "model_params": 22713216,
+    "embedding_dim": 384,
+    "runtime_device": "cuda",
+    "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+    "cpu_p50_ms": 8.109300048090518,
+    "cpu_p95_ms": 8.288579946383834,
+    "gpu_or_cpu_query_seconds": 0.008662500069476664,
+    "corpus_embed_seconds_this_run": 9.19966879999265,
+    "model_max_seq_length": 256,
+    "note": "CPU times on THIS computer; not portable or on-device evidence. Model params != model file MiB."
+  }
+]

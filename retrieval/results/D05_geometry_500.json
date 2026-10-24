@@ -1,0 +1,12 @@
+{
+  "n_texts": 169,
+  "split": "train-query-hash-dev",
+  "models": [
+    "sentence-transformers/all-mpnet-base-v2",
+    "sentence-transformers/all-MiniLM-L6-v2"
+  ],
+  "cross_space_linear_CKA": 0.8394560813903809,
+  "relational_cosine_MSE": 0.005542288534343243,
+  "pairwise_similarity_rank_spearman": 0.7390810986467764,
+  "note": "Exploratory geometry comparison; CKA does not imply causal task benefit. Cannot claim a gap without nearest prior works."
+}

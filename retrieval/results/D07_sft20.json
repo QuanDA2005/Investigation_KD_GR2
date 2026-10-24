@@ -1,0 +1,40 @@
+[
+  {
+    "ndcg@10": 0.6535335794963636,
+    "recall@10": 0.7840236686390533,
+    "n_queries": 169,
+    "model": "results\\D07_sft20\\student",
+    "split": "train",
+    "subset": "dev",
+    "n_docs": 5183,
+    "model_params": 22713216,
+    "embedding_dim": 384,
+    "runtime_device": "cuda",
+    "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+    "cpu_p50_ms": 7.0884000160731375,
+    "cpu_p95_ms": 8.498555002734065,
+    "gpu_or_cpu_query_seconds": 0.18647720001172274,
+    "corpus_embed_seconds_this_run": 9.420878399978392,
+    "model_max_seq_length": 256,
+    "note": "CPU times on THIS computer; not portable or on-device evidence. Model params != model file MiB."
+  },
+  {
+    "ndcg@10": 0.627376486618432,
+    "recall@10": 0.7928994082840237,
+    "n_queries": 169,
+    "model": "results\\D07_sft20_projected\\student",
+    "split": "train",
+    "subset": "dev",
+    "n_docs": 5183,
+    "model_params": 23008128,
+    "embedding_dim": 768,
+    "runtime_device": "cuda",
+    "cpu": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+    "cpu_p50_ms": 8.997550001367927,
+    "cpu_p95_ms": 10.601915029110385,
+    "gpu_or_cpu_query_seconds": 0.14082800003234297,
+    "corpus_embed_seconds_this_run": 9.437570499954745,
+    "model_max_seq_length": 256,
+    "note": "CPU times on THIS computer; not portable or on-device evidence. Model params != model file MiB."
+  }
+]

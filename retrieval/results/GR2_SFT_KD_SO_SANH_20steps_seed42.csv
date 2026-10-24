@@ -1,0 +1,9 @@
+﻿model_label,model,role,n_queries,n_docs,ndcg@10,recall@10,delta_ndcg_vs_frozen_student,embedding_dim,model_params,cpu_p50_ms,train_steps,train_seed,train_method,projection_head,train_time_seconds,source_json
+Teacher MPNet (pretrained),sentence-transformers/all-mpnet-base-v2,teacher_frozen,169,5183,0.6699786811750602,0.8106508875739645,0.01662447926611843,768,109486464,35.69170000264421,,,,,,results\D03_frozen_full_dev.json
+Student MiniLM (pretrained),sentence-transformers/all-MiniLM-L6-v2,student_frozen,169,5183,0.6533542019089418,0.7958579881656804,0.0,384,22713216,7.59694998851046,,,,,,results\D03_frozen_full_dev.json
+"BM25Okapi (rank-bm25, regex lowercased tokenizer)","BM25Okapi (rank-bm25, regex lowercased tokenizer)",lexical_baseline,169,5183,0.6708927085509969,0.8096646942800788,0.01753850664205514,,,,,,,,,results\D04_bm25_full_dev.json
+SFT,results\D07_sft20\student,sft,169,5183,0.6535335794963636,0.7840236686390533,0.00017937758742181398,384,22713216,7.0884000160731375,20,42,sft,False,1.6622205999447033,results\D07_sft20.json
+SFT + projection,results\D07_sft20_projected\student,sft_projection,169,5183,0.627376486618432,0.7928994082840237,-0.02597771529050974,768,23008128,8.997550001367927,20,42,sft,True,1.6763533999910578,results\D07_sft20.json
+score_kd,results\W2_score_kd20\student,kd,169,5183,0.6427345551068575,0.7928994082840237,-0.01061964680208427,384,22713216,7.1438500308431685,20,42,score_kd,False,3.0360771999694407,results\W2_kd20.json
+relation_kd,results\W2_relation_kd20\student,kd,169,5183,0.6538896894885007,0.7840236686390533,0.000535487579558902,384,22713216,8.076500031165779,20,42,relation_kd,False,2.9556830999208614,results\W2_kd20.json
+output_mse,results\W2_output_mse20\student,kd,169,5183,0.627376486618432,0.7928994082840237,-0.02597771529050974,768,23008128,7.781900058034807,20,42,output_mse,False,2.9849544999888167,results\W2_kd20.json
