@@ -1,0 +1,95 @@
+{
+  "key": {
+    "data": {
+      "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+      "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+      "qrels/train.tsv": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d"
+    },
+    "cache_sha256": "494905bcb1a0c3cc9f250db5608a667b5c22b1aabcbbed8f8ef43e9478d0f5d7",
+    "external_sha256": null,
+    "code_sha256": {
+      "gr2_data.py": "bed6e9a2846978ca5f803c830c25fef7bab749fbea2a229a3d4496957291cbde",
+      "gr2_projection.py": "28f295a4f9a619a47a3d6fb972d1781c9610aa95c1248ebd17a8e0f6845d51cc",
+      "run_experiment.py": "28f586c62193a938af372f36fa55e93ccf8a2920c23a408e26fa256c7c49794a"
+    },
+    "widths": [
+      64,
+      128
+    ],
+    "seeds": [
+      42,
+      73,
+      101
+    ],
+    "config": {
+      "k": 10,
+      "radius": 3,
+      "top": 32,
+      "epochs": 15,
+      "batch": 16,
+      "lr": 0.001,
+      "temperature": 0.1,
+      "kd_weight": 5.0,
+      "bonus": 3.0,
+      "benchmark": 40
+    },
+    "runtime": {
+      "device": "cpu",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.14.6",
+      "numpy": "2.5.1",
+      "torch": "2.14.1+cpu",
+      "cpu_threads": 4,
+      "cuda": null,
+      "gpu": null
+    }
+  },
+  "encoder": {
+    "fingerprint": {
+      "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+      "qrels/train.tsv": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d",
+      "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313"
+    },
+    "full_width_replay": {
+      "archived_custom_dev_queries": 169,
+      "same_top10_order": 169,
+      "same_top10_set": 169
+    },
+    "kind": "archived_checkpoint_diagnostic",
+    "max_seq_length": 256,
+    "model": "GR2 historical D07_sft20 MiniLM (20 SFT updates, seed 42)",
+    "text_recipe": "title + space + abstract"
+  },
+  "counts": {
+    "64": {
+      "fit_queries": 640,
+      "eligible_pairs": 5760,
+      "pca_flips": 2311,
+      "queries_with_flip": 568,
+      "eligible_gold_inside_pairs": 72,
+      "gold_inside_pca_flips": 22,
+      "queries_with_gold_inside_flip": 13,
+      "flip_rank_overlap": 1442,
+      "relevance_flip_rank_overlap": 18,
+      "relevance_flip_residual_overlap": 20,
+      "queries_with_distinct_residual_masks": 2,
+      "queries_with_distinct_relevance_masks": 4,
+      "passes_planned_fit_gate": false
+    },
+    "128": {
+      "fit_queries": 640,
+      "eligible_pairs": 5760,
+      "pca_flips": 1748,
+      "queries_with_flip": 510,
+      "eligible_gold_inside_pairs": 72,
+      "gold_inside_pca_flips": 13,
+      "queries_with_gold_inside_flip": 8,
+      "flip_rank_overlap": 1085,
+      "relevance_flip_rank_overlap": 10,
+      "relevance_flip_residual_overlap": 10,
+      "queries_with_distinct_residual_masks": 3,
+      "queries_with_distinct_relevance_masks": 3,
+      "passes_planned_fit_gate": false
+    }
+  }
+}

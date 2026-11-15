@@ -1,0 +1,6 @@
+# Install the appropriate PyTorch wheel first (README).
+numpy>=1.26,<3
+torch>=2.7,<3
+sentence-transformers>=4.1,<6
+scikit-learn>=1.5,<2
+

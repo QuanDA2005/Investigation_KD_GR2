@@ -1,0 +1,60 @@
+{
+  "scope": "CPU inference of historical D07_sft20 MiniLM checkpoint, not the pristine pretrained MiniLM reference. Full BEIR SciFact corpus, train-fit and custom dev only. PCA fitted label-free on indexed corpus. No new model training.",
+  "documents": 5183,
+  "full_width_replay": {
+    "same_top10_order": 169,
+    "same_top10_set": 169,
+    "archived_custom_dev_queries": 169
+  },
+  "widths": {
+    "64": {
+      "fit": {
+        "query_count": 640,
+        "full_ndcg_at_10": 0.6720230214356325,
+        "compressed_ndcg_at_10": 0.5972629873019754,
+        "top10_mean_overlap": 0.675,
+        "queries_with_any_flip_or_tie": 568,
+        "adjacent_boundary_pair_flip_or_tie_count": 2311,
+        "reference_ordered_pair_count": 5760,
+        "flip_displaces_known_positive_with_unjudged": 22,
+        "flip_advances_known_positive_over_unjudged": 6
+      },
+      "dev": {
+        "query_count": 169,
+        "full_ndcg_at_10": 0.6535335794963636,
+        "compressed_ndcg_at_10": 0.5664452964072513,
+        "top10_mean_overlap": 0.6662721893491124,
+        "queries_with_any_flip_or_tie": 144,
+        "adjacent_boundary_pair_flip_or_tie_count": 572,
+        "reference_ordered_pair_count": 1521,
+        "flip_displaces_known_positive_with_unjudged": 7,
+        "flip_advances_known_positive_over_unjudged": 7
+      }
+    },
+    "128": {
+      "fit": {
+        "query_count": 640,
+        "full_ndcg_at_10": 0.6720230214356325,
+        "compressed_ndcg_at_10": 0.6488175899044412,
+        "top10_mean_overlap": 0.8256250000000002,
+        "queries_with_any_flip_or_tie": 510,
+        "adjacent_boundary_pair_flip_or_tie_count": 1748,
+        "reference_ordered_pair_count": 5760,
+        "flip_displaces_known_positive_with_unjudged": 13,
+        "flip_advances_known_positive_over_unjudged": 3
+      },
+      "dev": {
+        "query_count": 169,
+        "full_ndcg_at_10": 0.6535335794963636,
+        "compressed_ndcg_at_10": 0.6231163045019665,
+        "top10_mean_overlap": 0.8266272189349112,
+        "queries_with_any_flip_or_tie": 128,
+        "adjacent_boundary_pair_flip_or_tie_count": 399,
+        "reference_ordered_pair_count": 1521,
+        "flip_displaces_known_positive_with_unjudged": 7,
+        "flip_advances_known_positive_over_unjudged": 4
+      }
+    }
+  },
+  "elapsed_seconds_including_cpu_encoding": 543.2132542000036
+}
