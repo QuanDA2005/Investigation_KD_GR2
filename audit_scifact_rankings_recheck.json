@@ -1,0 +1,89 @@
+{
+  "scope": "GR2 custom-dev, saved top 10 per retriever; RRF constant 60; no new encoder inference",
+  "queries": 169,
+  "metrics": {
+    "MiniLM": {
+      "ndcg@10": 0.6533542019089418,
+      "recall@10": 0.7958579881656804,
+      "delta_ndcg_vs_MiniLM": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "win_tie_loss_vs_MiniLM": [
+        0,
+        169,
+        0
+      ]
+    },
+    "MPNet": {
+      "ndcg@10": 0.6699786811750601,
+      "recall@10": 0.8106508875739645,
+      "delta_ndcg_vs_MiniLM": 0.01662447926611831,
+      "paired_bootstrap_95": [
+        -0.018899852185894774,
+        0.05361485092658242
+      ],
+      "win_tie_loss_vs_MiniLM": [
+        36,
+        106,
+        27
+      ]
+    },
+    "BM25": {
+      "ndcg@10": 0.6708927085509969,
+      "recall@10": 0.8096646942800789,
+      "delta_ndcg_vs_MiniLM": 0.017538506642055047,
+      "paired_bootstrap_95": [
+        -0.03548196802941992,
+        0.07000421425537133
+      ],
+      "win_tie_loss_vs_MiniLM": [
+        41,
+        92,
+        36
+      ]
+    },
+    "RRF_MiniLM_BM25": {
+      "ndcg@10": 0.7050669151050345,
+      "recall@10": 0.854043392504931,
+      "delta_ndcg_vs_MiniLM": 0.05171271319609265,
+      "paired_bootstrap_95": [
+        0.020092098181915236,
+        0.08333729391964173
+      ],
+      "win_tie_loss_vs_MiniLM": [
+        43,
+        105,
+        21
+      ]
+    },
+    "RRF_all": {
+      "ndcg@10": 0.7204947397759576,
+      "recall@10": 0.8570019723865878,
+      "delta_ndcg_vs_MiniLM": 0.06714053786701574,
+      "paired_bootstrap_95": [
+        0.03198604743085325,
+        0.10357246208064824
+      ],
+      "win_tie_loss_vs_MiniLM": [
+        52,
+        101,
+        16
+      ]
+    }
+  },
+  "RRF_all_vs_RRF_MiniLM_BM25": {
+    "delta_ndcg": 0.015427824670923093,
+    "paired_bootstrap_95": [
+      -0.006548682057740908,
+      0.038616613228332146
+    ]
+  },
+  "candidate_coverage_queries": {
+    "MPNet_adds_missing_vs_MiniLM": 10,
+    "BM25_adds_missing_vs_MiniLM": 16,
+    "MPNet_adds_missing_vs_MiniLM_and_BM25": 4,
+    "none_of_three_retrieves_any_positive": 14
+  }
+}
