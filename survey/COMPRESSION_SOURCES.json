@@ -1,0 +1,443 @@
+{
+  "survey_cutoff": "2026-11-28",
+  "assembled": "2026-11-29",
+  "coverage": "21 PDFs with selected method reading; 3 Model2Vec source snapshots; not an exhaustive survey",
+  "records": [
+    {
+      "id": "layerdrop",
+      "url": "https://arxiv.org/pdf/1909.11556v1",
+      "status": "downloaded",
+      "pages": 15,
+      "bytes": 643102,
+      "sha256": "e18966beebdb74c3a1539e15532dfa1c38c1bdc6238d1bbac525f53afe28c6f4",
+      "local_pdf": "compression_sources/layerdrop.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "LayerDrop — tập cho mạng quen hoạt động khi thiếu tầng"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### LayerDrop — tập cho mạng quen hoạt động khi thiếu tầng\n\n[v1 PDF](https://arxiv.org/pdf/1909.11556v1), đọc §3–4. Training random bỏ cả layer theo Bernoulli, thay vì đặt từng weight về zero. Giữ task loss gốc; gradient chỉ qua các tầng được dùng ở update đó. Inference chọn một mạng nông hơn, ví dụ bỏ đều tầng, không cần gate theo input. Input/output hidden vẫn `[B,L,D]`; depth giảm từ N xuống r. Paper đã so every-other, search-on-validation và data-driven selection; hai cách cầu kỳ chỉ thêm lợi ích nhỏ trong setup đó.\n\nĐiểm cần nhớ: đây là **training để chịu được pruning**. Lấy một checkpoint chưa học LayerDrop rồi bỏ tầng là baseline khác. Search validation có chi phí và nguy cơ overfit được chính paper nêu. Không lấy FLOPs/layer count làm wall-clock. Giới hạn suy ra: drop-rate, task và recovery ảnh hưởng kết luận; chưa có lý do cho rằng mọi tầng đều hoán đổi được.\n\n**Simple English:** Randomly skip whole layers during training so a shallower subnetwork remains useful later.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v1",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "llm_pruner",
+      "url": "https://arxiv.org/pdf/2305.11627v3",
+      "status": "downloaded",
+      "pages": 20,
+      "bytes": 1598878,
+      "sha256": "8b2292dddcaa88f3801acf4d91f7aa276f2affc141215f5990a1af02984ce514",
+      "local_pdf": "compression_sources/llm_pruner.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "LLM-Pruner — bỏ các phần phụ thuộc nhau, rồi sửa phần còn lại"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### LLM-Pruner — bỏ các phần phụ thuộc nhau, rồi sửa phần còn lại\n\n[v3 PDF](https://arxiv.org/pdf/2305.11627v3), §3–4. Bước 1 dựng dependency groups: bỏ một channel có thể phải bỏ các hàng/cột liên quan trong Q/K/V, output projection, FFN và norm. Bước 2 dùng task-loss derivatives/Taylor approximations, một số variants có diagonal Fisher approximation, để chấm **cả group** rồi prune. Bước 3 LoRA recovery: `W'=W+PQ`, chỉ P/Q được cập nhật, sau đó có thể merge.\n\nĐây là thay đổi tensor weights thật, không phải chỉ mask zero rồi vẫn chạy cùng dense matrix. Importance estimation cần gradients; recovery cũng tốn training. Paper đánh giá PPL và common-sense tasks trên LLaMA/Vicuna/ChatGLM, không chỉ retrieval. Giới hạn suy ra: calibration/estimation data, approximation và pruning ratio đều ảnh hưởng; đơn vị group phải tương thích kiến trúc. “Prune rồi KD/LoRA” đã là prior, chưa phải gap.\n\n**Simple English:** Find coupled structures, remove low-importance groups, and recover quality with small trainable updates.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v3",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "sheared_llama",
+      "url": "https://arxiv.org/pdf/2310.06694v2",
+      "status": "downloaded",
+      "pages": 25,
+      "bytes": 1270497,
+      "sha256": "7f3f6fe51b8dbc816ad6ceac1eb7d707040aeed98d136d968f6b81f304f6e225",
+      "local_pdf": "compression_sources/sheared_llama.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "Sheared LLaMA — chọn trước hình dáng student, học mask rồi continued pretraining"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### Sheared LLaMA — chọn trước hình dáng student, học mask rồi continued pretraining\n\n[v2 PDF](https://arxiv.org/pdf/2310.06694v2), §2 và Algorithm 1. Chọn target depth/hidden width/head count/FFN width. Hard-concrete masks và Lagrange constraints ép mạng về đúng shape, trong khi tối ưu LM objective; sau đó giữ cấu trúc đã chọn và continued pretraining. Hidden `[B,L,D_s]` thật sự nhỏ hơn. Dynamic batch loading tăng tỷ trọng domain đang có loss cao so reference, dựa trên validation của từng domain.\n\nĐây không phải một bước prune rẻ: cả architecture search, reference losses và lượng continued pretraining phải tính vào budget. Paper đã xử lý tương tác pruning–data mixture, nên “nén xong chọn lại dữ liệu” quá rộng để là gap mới. Kết quả source LLaMA2→1.3B/2.7B là bằng chứng của pipeline toàn bộ, không thể quy hết cho mask loss.\n\n**Simple English:** Learn a subnetwork with a chosen dense shape, then spend recovery training where the pruned model needs it.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v2",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "slicegpt",
+      "url": "https://arxiv.org/pdf/2401.15024v2",
+      "status": "downloaded",
+      "pages": 22,
+      "bytes": 617778,
+      "sha256": "cd316e8a42239f34d8aabdf55fe8449cde6c0d6eb67b1dec1d891ab9bb8b385c",
+      "local_pdf": "compression_sources/slicegpt.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "SliceGPT — PCA bên trong mô hình khác PCA ở đầu ra"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### SliceGPT — PCA bên trong mô hình khác PCA ở đầu ra\n\n[v2 PDF](https://arxiv.org/pdf/2401.15024v2), §3, Theorem 1 và §3.2–3.3. Với RMSNorm và orthogonal Q, `RMSNorm(XQ)=RMSNorm(X)Q`. Hấp thụ Q/Qᵀ vào các linear weights để full-precision function giữ nguyên trước khi cắt; LayerNorm được biến đổi phù hợp. Thu activation calibration, dùng PCA theo block, bỏ các directions nhỏ và cắt hàng/cột tương ứng của weights. Mạng dense sau cắt có width nhỏ hơn.\n\nKhông có SGD bắt buộc ở single-shot stage; recovery fine-tuning là option riêng trong paper. **PCA64 hiện tại của ta chỉ tác động vector đầu ra**; nó không triển khai SliceGPT. Invariance trước truncation không chứng minh không mất chất lượng sau truncation. Phải tính residual transformations, calibration storage và runtime implementation. Đây là counterprior mạnh cho “PCA để nén model” phát biểu chung.\n\n**Simple English:** Rotate internal coordinates without changing the original function, then physically remove low-energy dimensions.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v2",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "gptq",
+      "url": "https://arxiv.org/pdf/2210.17323v2",
+      "status": "downloaded",
+      "pages": 16,
+      "bytes": 521818,
+      "sha256": "35e339171cd48bbf8dda246bd018b11aa33a5cda0c4a1587cdae574208f56396",
+      "local_pdf": "compression_sources/gptq.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "GPTQ — round rồi bù lỗi vào weights chưa round"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### GPTQ — round rồi bù lỗi vào weights chưa round\n\n[v2 PDF](https://arxiv.org/pdf/2210.17323v2), §3–4/Algorithm 1. Thu X, dùng approximate second-order structure `H≈2XXᵀ` của layer reconstruction. Quantize theo columns; bù rounding error vào phần còn lại bằng inverse-Hessian information. Lazy block updates và Cholesky formulation làm phép tính khả thi và ổn định ở model lớn. Không backprop toàn bộ LM để học một loss mới.\n\nOutput là weights codes ở precision thấp, có thể chạy với low-bit kernels; PPL/task accuracy và actual serving cost mới là tiêu chí cuối. Calibration/memory của H, group size, dampening và kernel support là các ràng buộc. Không áp nguyên code GPTQ LLaMA vào MiniLM rồi mặc định hợp lệ.\n\n**Simple English:** Quantize a block of weights and compensate its error in the weights that remain flexible.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v2",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "awq",
+      "url": "https://arxiv.org/pdf/2306.00978",
+      "status": "downloaded",
+      "pages": 15,
+      "bytes": 19804976,
+      "sha256": "6e35c8fe7af1f18a5c48dd2524629d859a2013a91d4b3666b554705287a17764",
+      "local_pdf": "compression_sources/awq.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "AWQ — bảo vệ salient channels bằng scaling"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### AWQ — bảo vệ salient channels bằng scaling\n\n[PDF snapshot](https://arxiv.org/pdf/2306.00978), §3–4. Đọc bản bytes đã hash; URL download không khóa vN, nên **chưa xác nhận revision number**. Activation magnitude chỉ ra salient channels. Thay vì giữ 1% weights FP16 làm mixed-format khó chạy, scale channels trước quantization và inverse-scale input, search α trong một family scales để giảm output error; thêm clipping. Không dùng vanilla backprop qua rounding.\n\nTinyChat là phần system để biến W4A16 thành speedup, không thể tách một bảng quality khỏi kernel. Paper đã xét calibration generalization, vì vậy “activation quan trọng hơn weight magnitude” và “nên xét data shift” đều không mới. Giá trị thực cần đo riêng prefill/decode/batch; quantization tăng arithmetic intensity trong regime memory-bound, chưa hứa tăng tốc mọi encoder workload.\n\n**Simple English:** Scale important input channels before low-bit rounding, then use a deployment implementation that benefits from the packed weights.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "snapshot_hash_pinned_revision_number_unverified",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "smoothquant",
+      "url": "https://arxiv.org/pdf/2211.10438v7",
+      "status": "downloaded",
+      "pages": 13,
+      "bytes": 5378996,
+      "sha256": "d17856490ff664a99f8d08fe76eabd83219ed048cd1bc18ce3d0571e71056ff8",
+      "local_pdf": "compression_sources/smoothquant.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "SmoothQuant — dời outliers từ activation sang weights"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### SmoothQuant — dời outliers từ activation sang weights\n\n[v7 PDF](https://arxiv.org/pdf/2211.10438v7), §3–4. `XW=(X diag(s)⁻¹)(diag(s)W)`. Calibration estimates chọn s để chia độ khó quantization giữa activation và weight; có thể fuse scaling vào adjacent operations. Mục tiêu W8A8, dùng INT8 GEMM thực sự; không phải output embedding INT8.\n\nKhác AWQ ở regime/mục tiêu chứ không chỉ tên. Scale dựa calibration; FP equivalence trước rounding không đảm bảo equality sau rounding. Có thể giảm memory/latency nhưng phải kiểm đúng kernels, layer patterns và rounding scheme. Đây là baseline bắt buộc khi muốn nói “outlier-aware quantization”.\n\n**Simple English:** Smooth activation outliers with an equivalent rescaling so both inputs and weights can use efficient INT8 computation.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v7",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "spinquant",
+      "url": "https://arxiv.org/pdf/2405.16406v3",
+      "status": "downloaded",
+      "pages": 23,
+      "bytes": 10475821,
+      "sha256": "8628e28765120283f462f305952b861e01ffcfb04c1a5cb0a543570c99eb8fda",
+      "local_pdf": "compression_sources/spinquant.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "SpinQuant — học phép xoay phù hợp quantization"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### SpinQuant — học phép xoay phù hợp quantization\n\n[v3 PDF](https://arxiv.org/pdf/2405.16406v3), §2–3. Random rotations giảm outliers nhưng quality variance lớn. Optimize mergeable orthogonal rotations R1/R2 với calibration task loss của **quantized** network, Cayley SGD giữ orthogonality. R3/R4 dùng online Hadamard cho các vị trí không absorb được; weights backbone cố định trong rotation learning.\n\nĐây là gradient optimization của rotations; không gọi mọi PTQ là “không học gì”. Full-precision invariance không chứng minh low-bit invariance; đó là lý do chọn rotation. Kết quả nhiều trials đã cho thấy seed/rotation cần controls. Online transforms có runtime cost dù nhỏ trong setup paper. Không gán lợi ích toàn bộ cho một regularizer.\n\n**Simple English:** Learn a rotation that makes the quantized network work well; keep track of which rotations can be fused and which run online.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v3",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "svdllm",
+      "url": "https://arxiv.org/pdf/2403.07378v3",
+      "status": "downloaded",
+      "pages": 16,
+      "bytes": 806868,
+      "sha256": "fafcf952fccfc00d38c72724b6d2a2e31d0eed6328a784d89f2b782b37cca0ff",
+      "local_pdf": "compression_sources/svdllm.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "SVD-LLM — giảm rank theo lỗi activation, không chỉ theo weights"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### SVD-LLM — giảm rank theo lỗi activation, không chỉ theo weights\n\n[v3 PDF](https://arxiv.org/pdf/2403.07378v3), §3, Figure 1, Theorem 3.2/Corollary 3.3. `W[m,n]`, calibration `X[n,T]`. Cholesky `XXᵀ=SSᵀ`; SVD trên `WS=UΣVᵀ`; giữ r singular values rồi `W_r=U_rΣ_rV_rᵀS⁻¹`. Trong điều kiện whitening, Frobenius reconstruction error gắn trực tiếp với discarded singular values. Layerwise closed-form update giảm lỗi lan truyền khi compress mạnh.\n\nĐây là calibration/linear algebra, không phải distill logits, và **LoRA recovery không đồng nghĩa low-rank compression**: LoRA thường thêm update vào W đầy đủ. Factorization chỉ giảm parameters nếu `r(m+n)<mn`. Hai GEMMs có overhead; ít parameters chưa chắc nhanh hơn. Giới hạn suy ra: finite calibration, conditioning của covariance, rank allocation và downstream shift; theorem local không bảo đảm accuracy end task.\n\n**Simple English:** Whiten the input statistics, truncate the weight factors, and correct later layers using the compressed inputs.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v3",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "jasper_flash",
+      "url": "https://aclanthology.org/2026.emnlp-main.1125.pdf",
+      "status": "downloaded",
+      "pages": 24,
+      "bytes": 596295,
+      "sha256": "bb40106069c9de27e29cadd1ef356edff8d3bc4578685c1bb3a45271ee496107",
+      "local_pdf": "compression_sources/jasper_flash.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "Jasper-Flash — nén chuỗi token trước attention, rồi học thích nghi"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### Jasper-Flash — nén chuỗi token trước attention, rồi học thích nghi\n\n[EMNLP 2026 PDF](https://aclanthology.org/2026.emnlp-main.1125.pdf), §2–4. Hai normalized teacher vectors 1024D ghép thành normalized 2048D target; cosine của target bằng mean teacher cosines. Qwen3-Embedding-0.6B student đổi sang mean pooling và head 1024→2048. Sau embedding: SwiGLU token-wise giữ `[B,L,1024]`, AdaptiveAvgPool1d giảm L; threshold80 giữ nguyên câu ngắn, câu dài dùng `L'=80+(L−80)ρ`.\n\nCurriculum: học semantic target → fixed compression → random compression ratio với cosine và batch Gram-MSE → retrieval adaptation InfoNCE hard negatives + cosine + KL. Student/compressor/head học; teacher target cố định. Đây là **token/computation compression**, không chỉ vector/index compression. Dữ liệu 12M bilingual rồi 2.5M retrieval instances; không thể quy toàn bộ gain cho average pooling.\n\nPaper báo English MTEB Mean(Task)74.75 ởρ=.5, 74.22 ởρ=.1; đây là aggregate nhiều task, không accuracy. Effectiveness max length1030, latency còn khảo sát2048 trên RTX4090; không trộn settings để claim quality ở2048. Paper đã nêu signal dilution và có stage/single-teacher ablations. Gap “pooling mất nghĩa” chỉ mở sau khi tìm failure thật hơn controls của họ.\n\n**Simple English:** Pool long token sequences before expensive attention, and train progressively so the shorter sequence retains useful meaning.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "clc",
+      "url": "https://aclanthology.org/2026.findings-emnlp.158.pdf",
+      "status": "downloaded",
+      "pages": 26,
+      "bytes": 1324664,
+      "sha256": "b4fa09194424971b70713539c297c3cc69405782e8f10fcd62c76ade611e9f8b",
+      "local_pdf": "compression_sources/clc.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "CLC — lab sửa rounding trong chính lưới integer"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### CLC — lab sửa rounding trong chính lưới integer\n\n[Published Findings EMNLP 2026 PDF](https://aclanthology.org/2026.findings-emnlp.158.pdf), §3, Eq.3–6, Theorem 1/Corollary 1. Tên tác giả theo PDF có **Hoang Thai Dinh**; không tự đổi theo metadata khác. Sau base quantizer, `e=Wq−W`, empirical activation mean μ tạo output shift `b=μᵀe`. Greedy đổi một số codes sang adjacent level `Δij=−sign(eij)sj`; chỉ nhận aggregate correction giảm mean-shift và giữ no-flip option, dưới budget.\n\nKhông train student bằng KD; đây là discrete post-quantization correction, architecture/kernels không đổi. Bound cho tổng layer MSE có phần mean gain và variance cost, **có assumptions và budget condition**; giảm first moment một mình không đảm bảo MSE hay task accuracy. Nearest counterprior của mọi ý tưởng “chỉ sửa những rounding errors quan trọng”. Khả năng tái lập cần calibration statistics, base quantizer và integer-grid constraints giống paper.\n\n**Simple English:** Revise a limited number of rounding decisions to reduce mean output drift while controlling the variance cost.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "pabee",
+      "url": "https://arxiv.org/pdf/2006.04152",
+      "status": "downloaded",
+      "pages": 14,
+      "bytes": 867655,
+      "sha256": "bfd1c4c3a451ec1cb4b3ba23ca85fd86241f977462ca506e996091131ee6aad5",
+      "local_pdf": "compression_sources/pabee.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "PABEE — dừng khi dự đoán ổn định qua nhiều tầng"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### PABEE — dừng khi dự đoán ổn định qua nhiều tầng\n\n[PDF snapshot](https://arxiv.org/pdf/2006.04152), §3. Mỗi tầng có classifier/regressor. Training heads/backbone bằng supervised objectives; inference đếm số lần liên tiếp argmax không đổi (classification), hoặc prediction change dưới threshold (regression). Đủ patience thì exit. Shapes logits mỗi tầng `[B,C]`, chỉ chạy đến layer được chọn.\n\nStability không đồng nghĩa correctness; thêm heads/gating có overhead, batch có thể phải đợi samples khó. Đây là prior nonretrieval rất trực tiếp. URL lưu chưa pin revision number; không gắn latest version tùy ý. Không suy từ confidence thấp/cao một tầng ra exit đáng tin.\n\n**Simple English:** Stop when several consecutive layer predictions agree, rather than trusting one layer's confidence alone.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "snapshot_hash_pinned_revision_number_unverified",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "octopus",
+      "url": "https://aclanthology.org/2026.acl-long.1631.pdf",
+      "status": "downloaded",
+      "pages": 13,
+      "bytes": 1109075,
+      "sha256": "ffc535860f41e60f418c531a42b8cf7987fedf492cfc967877078e9d228dab62",
+      "local_pdf": "compression_sources/octopus.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "OCTOPUS — giữ KV states hữu ích trong cache có giới hạn"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### OCTOPUS — giữ KV states hữu ích trong cache có giới hạn\n\n[ACL 2026 PDF](https://aclanthology.org/2026.acl-long.1631.pdf), §3–4 và budget mechanism. Backbone frozen; train tiny MLP gates per token/KV head. Gated softmax thêm `log(g_i)` vào attention logits. Stage1 attention-output matching + sparsity/entropy gate penalty; stage2 LM loss + same penalty. Inference lưu K/V/g, giữ sink/recent slots và top utility trong ngân sách B. Cache `[layers,B,heads,d_head]` bounded theo history length.\n\nĐây là compression của **runtime state**, không làm backbone weights nhỏ hơn; gate còn thêm parameters. Những KV đã evict không tự khôi phục được. Paper so reasoning tasks dưới memory constraints; hơn full-cache teacher trên một task không có nghĩa dominance mọi task. Giới hạn suy ra: utility được gán lúc token tạo, selection/cache overhead và hardware implementation cần đo; không suy ra cue retention hoàn hảo từ attention weights.\n\n**Simple English:** Keep exact key-value states for selected tokens under a fixed cache budget, using learned utility gates.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "crisp_lab",
+      "url": "https://aclanthology.org/2026.emnlp-main.184.pdf",
+      "status": "downloaded",
+      "pages": 16,
+      "bytes": 583609,
+      "sha256": "e0d89dd5fc7e717edee6965e60282b9b190f002703e184b961d090a78c099dff",
+      "local_pdf": "compression_sources/crisp_lab.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "CRISP — chọn sparse attention pattern trong prefill"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### CRISP — chọn sparse attention pattern trong prefill\n\n[EMNLP 2026 PDF](https://aclanthology.org/2026.emnlp-main.184.pdf), §2–3/Algorithms1–4, Figure3. Từ Q/K/V `[n,d]` mỗi head, chọn recent representative queries, tính proxy attention `[b,n]`. `Cstruct` là mass tại sink/local anchors, route sang Vertical-Slash hoặc pooled-estimation path. VS dùng sink-aware noise floor chọn blocks; PE dùng pooled Q/K, normalized mass và cumulative coverage; cuối chạy sparse attention trên indices đã chọn.\n\nKhông training/KD bắt buộc: đây là inference routing/index selection trên pretrained model. **Cstruct đo structural mass, không trực tiếp là entropy**; paper nói hai thứ tương quan trong các kiến trúc sink-having được thử. Giảm prefilling attention FLOPs khác giảm model size hay KV-cache bound. Giới hạn đã nêu trong text: architectural sink/local assumption không phải property chung của softmax; proxy/search/sort overhead và long-context settings quyết định actual gain. Không dùng để hứa tăng tốc MiniLM short sentences.\n\n**Simple English:** Read an inexpensive attention proxy, select a suitable sparse pattern, and compute attention only for the selected blocks.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "leaf",
+      "url": "https://aclanthology.org/2026.acl-long.2008.pdf",
+      "status": "downloaded",
+      "pages": 22,
+      "bytes": 992862,
+      "sha256": "46be76e479188c8618f53e8b2a07c45b87de04f30648d3675eea04f36dc3e88b",
+      "local_pdf": "compression_sources/leaf.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "LEAF — đối chứng encoder KD đơn giản nhưng mạnh"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### LEAF — đối chứng encoder KD đơn giản nhưng mạnh\n\n[ACL 2026 PDF](https://aclanthology.org/2026.acl-long.2008.pdf), §3, §3.1–3.2, related-work context. Cache teacher vectors `[N,d_t]`. Student tokenizer → **trainable Transformer backbone** → masked mean pooling `[B,d_s]` → trainable linear `[d_s,d_t]` → normalize nếu teacher normalize. Loss paper Eq.3 là **L2 norm** `||y−t||₂`, không tự sửa thành squared MSE. Cả backbone và output head được AdamW update. Không cần relevance labels/hard negatives; black-box teacher chỉ cần embeddings.\n\nTeacher-compatible space cho phép student query / teacher document asymmetric retrieval; paper còn thử multitask và kế thừa MRL/output quantization robustness khi teacher có. Đây là counterprior trực tiếp cho cách nói “MSE/vector regression không thể distill embedding tốt”. Corpus/query mixture, init và training schedule là thành phần lớn; 23M student/under100 A100-hours budget được paper báo không có nghĩa rẻ trên CPU này. Main-source sections đã đọc; chưa tái lập all leaderboards hay full appendix.\n\nKhác code hiện tại của ta: LEAF gửi gradient vào encoder từ text; code ta gửi gradient vào W384×64 từ cached vectors. Tận dụng được data-isolation/logging/metrics, nhưng muốn encoder KD phải có forward text→model và chứng minh backbone nhận gradient.\n\n**Simple English:** Regress teacher embeddings while training the whole small encoder; a projection-only cache experiment is a different intervention.\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "leap",
+      "url": "https://aclanthology.org/2026.acl-industry.52.pdf",
+      "path": ".\\survey\\compression_sources\\leap.pdf",
+      "pages": 14,
+      "sha256": "c7e550816296b6e969f7106acc81e862510766bb59f80f3c6fbefe703245d7f6",
+      "local_pdf": "compression_sources/leap.pdf",
+      "bytes": 391747,
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "LEAP — học để intermediate embedding thực sự dùng được khi exit"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### LEAP — học để intermediate embedding thực sự dùng được khi exit\n\n[ACL Industry 2026 PDF](https://aclanthology.org/2026.acl-industry.52.pdf), §3–4, Tables 1/5/6/7. Loss gồm final cosine KD, mapped intermediate cosine, exit-quality sigmoid margins tới teacher-final và **stop-gradient student-final**, cùng similarity KL. Student được update; teacher cố định. Inference chỉ so pooled vector hiện tại với vector **k tầng trước**: `cos(p_l,p_(l−k))≥θ`; không cần tính layer cuối chưa chạy.\n\nPaper báo 1.61× measured latency ở batch1 trên NVIDIA L4; layer reduction 1.80× là số khác. STS-B .760±.006 so controlled baseline .777; published external MiniLM .831 có training khác. Table6 retrieval early-exit average giảm 13.8% so LEAP full, ArguAna giảm 24.7%, SciFact giảm 13.1%. Đây là giới hạn quan trọng, không chỉ trích speedup. Table5 cột speedup/layer reduction cần đọc cùng Figure3 và Table7 để không lấy 1.80× làm measured speed.\n\nKhông nâng quan sát của paper thành định luật “mọi internal KD đều không thể early exit”: architecture/loss/threshold của controlled setting mới là đối tượng. Giới hạn suy ra: cần strong fixed-depth baseline, quality-matched latency và batch throughput. Evidence semantic failure có thể đáng khảo sát nhưng paper đã biết task dependence.\n\n**Simple English:** Train useful intermediate embeddings, then compare already-computed layers to decide when to stop.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "drq",
+      "url": "https://arxiv.org/pdf/2610.11226v1",
+      "path": ".\\survey\\compression_sources\\drq.pdf",
+      "pages": 28,
+      "sha256": "dd36c6ab124dea3e0387509e60c3e68e24922e3edeabe1e53c475c7ddb6ed78c",
+      "local_pdf": "compression_sources/drq.pdf",
+      "bytes": 1325850,
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "DRQ — reconstruction tốt trên calibration vẫn có thể xấu ở nơi khác"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### DRQ — reconstruction tốt trên calibration vẫn có thể xấu ở nơi khác\n\n[v1 PDF, 08/10/2026](https://arxiv.org/pdf/2610.11226v1), abstract và §2–3. Minimize worst-case reconstruction dưới một uncertainty set của activation distribution. Offline refine **integer codes**, giữ bits/grouping/scales/zero-points/operators. Không cần thêm inference operation vì format giữ nguyên. Paper đã làm trực tiếp điều mà ta dễ tưởng là gap: local calibration loss thấp hơn chưa chắc downstream tốt hơn.\n\nGiới hạn suy ra: uncertainty set, calibration statistics, search cost và model families được thử; worst-case của surrogate chưa phải mọi OOD task. Chỉ ghi mức đọc method chính, chưa audit optimizer/code hoặc proof appendix. Nếu nghiên cứu calibration shift phải so DRQ, không chỉ GPTQ.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v1",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "ttq",
+      "url": "https://arxiv.org/pdf/2603.19296v1",
+      "path": ".\\survey\\compression_sources\\ttq.pdf",
+      "pages": 25,
+      "sha256": "b4758534b8bc16fe420ab1c21ef70d0422f414b6640b7c4599e1a4a203a43405",
+      "local_pdf": "compression_sources/ttq.pdf",
+      "bytes": 942675,
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "TTQ — calibration ngay lúc chạy, có chi phí phải tính"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### TTQ — calibration ngay lúc chạy, có chi phí phải tính\n\n[v1 PDF, TTU workshop](https://arxiv.org/pdf/2603.19296v1), §2–3, pp1–4. Với incoming X, lấy per-channel norm/diagonal statistics, dùng fixed hyperparameters để scaled quantize W online; không grid search đắt như offline AWQ. Paper còn xét low-rank integration. Đây là adaptation từ prompt không dùng test labels; **không đồng nghĩa ta được phép tuning trên official test**.\n\nPhải tính online quantization, reference/full weights availability, prompt length và peak RAM. Complexity ratio nhỏ khi dimensions/token count lớn không chứng minh negligible ở short-input desktop. Không gọi TTQ là main-conference ICLR acceptance; PDF là Test-Time Updates workshop. Đây là prior trực tiếp chống claim “thích ứng quantization với input mới” là ý tưởng chưa có.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v1",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "l3prune",
+      "url": "https://aclanthology.org/2025.repl4nlp-1.13.pdf",
+      "path": ".\\survey\\compression_sources\\l3prune.pdf",
+      "sha256": "a24a4d5351d29c2dd5552c9a64b716064ed1af47de74b5e2b6477f20c8249962",
+      "pages": 15,
+      "local_pdf": "compression_sources/l3prune.pdf",
+      "bytes": 361883,
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "L3Prune — với embedding, các tầng cuối có thể không đáng giữ"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### L3Prune — với embedding, các tầng cuối có thể không đáng giữ\n\n[RepL4NLP 2025 PDF](https://aclanthology.org/2025.repl4nlp-1.13.pdf), §3–4, đặc biệt §4.2–4.4. Cắt suffix của decoder encoder, **kể cả final layer**, rồi supervised contrastive LoRA training 1,000 steps. Layerwise initial loss curve có hai vùng minima trước/sau nửa depth, dùng chọn small/large variants. Output vẫn sentence embedding; task chuyển từ next-token generation sang representation learning nên không giữ nguyên kết luận generation.\n\nPaper báo LLaMA pruning 50% còn MTEB-15 63.10, giảm 1.89 điểm trong setup của họ; không phải kết quả MiniLM/SciFact của ta. Controls quan trọng: full model cũng train cùng objective, simple suffix cut, random/even layer selection, cùng recovery tokens và actual parameters. Giới hạn suy ra: loss minima là heuristic và phụ thuộc model/data; matching phần trăm layers không matching số parameters giữa families.\n\n**Simple English:** A good text encoder may need fewer decoder layers, especially after matched contrastive recovery.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "rescue_effect",
+      "url": "https://arxiv.org/pdf/2605.26415v1",
+      "path": ".\\survey\\compression_sources\\rescue_effect.pdf",
+      "sha256": "dade271c8798edcd2be7ea306914c90c0aae2d15d4f8f451c8d265c67a5fc3e1",
+      "pages": 11,
+      "local_pdf": "compression_sources/rescue_effect.pdf",
+      "bytes": 893657,
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "The Rescue Effect — early exit kết hợp quantization đã có"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### The Rescue Effect — early exit kết hợp quantization đã có\n\n[v1 PDF](https://arxiv.org/pdf/2605.26415v1), §3–4. CLIP ViT-B/32 weight-dynamic-INT8 setting; shallow patch-token spatial mean/LayerNorm rồi per-exit projection tới text embedding space. Learned gates dùng confidence/top2 margin/spatial-activation variance, học từ held-out correctness labels. “Quantization noise tăng theo depth” được đo trong setup này, không phải quy luật mọi transformer. Gate requires labels/splits and overhead; noise-reduction argument có i.i.d. assumptions. Counterprior trực tiếp cho “quantize + earlyexit” và “lấy intermediate representation để tránh noise”. Không ngoại suy vision patches thành text spans mà không kiểm.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v1",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "sbert_layer_pruning",
+      "url": "https://aclanthology.org/2024.paclic-1.68.pdf",
+      "path": ".\\survey\\compression_sources\\sbert_layer_pruning.pdf",
+      "sha256": "78da2cfe833ed0f42b881232af8ea0b569b4e141a73584176a8a27e5234ec868",
+      "pages": 6,
+      "local_pdf": "compression_sources/sbert_layer_pruning.pdf",
+      "bytes": 166147,
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "MODEL_COMPRESSION_DEEP_REVIEW.md",
+      "review_sections": [
+        "SBERT layer pruning — baseline nhỏ đúng bài toán"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### SBERT layer pruning — baseline nhỏ đúng bài toán\n\n[PACLIC 2024 PDF](https://aclanthology.org/2024.paclic-1.68.pdf), method/evaluation pp3–5. So các vùng top/middle/bottom bị bỏ của Marathi encoders và NLI/STS training. Không cần bắt đầu mọi compression experiment từ LLM nhiều tỷ parameters. Đây là prior trực tiếp cho “bỏ tầng SBERT rồi fine-tune”. Mức chứng cứ hẹp theo ngôn ngữ/models/data của bài; chưa đọc hết mọi appendix, không dùng bảng đó để dự đoán speed trên CPU này.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot",
+      "code_status": "not_audited_or_executed_in_this_round"
+    },
+    {
+      "id": "model2vec_distillation",
+      "url": "https://raw.githubusercontent.com/MinishLab/model2vec/main/model2vec/distill/distillation.py",
+      "path": ".\\survey\\compression_sources\\model2vec_distillation.py",
+      "sha256": "efd446560463f618d4dd7c13ca2bf59b7e29d31c8e76f11afc575579e22d50a5",
+      "local_source": "compression_sources/model2vec_distillation.py",
+      "access": "source_code_snapshot_read",
+      "version_status": "main_URL_snapshot_hash_pinned_commit_unverified",
+      "experiment_status": "not_reproduced"
+    },
+    {
+      "id": "model2vec_inference",
+      "url": "https://raw.githubusercontent.com/MinishLab/model2vec/main/model2vec/distill/inference.py",
+      "path": ".\\survey\\compression_sources\\model2vec_inference.py",
+      "sha256": "c7343e6b625e802c3029e42cb13ef2e53399ada115c2bb9fb877fb3ddd4351f2",
+      "local_source": "compression_sources/model2vec_inference.py",
+      "access": "source_code_snapshot_read",
+      "version_status": "main_URL_snapshot_hash_pinned_commit_unverified",
+      "experiment_status": "not_reproduced"
+    },
+    {
+      "id": "model2vec_static",
+      "url": "https://raw.githubusercontent.com/MinishLab/model2vec/main/model2vec/model.py",
+      "path": ".\\survey\\compression_sources\\model2vec_static.py",
+      "sha256": "1dd3e8b563ad7c5dc02724bdd1c6381732423113b3601897fe1e0cb381fdda20",
+      "local_source": "compression_sources/model2vec_static.py",
+      "access": "source_code_snapshot_read",
+      "version_status": "main_URL_snapshot_hash_pinned_commit_unverified",
+      "experiment_status": "not_reproduced"
+    }
+  ],
+  "failed_access_attempts": [
+    {
+      "id": "staticembedding",
+      "url": "https://raw.githubusercontent.com/huggingface/sentence-transformers/master/sentence_transformers/sentence_transformer/models/StaticEmbedding.py",
+      "error": "404 Client Error: Not Found for url: https://raw.githubusercontent.com/huggingface/sentence-transformers/master/sentence_transformers/sentence_transformer/models/StaticEmbedding.py"
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "survey_cutoff": "2026-11-28",
+  "assembled": "2026-11-29",
+  "coverage": "11 main fulltext papers + 3 selected counterpriors; SAMD code and MoL preview, not full papers",
+  "records": [
+    {
+      "id": "TALAS",
+      "url": "https://aclanthology.org/2026.acl-long.1509.pdf",
+      "status": 200,
+      "sha256": "00349484b7039f7cc199482402263af15b6a3356cefbb0eb4624d4feeffa3461",
+      "pages": 19,
+      "bytes": 1148138,
+      "path": "survey\\kd_sources\\TALAS.pdf",
+      "local_pdf": "kd_sources/TALAS.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "TALAS — có thể dùng teacher output cache, vẫn dạy theo depth"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### TALAS — có thể dùng teacher output cache, vẫn dạy theo depth\n\n[Published PDF](https://aclanthology.org/2026.acl-long.1509.pdf), §3 Eq.3–7, Algorithm 1, Tables 1/2/7/8, §7.\n\nTeacher sentences `[B,D_t]` được cache. Upper student layers `[B,D_s]` qua `W_l[D_s,D_t]` học cosine target (TAMD); mọi cặp layer kề giữ cosine-Gram `[B,B]` bằng squared Frobenius/MSE (LASD). Hai dropout views cho SimCSE. `L=λ1 L_SimCSE+λ2 L_TAMD+λ3 L_LASD`. ASAM: lấy gradient, perturb weights, tính gradient tại weights đã perturb, cập nhật weights gốc.\n\nTeacher không inference lại mỗi update. Student/projectors học; **paper không ghi detach upper LASD target trong Eq.5**, không tự khẳng định một chiều gradient. Table 1 Qwen3-0.6B→MiniLMv2 H384 average 74.79 vs EMO 72.98 trong protocol này. A: English-centric, compute/data scale hạn chế, ASAM hai forward/backward passes. I: upper layer chỉ là hypothesis về khả năng học; ASAM cần matched wall-clock control. TALAS vẫn dùng một thành phần MSE quan hệ; “MSE đơn giản nên vô ích” không phải kết luận của bài.\n\n**Simple English:** Cache sentence targets, teach upper layers, connect adjacent student geometries, and optimize with two-pass ASAM.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot"
+    },
+    {
+      "id": "EMO",
+      "url": "https://aclanthology.org/2025.emnlp-main.385.pdf",
+      "status": 200,
+      "sha256": "b67390b4244df26fb12e6a78ff55fcf0198148080712dbea4354679884e46d71",
+      "pages": 13,
+      "bytes": 626344,
+      "path": "survey\\kd_sources\\EMO.pdf",
+      "local_pdf": "kd_sources/EMO.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "EMO — một nhánh giữ attention, một nhánh vận chuyển hidden states"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### EMO — một nhánh giữ attention, một nhánh vận chuyển hidden states\n\n[Published PDF](https://aclanthology.org/2025.emnlp-main.385.pdf), §3 Eq.6–22, Tables 1–4, Appendix A/C, §7.\n\nMinED tìm tokens ghép 1–1; nhận teacher attention để chọn top-m. Attention rows `[m,L_s]`/`[m,L_t]` → Gram `[m,m]` → `Σ_l (1−√CKA)` (IRA). Nhánh OTIS dùng toàn bộ final tokens: `C=1−softmax(H_s(H_tP)ᵀ/√D_s)[L_s,L_t]`, importance masses và entropy OT; loss `<T*,C>`. Tổng `α CE+(1−α)(IRA+OTIS)`.\n\nStudent/P học; solver detach chưa code-audit. Table 1 Patent accuracy 66.5 vs SFT 63.1; SciTail 90.9 vs88.1. A: IRA bỏ tokens không ghép/không chọn; OTIS xét toàn bộ. I: printed Eq.9–10 viết `A[m,L] H_m[m,m]`, sai kích thước khi `L!=m` (đã xem PDF p5). Khi triển khai cần ghi rõ dùng left centering `H_m A` hoặc centered Gram; không sửa âm thầm rồi gọi exact replication. Teacher fine-tuning trong setup là bước chuẩn bị, không tự hiểu teacher jointly-updated trong KD.\n\n**Simple English:** Match attention relationships on reliable token pairs; align all final token features with transport.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot"
+    },
+    {
+      "id": "SRA",
+      "url": "https://arxiv.org/pdf/2605.01205v2",
+      "status": 200,
+      "sha256": "8d7d349aff81e7712bbed0731b6261dd7e8483697aa1c28068a8386e06f8d1a1",
+      "pages": 15,
+      "bytes": 900492,
+      "path": "survey\\kd_sources\\SRA.pdf",
+      "local_pdf": "kd_sources/SRA.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "SRA — span chung giải quyết nhiều token thành một đơn vị"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### SRA — span chung giải quyết nhiều token thành một đơn vị\n\n[arXivv2 full text](https://arxiv.org/html/2605.01205v2),02/06/2026; Eq.2–12, Tables1–4, §7, AppendixD.\n\nLCS trên token end-offsets tạo spans chung. Last-token attention cung cấp token weights; Eq.3–4 cộng hidden states với **weights chuẩn hóa toàn sequence**, không tự thay thành mean chuẩn hóa riêng span. `C_s[M,D_s]W` học weighted cosine với `C_t[M,D_t]`; pairwise cosine differences `[M,M]` giữ geometry. LM heads của span states → shared vocabulary `V_t∩V_s` → span KL. Tổng `α CE+(1−α)(L_HS+L_spanKD)`.\n\nStudent/head/W có gradient; code detach chưa xác minh. Table1 Mistral7B→TinyLLaMA1.1B average22.52 vsDSKD21.33 trên5 benchmarks. A: static vocab mapping bỏ dimensions ngoài giao; online teacher inference vì cache spans lớn; scopecompute hạn chế. I: pooling là abstraction, không phải bằng chứng reasoning mechanism; causal span-logits không được diễn giải là exact probability của chuỗi nhiều token.\n\n**Simple English:** Align common spans, pool features, preserve span geometry, and teach shared-vocabulary predictions.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v2"
+    },
+    {
+      "id": "MTA",
+      "url": "https://aclanthology.org/2026.acl-long.1507.pdf",
+      "status": 200,
+      "sha256": "db9814a2db3f9f9c440770339f8f20f2cee22e471a0b114011b9f087101e91ad",
+      "pages": 16,
+      "bytes": 620768,
+      "path": "survey\\kd_sources\\MTA.pdf",
+      "local_pdf": "kd_sources/MTA.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "MTA — word ở dưới, phrase ở trên; bổ sung vào generator KD"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### MTA — word ở dưới, phrase ở trên; bổ sung vào generator KD\n\n[Published PDF](https://aclanthology.org/2026.acl-long.1507.pdf), §3 Eq.5–14, Tables1–7, §7.\n\nSame tokenizer. Parser tạo words ở lower layers, noun/verb phrases ở higher layers. Token weights lấy từ hidden-similarity attention **bỏ causal mask/self-loop**, không lấy thẳng causal attention centrality. Weighted span averages `[M_l,D]` → pair cosine geometry; `L_DSA` so teacher/student tại mapped layers. Hidden cosine qua `W_l` cho thêm `L_Hid`. `L_total=L_base+λ_DSA L_DSA+λ_Hid L_Hid`; base có thể làDistiLLM/DistiLLM2/FDD.\n\nStudent/projectors học, teacher target; không có claim distill derivative bằng finite differences trong chính DSA. Table1 GPT2XL→GPT2120M,DistiLLM20.21→+MTA21.45 meanROUGE-L. Tables2/3 kiểmloss/granularity; Table7 đã có **time-matched baseline** nên không thể gọi mọi internalKD là thiếu time control. A: parser/structure overhead, budget/benchmark scope. I: extracted phrases là semantic units do parser chọn, chưa chứng minh đó là causal decisive evidence.\n\n**Simple English:** Align word relations early and phrase relations late, alongside an existing generation distillation objective.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot"
+    },
+    {
+      "id": "DWA_KD",
+      "url": "https://aclanthology.org/2026.findings-eacl.181.pdf",
+      "status": 200,
+      "sha256": "fe69f749ac2e3322b6efb712ad27dd0fa81675b870149e27adc20534282572a2",
+      "pages": 15,
+      "bytes": 780443,
+      "path": "survey\\kd_sources\\DWA_KD.pdf",
+      "local_pdf": "kd_sources/DWA_KD.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "DWA-KD — entropy chọn tín hiệu, Soft-DTW ghép sequence"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### DWA-KD — entropy chọn tín hiệu, Soft-DTW ghép sequence\n\n[Published PDF](https://aclanthology.org/2026.findings-eacl.181.pdf), §3 Eq.7–25, Tables1–3/7, limitations.\n\nDSKD projectors/cross-model attention tạo predictions trong cả student và teacher vocab. Student-space weights=`H_s·max(p_t→s)`; teacher-space weights=`1−H_t/logV_t`, được normalize theo sequence length. KL trong hai spaces và auxiliary CE. Embedding/hidden states qua projection tạo cosine cost `[L_s,L_t]`; normalized Soft-DTW loss so cross-cost với self-cost; entropy/attention quyết định penalty band. Tổng CE+weightedKD+DTW.\n\nStudent/projectors học. **Eq.22 dùng indicator** ngoài band: Soft-DTW có gradient qua cost, nhưng selector band không trơn theo center/width; không gọi toàn pipeline everywhere-differentiable. Table1 Qwen1.8B→GPT2120M meanROUGE-L17.68 vsDSKD16.68; Table7 batch4 peak29.92GB, step0.45s trong setup tác giả. A: quadratic sequence cost, projection initialization, compute scope. I: entropy confidence vẫn có thể sai; không suy đủ chạy trênRTX3060 từ student parameters.\n\n**Simple English:** Weight useful-looking token targets in two vocabularies and align sequence features with soft time warping.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot"
+    },
+    {
+      "id": "TinyBERT",
+      "url": "https://aclanthology.org/2020.findings-emnlp.372.pdf",
+      "status": 200,
+      "sha256": "5eee3503f64236761a1f59d08bef708c08e4dcbae662c0f7f581422ef7d0d3a6",
+      "pages": 12,
+      "bytes": 1279983,
+      "path": "survey\\kd_sources\\TinyBERT.pdf",
+      "local_pdf": "kd_sources/TinyBERT.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "TinyBERT — dạy nhiều chỗ, qua hai giai đoạn"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### TinyBERT — dạy nhiều chỗ, qua hai giai đoạn\n\n[Proceedings full text](https://aclanthology.org/2020.findings-emnlp.372.pdf), §3, Tables 1/3/7; code được khóa tại commit trong JSON.\n\nPipeline: general corpus → teacher BERT và student → embedding MSE, hidden MSE qua projector, attention-score MSE; sau đó teacher đã fine-tune task → augmented task data → intermediate KD rồi prediction KD. Attention target là **score trước softmax**, không phải attention probabilities. `H_s[L,D_s]W=H'_s[L,D_t]`; attention mỗi head `[L,L]`; output logits `[C]`.\n\nStudent/projectors được update; teacher là target của từng stage. Table 3 ablates general KD/task KD/data augmentation; vì vậy so một loss mới với student không có cùng khởi tạo/augmentation sẽ trộn nhiều can thiệp. A: bài không có mục limitations riêng theo chuẩn hiện nay. I: mapping token/head trực tiếp cần cấu trúc tương thích; training corpus, augmentation và task teacher đều tạo chi phí. Kết quả GLUE không phải embedding retrieval.\n\n**Simple English:** First learn general Transformer behavior. Then learn the task teacher using the same architecture and data controls.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot"
+    },
+    {
+      "id": "MiniLMv2",
+      "url": "https://aclanthology.org/2021.findings-acl.188.pdf",
+      "status": 200,
+      "sha256": "3fb4923730442235aeb800990b393cab5e52ccfe48ddf7f0c55756eb16045c73",
+      "pages": 12,
+      "bytes": 548663,
+      "path": "survey\\kd_sources\\MiniLMv2.pdf",
+      "local_pdf": "kd_sources/MiniLMv2.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "MiniLMv2 — đổi attention heads thành relation heads"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### MiniLMv2 — đổi attention heads thành relation heads\n\n[Proceedings full text](https://aclanthology.org/2021.findings-acl.188.pdf), §3, Tables 1/7/8.\n\nPipeline: cùng tokens → Q/K/V của teacher và student → concatenate rồi chia thành cùng số **relation heads** A_r → `softmax(QQᵀ/√d_r)`, tương tự KK/VV `[A_r,L,L]` → row KL teacher→student. Chỉ teacher layer chọn trước dạy last student layer; teacher lớn thường dùng upper-middle layer.\n\nKhông cần hidden widths hay số attention heads gốc bằng nhau. Student nhận gradient qua dot-products/softmax; teacher cố định. Table 1: 6×384 BERT-base teacher có 22M parameters, aggregate dev 78.2; không lấy average gồm nhiều metric làm một accuracy. Tables 7/8 kiểm relation types/head counts. A: không có limitations riêng. I: upper-middle layer selection và quadratic token relations vẫn là lựa chọn thực nghiệm; không giải quyết khác tokenizer. Cần baseline truncated encoder và task-agnostic initialization đúng phiên bản.\n\n**Simple English:** Match relations among tokens after regrouping heads. Teacher layer choice matters as well as teacher size.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot"
+    },
+    {
+      "id": "TAKD",
+      "url": "https://cdn.aaai.org/ojs/5963/5963-13-9188-1-10-20200513.pdf",
+      "status": 200,
+      "sha256": "587eee69950256d158cec9743039e7b25d0c949ce587040469b7df40794e1ca6",
+      "pages": 8,
+      "bytes": 1561193,
+      "path": "survey\\kd_sources\\TAKD.pdf",
+      "local_pdf": "kd_sources/TAKD.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "Teacher Assistant KD (TAKD) — teacher mạnh hơn không tự dạy tốt hơn"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### Teacher Assistant KD (TAKD) — teacher mạnh hơn không tự dạy tốt hơn\n\n[AAAI2020 full text](https://cdn.aaai.org/ojs/5963/5963-13-9188-1-10-20200513.pdf),pp2–6, Tables1–4, Figures2/3.\n\nTrain intermediate-capacity assistant từ teacher bằng CE+temperature KD; freeze assistant; train student từ assistant. Outputs `[B,C]`; kiến trúc teacher/assistant/student khác size, chung labels. Update assistant rồi student, không cần assistant ở inference.\n\nTable1 CIFAR10CNN: noKD70.16, directKD72.57, TAKD73.51; ImageNetResNet65.20/66.60/67.36. Đây là vision evidence cho capacity gap, không tự chuyển số sangNLP. A: chọn assistant size có thêm burden. I: setup nói **top1 test accuracy sau120hyperparametertrials**; cần lưu giới hạn tuning khi dùng số, không copy protocol đó. Chi phí training assistant phải vào ledger. JSON giữ notation KL gốc; không tự suy argument order của implementation từ tên hàm trong paper.\n\n**Simple English:** An easier teacher can be a better teacher, but the extra training cost and tuning protocol matter.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "published_proceedings_PDF_snapshot"
+    },
+    {
+      "id": "GKD",
+      "url": "https://arxiv.org/pdf/2306.13649v3",
+      "status": 200,
+      "sha256": "a81c71fa0cd15506642092790d854347f030c29ee1d6aa643b55aa51348e6869",
+      "pages": 18,
+      "bytes": 895556,
+      "path": "survey\\kd_sources\\GKD.pdf",
+      "local_pdf": "kd_sources/GKD.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "GKD — prefixes của student là một trục thiết kế riêng"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### GKD — prefixes của student là một trục thiết kế riêng\n\n[v3 full text](https://arxiv.org/html/2306.13649v3),17/01/2024, §3Algorithm1/§4/Appendix.\n\nSample fixed-data batch với probability1−λ, hoặc student-generated batch vớiλ. Teacher chấm next-token distributions ở chính prefixes đó. Loss là average conditional divergence, có thểF-KL/R-KL/JSDβ. Shapes `[B,L,V]`; student update, **không gradient qua sampling distribution**. Student bắt đầu từSFT checkpoint.\n\nT5XL teacher3B; students77M/250M/800M; XSum/translation/GSM8K/instruction, cùngSFT init cho baselines. Authors thấy divergence tốt nhất phụ thuộc task và diversity–quality tradeoff. A: cần student tạo được sequence đủ chất lượng; reverseKL có thể giảmdiversity; generation tăngcost. I: không gọi GKD “General Knowledge Distillation framework” arxiv2306.06629: đó là bài khác. Sampling intervention và divergence intervention phải tách trongablation.\n\n**Simple English:** Ask the teacher how to continue the prefixes the student actually produces.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v3"
+    },
+    {
+      "id": "MiniLLM_v6",
+      "url": "https://arxiv.org/pdf/2306.08543v6",
+      "status": 200,
+      "sha256": "a96fbfb8fcb935aead8dd04d8e375bc12e149a48d5dd26c06e6f9e561c579fc6",
+      "pages": 23,
+      "bytes": 807024,
+      "path": "survey\\kd_sources\\MiniLLM_v6.pdf",
+      "local_pdf": "kd_sources/MiniLLM_v6.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "MiniLLM — sequence reverseKL khác local tokenKD"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### MiniLLM — sequence reverseKL khác local tokenKD\n\n[latestv6 full text](https://arxiv.org/html/2306.08543v6),31/01/2026; §2Eq.1–7/Algorithm, §3, AppendixC.\n\nMinimize `E_x,y~qθ log(qθ(y|x)/p(y|x))`. Gradient được tách thành exact-vocabulary single-step term và future-return policy-gradient term. Sampling hỗn hợp teacher/student; importance weights được xấp xỉ theo token để giảm variance; thêm length normalization, PPO-style clipping và pretrainingLMloss. Teacher fixed, student update; same-vocab families.\n\nGPT2/OPT/LLaMA students120M–7B; teacher1.5B/13B; evaluateROUGE-L,GPT4feedback, exposurebias, calibration và diversity. A (methoddiscussion): rewardhacking/variance/short-outputbias cần các biện pháp trên. I: full optimization không phải chỉ thay KL arguments; cached gold-logits baseline không matched data distribution. Latestv6 đổi title thành *On-Policy Distillation*; không trộn text phiên bản mới với citation năm2023 mà không ghi version.\n\n**Simple English:** Optimize whole-sequence reverse KL using both local distribution gradients and future generation feedback.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v6"
+    },
+    {
+      "id": "DistiLLM",
+      "url": "https://arxiv.org/pdf/2402.03898v2",
+      "status": 200,
+      "sha256": "cbd139cc719bd9554e8dbacaa318084ce9643f4f73b0aa3d2a1930c8cd48e45d",
+      "pages": 23,
+      "bytes": 1842238,
+      "path": "survey\\kd_sources\\DistiLLM.pdf",
+      "local_pdf": "kd_sources/DistiLLM.pdf",
+      "access": "fulltext_available_selected_sections_read",
+      "reading_scope": "Selected method/results/limitations passages specified in review; not all appendices.",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "DistiLLM — độ trễ sinh data cũng là chi phí nghiên cứu"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### DistiLLM — độ trễ sinh data cũng là chi phí nghiên cứu\n\n[v2 full text](https://arxiv.org/html/2402.03898v2),03/07/2024; §3Algorithm1, §4–5, AppendixA/C; [locked loss source](https://github.com/jongwooko/distillm/blob/d47e77ff9d27721783b32213be38c1204230cc0a/distillm/losses.py).\n\n`SKLα(p,q)=KL(p||αp+(1−α)q)`; `SRKLα(p,q)=KL(q||(1−α)p+αq)`. Student-generated outputs được replay từbuffer; probability sử dụngφ được tăng khi validation loss xấu; frequency tạo mới=`φ(1−t/T)`. Dạy conditional logits `[B,L,V]`, student update, không gradient qua token sampling. Code giữ gradient qua student phầnmixture.\n\nBenchmarks instruction/summarization/translation; soSFT/KD/SeqKD/GKD/MiniLLM, cóefficiencyablation. A: additionalGPUcost, hyperparameter/skew/data-sampling dependence; giới hạn tổng quát hóa trongAppendixA. I: “newskewloss” và “reusestudentoutputs” đã có; scheduler của bài dùngvalidation, phải tínhselectioncost và không dùngofficialtest. Không gọi mọi replay là on-policy.\n\n**Simple English:** Stabilize the conditional objective and reuse student outputs to reduce generation cost.\n\n",
+      "experiment_status": "author_reported_not_reproduced",
+      "version_status": "explicit_arxiv_v2"
+    },
+    {
+      "id": "CHAD",
+      "url": "https://arxiv.org/pdf/2607.19956v1",
+      "sha256": "5bb99a817897adcc13f9ea1a6dfc147fcab62267ab12f67bf301ef678a54434b",
+      "pages": 12,
+      "local_pdf": "kd_sources/CHAD.pdf",
+      "bytes": 1885874,
+      "access": "fulltext_available_partial_counterprior_reading",
+      "reading_scope": "Sections 3-6 method/setup; no code audit",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [],
+      "pipeline_shapes_loss_gradient_results_caveats": "",
+      "experiment_status": "author_reported_not_reproduced",
+      "review_scope_note": "Discussed in shared counterprior section; exact depth specified there.",
+      "version_status": "explicit_arxiv_v1"
+    },
+    {
+      "id": "FunctionalKD",
+      "url": "https://arxiv.org/pdf/2510.12615v2",
+      "sha256": "018c1e35026ad70d0941924df9738e2ae7398f680f99fd2bf9f71d4e7b3e19d1",
+      "pages": 56,
+      "local_pdf": "kd_sources/FunctionalKD.pdf",
+      "bytes": 1320567,
+      "access": "fulltext_available_partial_counterprior_reading",
+      "reading_scope": "Section 3 and introduction/results; not full 56-page appendix",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [],
+      "pipeline_shapes_loss_gradient_results_caveats": "",
+      "experiment_status": "author_reported_not_reproduced",
+      "review_scope_note": "Discussed in shared counterprior section; exact depth specified there.",
+      "version_status": "explicit_arxiv_v2"
+    },
+    {
+      "id": "Mechanisms",
+      "url": "https://proceedings.mlr.press/v243/wu24a/wu24a.pdf",
+      "sha256": "2df7ab8e045e77962ee6c39083a8ddc6fab96ed45ad8aad76712185fe41ca316",
+      "pages": 15,
+      "local_pdf": "kd_sources/Mechanisms.pdf",
+      "bytes": 4140482,
+      "access": "fulltext_available_partial_counterprior_reading",
+      "reading_scope": "Pages 1-5; counterfactual mechanism definitions and experiments overview",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [],
+      "pipeline_shapes_loss_gradient_results_caveats": "",
+      "experiment_status": "author_reported_not_reproduced",
+      "review_scope_note": "Discussed in shared counterprior section; exact depth specified there.",
+      "version_status": "explicit_arxiv_v243"
+    },
+    {
+      "id": "MoL",
+      "access": "publisher_preview_only",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "MoL — teacher target là hỗn hợp layer, chưa có fulltext"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### MoL — teacher target là hỗn hợp layer, chưa có fulltext\n\n[Publisher preview](https://www.sciencedirect.com/science/article/pii/S0950705126007276), DOI10.1016/j.knosys.2026.116001.\n\nPreview mô tả Cross-Layer Attention dùng lexical embeddings và final context để ghép teacher vào token space student. Mỗi student layer được dạy bởi CKA-weighted mixture của một cửa sổ teacher layers. Có LLM2Vec/BGE-M3/Qwen3→BERT/TinyBERT, classification/pair/STS.\n\n**Unknown:** full equations/normalization, loss coefficients, detach mixture weights, optimizer và đầy đủ ablation. Không suy diễn “softmax CKA” hay “gradient đi qua weights” nếu chưa có nguồn. Claim1–2% từ abstract chưa được xác định là absolute hay relative. Đây là prior trực tiếp chống claim “adaptive teacher-layer mixture chưa có”, nhưng chưa đủ để triển khai faithful baseline. Chỉ preview, không xếp vào11 fulltext đã đọc.\n\n**Simple English:** A student layer can learn from a mixture of teacher layers. The exact published implementation remains unavailable here.\n\n",
+      "experiment_status": "not_reproduced",
+      "code_commit": null
+    },
+    {
+      "id": "SAMD",
+      "access": "publisher_preview_and_public_code_full_paper_unavailable",
+      "review_file": "KD_DEEP_REVIEW.md",
+      "review_sections": [
+        "SAMD — full paper đóng, public code đọc được và có đường gradient cần kiểm"
+      ],
+      "pipeline_shapes_loss_gradient_results_caveats": "### SAMD — full paper đóng, public code đọc được và có đường gradient cần kiểm\n\n[Publisher preview](https://link.springer.com/article/10.1007/s10994-026-07076-0), published05/06/2026; [locked repository](https://github.com/Thang1703hrsh/SAMD/tree/9ca6028a950cd65365c420c855716dcd65af58a9).\n\nCode `code/mrd_loss.py`: offsets overlap→A `[L_s,L_t]`; chọn teacher tokens; `A_sel Att_t A_selᵀ`→student token space; top student submatrix→coverage-weighted `(1−CKA)`. Prefix cosine KD trung bình các d và full D, cộng SimCSE task loss trong public script. Đây là mô tả **code snapshot**, không đồng nhất loss published.\n\nAudit `scripts/train_samd.py` lines323–338: projector teacher→student nằm trong `torch.inference_mode`; lines279–282 vẫn đưa projector vào optimizer. Phép thử synthetic cùng pattern trên PyTorch2.14.1 CPU: student gradient=True, projector gradient=False; chuyển projection ra ngoài inference mode cho cả hai=True. Log/code lưu trong `kd_sources`. Chưa chạy SAMD, chưa kết luận published numbers sai. Ngoài ra fast span function dùng overlap-length còn main function dùng Jaccard IoU; notebook/script route phải khóa. Fulltext tables/limitations chưa đọc được.\n\n**Simple English:** Public code shows the alignment computation. One script freezes the projection operation too; optimizer membership does not restore its gradient.\n\n",
+      "experiment_status": "not_reproduced",
+      "code_commit": {
+        "repo": "Thang1703hrsh/SAMD",
+        "sha": "9ca6028a950cd65365c420c855716dcd65af58a9",
+        "date": "2026-04-13T14:37:07Z"
+      }
+    }
+  ],
+  "code_repositories": [
+    {
+      "repo": "Thang1703hrsh/SAMD",
+      "sha": "9ca6028a950cd65365c420c855716dcd65af58a9",
+      "date": "2026-04-13T14:37:07Z"
+    },
+    {
+      "repo": "jongwooko/distillm",
+      "sha": "d47e77ff9d27721783b32213be38c1204230cc0a",
+      "date": "2025-03-13T04:00:08Z"
+    },
+    {
+      "repo": "microsoft/LMOps",
+      "sha": "6f53ef41c951de0962bbf27fe3f5819eabc8ce0e",
+      "date": "2026-09-15T03:52:32Z"
+    },
+    {
+      "repo": "microsoft/unilm",
+      "sha": "31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd",
+      "date": "2026-09-21T03:26:59Z"
+    },
+    {
+      "repo": "huawei-noah/Pretrained-Language-Model",
+      "sha": "0598f02d7fc4eaa7b4cbc1e9d7ab18bc875c24f9",
+      "date": "2024-01-22T01:11:22Z"
+    },
+    {
+      "repo": "imirzadeh/Teacher-Assistant-Knowledge-Distillation",
+      "sha": "0f8168f4e7223134361cdd411eba0ab3b1123e29",
+      "date": "2019-10-03T18:39:29Z"
+    }
+  ]
+}
