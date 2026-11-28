@@ -1,0 +1,80 @@
+{
+  "status": "started",
+  "scope": "exploratory clean-dev; NO official test",
+  "encoder": {
+    "fingerprint": {
+      "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+      "qrels/train.tsv": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d",
+      "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313"
+    },
+    "full_width_replay": {
+      "archived_custom_dev_queries": 169,
+      "same_top10_order": 169,
+      "same_top10_set": 169
+    },
+    "kind": "archived_checkpoint_diagnostic",
+    "max_seq_length": 256,
+    "model": "GR2 historical D07_sft20 MiniLM (20 SFT updates, seed 42)",
+    "text_recipe": "title + space + abstract"
+  },
+  "lexical": {
+    "dimensions": 128,
+    "fingerprint": {
+      "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+      "qrels/train.tsv": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d",
+      "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313"
+    },
+    "kind": "lexical_cpu_diagnostic",
+    "model": "TFIDF+TruncatedSVD",
+    "seconds": 18.180909299990162,
+    "text_recipe": "title + space + abstract"
+  },
+  "fit": 640,
+  "dev": 165,
+  "mining": [
+    "dense32",
+    "dense16_lexical16_fill_dense"
+  ],
+  "arms": [
+    "sft",
+    "dense_center",
+    "permuted_dense_center",
+    "lexical_center"
+  ],
+  "teacher_warning": "Frozen SFT20 self-compression teacher, not MPNet/pristine",
+  "seeds": [
+    42,
+    73,
+    101
+  ],
+  "epochs": 2,
+  "width": 64,
+  "negative_budget": 32,
+  "config": {
+    "k": 10,
+    "radius": 3,
+    "top": 32,
+    "epochs": 2,
+    "batch": 16,
+    "lr": 0.001,
+    "temperature": 0.1,
+    "kd_weight": 5.0,
+    "bonus": 3.0,
+    "benchmark": 0
+  },
+  "cache_sha256": {
+    "GR2_Runtime\\archived_sft20_vectors.npz": "494905bcb1a0c3cc9f250db5608a667b5c22b1aabcbbed8f8ef43e9478d0f5d7",
+    "GR2_Runtime\\tfidf128.npz": "30f78c515415821df84c1793d973a8c84ad37ea0919dbac214981351c1d5ea0c"
+  },
+  "code_sha256": "c2190d7e25ee878a92b58883754a6f7a3e28a115dbb1b12fbb83003fa462dd5b",
+  "data": {
+    "corpus.jsonl": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+    "queries.jsonl": "8ff84a7c903f722981cd8d595c022660140c51867b27608a6d4910db86080313",
+    "qrels/train.tsv": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d"
+  },
+  "hypotheses": {
+    "mining": "hybrid pool versus dense pool under CE only",
+    "scores": "real dense/lexical scores versus CE and candidate-permuted scores on identical pool"
+  },
+  "selection": "No hyperparameter tuning. Report all seeds and arms, including negatives."
+}

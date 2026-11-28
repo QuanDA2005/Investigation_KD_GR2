@@ -1,0 +1,420 @@
+{
+  "metrics": {
+    "fit": {
+      "union10_dense_same_pool": {
+        "ndcg": 0.6720230214356325,
+        "recall": 0.799453125,
+        "hit": 0.8125,
+        "queries": 640,
+        "queries_losing_gold_vs_full": 0,
+        "queries_gaining_gold_vs_full": 0,
+        "gold_documents_lost_vs_full": 0,
+        "gold_documents_gained_vs_full": 0
+      },
+      "union10_lexical_same_pool": {
+        "ndcg": 0.3379196360000741,
+        "recall": 0.4983854166666667,
+        "hit": 0.5140625,
+        "queries": 640,
+        "queries_losing_gold_vs_full": 230,
+        "queries_gaining_gold_vs_full": 28,
+        "gold_documents_lost_vs_full": 240,
+        "gold_documents_gained_vs_full": 32
+      },
+      "union10_rrf_full_depth_rank": {
+        "ndcg": 0.5603542961685821,
+        "recall": 0.7781510416666666,
+        "hit": 0.7890625,
+        "queries": 640,
+        "queries_losing_gold_vs_full": 36,
+        "queries_gaining_gold_vs_full": 21,
+        "gold_documents_lost_vs_full": 36,
+        "gold_documents_gained_vs_full": 22
+      },
+      "union10_rrf_pool_rank": {
+        "ndcg": 0.5988400172156624,
+        "recall": 0.8005989583333333,
+        "hit": 0.815625,
+        "queries": 640,
+        "queries_losing_gold_vs_full": 23,
+        "queries_gaining_gold_vs_full": 22,
+        "gold_documents_lost_vs_full": 23,
+        "gold_documents_gained_vs_full": 24
+      },
+      "union10_rrf_truncated_sources": {
+        "ndcg": 0.5815794592615682,
+        "recall": 0.799296875,
+        "hit": 0.815625,
+        "queries": 640,
+        "queries_losing_gold_vs_full": 24,
+        "queries_gaining_gold_vs_full": 21,
+        "gold_documents_lost_vs_full": 24,
+        "gold_documents_gained_vs_full": 23
+      },
+      "union100_dense_same_pool": {
+        "ndcg": 0.6720230214356325,
+        "recall": 0.799453125,
+        "hit": 0.8125,
+        "queries": 640,
+        "queries_losing_gold_vs_full": 0,
+        "queries_gaining_gold_vs_full": 0,
+        "gold_documents_lost_vs_full": 0,
+        "gold_documents_gained_vs_full": 0
+      },
+      "union100_lexical_same_pool": {
+        "ndcg": 0.3379196360000741,
+        "recall": 0.4983854166666667,
+        "hit": 0.5140625,
+        "queries": 640,
+        "queries_losing_gold_vs_full": 230,
+        "queries_gaining_gold_vs_full": 28,
+        "gold_documents_lost_vs_full": 240,
+        "gold_documents_gained_vs_full": 32
+      },
+      "union100_rrf_full_depth_rank": {
+        "ndcg": 0.5476378963984246,
+        "recall": 0.7539322916666666,
+        "hit": 0.7671875,
+        "queries": 640,
+        "queries_losing_gold_vs_full": 63,
+        "queries_gaining_gold_vs_full": 32,
+        "gold_documents_lost_vs_full": 63,
+        "gold_documents_gained_vs_full": 33
+      },
+      "union100_rrf_pool_rank": {
+        "ndcg": 0.5533760345365655,
+        "recall": 0.7601822916666666,
+        "hit": 0.7734375,
+        "queries": 640,
+        "queries_losing_gold_vs_full": 58,
+        "queries_gaining_gold_vs_full": 31,
+        "gold_documents_lost_vs_full": 58,
+        "gold_documents_gained_vs_full": 32
+      },
+      "union100_rrf_truncated_sources": {
+        "ndcg": 0.5435071279390443,
+        "recall": 0.7414322916666667,
+        "hit": 0.7546875,
+        "queries": 640,
+        "queries_losing_gold_vs_full": 71,
+        "queries_gaining_gold_vs_full": 32,
+        "gold_documents_lost_vs_full": 71,
+        "gold_documents_gained_vs_full": 33
+      }
+    },
+    "dev": {
+      "union10_dense_same_pool": {
+        "ndcg": 0.6539183296494898,
+        "recall": 0.7848484848484848,
+        "hit": 0.7878787878787878,
+        "queries": 165,
+        "queries_losing_gold_vs_full": 0,
+        "queries_gaining_gold_vs_full": 0,
+        "gold_documents_lost_vs_full": 0,
+        "gold_documents_gained_vs_full": 0
+      },
+      "union10_lexical_same_pool": {
+        "ndcg": 0.36267360447083086,
+        "recall": 0.5535353535353535,
+        "hit": 0.5636363636363636,
+        "queries": 165,
+        "queries_losing_gold_vs_full": 47,
+        "queries_gaining_gold_vs_full": 8,
+        "gold_documents_lost_vs_full": 50,
+        "gold_documents_gained_vs_full": 8
+      },
+      "union10_rrf_full_depth_rank": {
+        "ndcg": 0.5774877325548601,
+        "recall": 0.7808080808080807,
+        "hit": 0.793939393939394,
+        "queries": 165,
+        "queries_losing_gold_vs_full": 9,
+        "queries_gaining_gold_vs_full": 8,
+        "gold_documents_lost_vs_full": 9,
+        "gold_documents_gained_vs_full": 8
+      },
+      "union10_rrf_pool_rank": {
+        "ndcg": 0.600567605687013,
+        "recall": 0.7989898989898989,
+        "hit": 0.8121212121212121,
+        "queries": 165,
+        "queries_losing_gold_vs_full": 5,
+        "queries_gaining_gold_vs_full": 7,
+        "gold_documents_lost_vs_full": 5,
+        "gold_documents_gained_vs_full": 7
+      },
+      "union10_rrf_truncated_sources": {
+        "ndcg": 0.5871687860535274,
+        "recall": 0.7848484848484848,
+        "hit": 0.793939393939394,
+        "queries": 165,
+        "queries_losing_gold_vs_full": 6,
+        "queries_gaining_gold_vs_full": 5,
+        "gold_documents_lost_vs_full": 6,
+        "gold_documents_gained_vs_full": 5
+      },
+      "union100_dense_same_pool": {
+        "ndcg": 0.6539183296494898,
+        "recall": 0.7848484848484848,
+        "hit": 0.7878787878787878,
+        "queries": 165,
+        "queries_losing_gold_vs_full": 0,
+        "queries_gaining_gold_vs_full": 0,
+        "gold_documents_lost_vs_full": 0,
+        "gold_documents_gained_vs_full": 0
+      },
+      "union100_lexical_same_pool": {
+        "ndcg": 0.36267360447083086,
+        "recall": 0.5535353535353535,
+        "hit": 0.5636363636363636,
+        "queries": 165,
+        "queries_losing_gold_vs_full": 47,
+        "queries_gaining_gold_vs_full": 8,
+        "gold_documents_lost_vs_full": 50,
+        "gold_documents_gained_vs_full": 8
+      },
+      "union100_rrf_full_depth_rank": {
+        "ndcg": 0.5676644515503817,
+        "recall": 0.7686868686868686,
+        "hit": 0.7818181818181819,
+        "queries": 165,
+        "queries_losing_gold_vs_full": 13,
+        "queries_gaining_gold_vs_full": 10,
+        "gold_documents_lost_vs_full": 13,
+        "gold_documents_gained_vs_full": 10
+      },
+      "union100_rrf_pool_rank": {
+        "ndcg": 0.5736395088012307,
+        "recall": 0.7808080808080807,
+        "hit": 0.793939393939394,
+        "queries": 165,
+        "queries_losing_gold_vs_full": 10,
+        "queries_gaining_gold_vs_full": 9,
+        "gold_documents_lost_vs_full": 10,
+        "gold_documents_gained_vs_full": 9
+      },
+      "union100_rrf_truncated_sources": {
+        "ndcg": 0.5658525393858861,
+        "recall": 0.7686868686868686,
+        "hit": 0.7818181818181819,
+        "queries": 165,
+        "queries_losing_gold_vs_full": 13,
+        "queries_gaining_gold_vs_full": 10,
+        "gold_documents_lost_vs_full": 13,
+        "gold_documents_gained_vs_full": 10
+      }
+    }
+  },
+  "contrasts": {
+    "fit": {
+      "union10_rrf_full_depth_rank_minus_dense_same_pool": {
+        "delta_ndcg": -0.11166872526705027,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.13534553537578348,
+          -0.08790580948143809
+        ],
+        "win_tie_loss_queries": [
+          98,
+          313,
+          229
+        ]
+      },
+      "union10_rrf_pool_rank_minus_dense_same_pool": {
+        "delta_ndcg": -0.07318300421997015,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.09217494524454704,
+          -0.05387840689200897
+        ],
+        "win_tie_loss_queries": [
+          93,
+          339,
+          208
+        ]
+      },
+      "union10_rrf_truncated_sources_minus_dense_same_pool": {
+        "delta_ndcg": -0.09044356217406432,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.10903464975089276,
+          -0.07156267761660637
+        ],
+        "win_tie_loss_queries": [
+          81,
+          314,
+          245
+        ]
+      },
+      "union100_rrf_full_depth_rank_minus_dense_same_pool": {
+        "delta_ndcg": -0.1243851250372078,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.1498303294715773,
+          -0.09877890985848937
+        ],
+        "win_tie_loss_queries": [
+          107,
+          298,
+          235
+        ]
+      },
+      "union100_rrf_pool_rank_minus_dense_same_pool": {
+        "delta_ndcg": -0.11864698689906703,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.1440783874007731,
+          -0.09376160427608189
+        ],
+        "win_tie_loss_queries": [
+          103,
+          306,
+          231
+        ]
+      },
+      "union100_rrf_truncated_sources_minus_dense_same_pool": {
+        "delta_ndcg": -0.12851589349658818,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.15484864543746094,
+          -0.10281350270564954
+        ],
+        "win_tie_loss_queries": [
+          106,
+          297,
+          237
+        ]
+      }
+    },
+    "dev": {
+      "union10_rrf_full_depth_rank_minus_dense_same_pool": {
+        "delta_ndcg": -0.07643059709462977,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.11872102610065953,
+          -0.034194836144184705
+        ],
+        "win_tie_loss_queries": [
+          25,
+          94,
+          46
+        ]
+      },
+      "union10_rrf_pool_rank_minus_dense_same_pool": {
+        "delta_ndcg": -0.05335072396247689,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.0889212796963335,
+          -0.01854829481966786
+        ],
+        "win_tie_loss_queries": [
+          24,
+          94,
+          47
+        ]
+      },
+      "union10_rrf_truncated_sources_minus_dense_same_pool": {
+        "delta_ndcg": -0.06674954359596241,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.10174071105481004,
+          -0.032752057703332636
+        ],
+        "win_tie_loss_queries": [
+          22,
+          91,
+          52
+        ]
+      },
+      "union100_rrf_full_depth_rank_minus_dense_same_pool": {
+        "delta_ndcg": -0.08625387809910805,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.1320402628008435,
+          -0.04180420211134954
+        ],
+        "win_tie_loss_queries": [
+          27,
+          89,
+          49
+        ]
+      },
+      "union100_rrf_pool_rank_minus_dense_same_pool": {
+        "delta_ndcg": -0.08027882084825896,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.123397702550931,
+          -0.03749164876118446
+        ],
+        "win_tie_loss_queries": [
+          26,
+          90,
+          49
+        ]
+      },
+      "union100_rrf_truncated_sources_minus_dense_same_pool": {
+        "delta_ndcg": -0.08806579026360364,
+        "paired_query_bootstrap95_conditional_on_fixed_arms": [
+          -0.13480709966184723,
+          -0.0431692160608009
+        ],
+        "win_tie_loss_queries": [
+          27,
+          89,
+          49
+        ]
+      }
+    }
+  },
+  "coverage_upper_bounds": {
+    "fit": {
+      "10": {
+        "queries": 640,
+        "pool_size": 17.4671875,
+        "coverage_recall": 0.838671875,
+        "oracle_recall_at10": 0.838671875,
+        "oracle_ndcg_at10": 0.8408513846623762,
+        "dense_at_source_depth_coverage_recall": 0.799453125,
+        "lexical_at_source_depth_coverage_recall": 0.4983854166666667,
+        "lexical_adds_gold_beyond_dense_top10": 28,
+        "lexical_rescues_dense_no_hit_at10": 23,
+        "lexical_adds_gold_beyond_dense_at_source_depth": 28,
+        "lexical_rescues_dense_no_hit_at_source_depth": 23
+      },
+      "100": {
+        "queries": 640,
+        "pool_size": 167.0296875,
+        "coverage_recall": 0.9598958333333332,
+        "oracle_recall_at10": 0.9598958333333332,
+        "oracle_ndcg_at10": 0.9609114219453735,
+        "dense_at_source_depth_coverage_recall": 0.9372395833333332,
+        "lexical_at_source_depth_coverage_recall": 0.8302083333333332,
+        "lexical_adds_gold_beyond_dense_top10": 88,
+        "lexical_rescues_dense_no_hit_at10": 76,
+        "lexical_adds_gold_beyond_dense_at_source_depth": 16,
+        "lexical_rescues_dense_no_hit_at_source_depth": 13
+      }
+    },
+    "dev": {
+      "10": {
+        "queries": 165,
+        "pool_size": 17.496969696969696,
+        "coverage_recall": 0.8292929292929292,
+        "oracle_recall_at10": 0.8292929292929292,
+        "oracle_ndcg_at10": 0.8308025813259893,
+        "dense_at_source_depth_coverage_recall": 0.7848484848484848,
+        "lexical_at_source_depth_coverage_recall": 0.5535353535353535,
+        "lexical_adds_gold_beyond_dense_top10": 8,
+        "lexical_rescues_dense_no_hit_at10": 8,
+        "lexical_adds_gold_beyond_dense_at_source_depth": 8,
+        "lexical_rescues_dense_no_hit_at_source_depth": 8
+      },
+      "100": {
+        "queries": 165,
+        "pool_size": 168.53939393939393,
+        "coverage_recall": 0.9454545454545454,
+        "oracle_recall_at10": 0.9454545454545454,
+        "oracle_ndcg_at10": 0.9454545454545454,
+        "dense_at_source_depth_coverage_recall": 0.9313131313131312,
+        "lexical_at_source_depth_coverage_recall": 0.8272727272727273,
+        "lexical_adds_gold_beyond_dense_top10": 18,
+        "lexical_rescues_dense_no_hit_at10": 17,
+        "lexical_adds_gold_beyond_dense_at_source_depth": 3,
+        "lexical_rescues_dense_no_hit_at_source_depth": 2
+      }
+    }
+  },
+  "source_and_candidate_order_invariance_checks": 4830,
+  "candidate_recipe": "union of dense and TFIDF128 proxy topdepth; identical pool for all scorers; no gold injected",
+  "rrf_recipe": "c=60; global full-depth rank / within-union rank / truncated source ranks controls; stable docID tie",
+  "coverage_warning": "Oracle upper bounds use gold labels and are not a trained ranker or KD outcome"
+}

@@ -1,0 +1,1048 @@
+{
+  "survey_date": "2026-11-28",
+  "cutoff": "2026-11-28",
+  "scope": "Public-web targeted systematic nearest-work survey; not exhaustive PRISMA review. Machine reads/writes restricted to ..",
+  "evidence_policy": "Fulltext access means selected method/results passages read; no external reproduction. Numerical results are author-reported. Inferences marked I in markdown.",
+  "local_inputs_read": [
+    "GR2_Work/docs/MATRIX_EXTERNAL.md",
+    "GR2_Work/docs/EXTERNAL.md",
+    "GR2_DOI_CHIEU_WORK1_WORK2_2026-11-28.md"
+  ],
+  "search_log": [
+    {
+      "id": "P1",
+      "type": "direct_primary",
+      "urls": [
+        "https://arxiv.org/abs/2607.11465v3",
+        "https://arxiv.org/abs/2610.37707",
+        "https://arxiv.org/abs/2608.19204"
+      ],
+      "result": "All metadata and versioned HTML accessible. CrossQ identifier/submission-date mismatch retained as anomaly."
+    },
+    {
+      "id": "S1",
+      "query": "dense retrieval compression matched storage budget dimension scalar quantization JPQ joint product quantization",
+      "result": "Compression/score-distillation/theory leads; no exhaustive hit count."
+    },
+    {
+      "id": "S2",
+      "query": "dense retrieval distillation candidate selection negative mining labels teacher scores 2026",
+      "result": "Beyond Hard Negatives discovered and primary v2 opened."
+    },
+    {
+      "id": "S3",
+      "query": "dense lexical retrieval complementarity knowledge distillation single vector evidence retrieval limitation",
+      "result": "CLEAR discovered; author PDF opened."
+    },
+    {
+      "id": "S4",
+      "query": "\"JPQ\" \"Dense Retrieval\" Zhan 2021 arxiv",
+      "result": "JPQ primary arXiv and author repo."
+    },
+    {
+      "id": "S5",
+      "query": "\"On the Theoretical Limitations of Embedding-Based Retrieval\" arxiv",
+      "result": "arXiv v2 metadata/fulltext and official dataset repository."
+    },
+    {
+      "id": "S6",
+      "query": "\"Complement Lexical Retrieval Model\" CLEAR 2021 arxiv",
+      "result": "Author PDF."
+    },
+    {
+      "id": "S7",
+      "query": "\"LEAF\" \"Teacher-Aligned\" embedding 2026",
+      "result": "ACL metadata and PDF; checked exact L2-norm loss."
+    },
+    {
+      "id": "S8",
+      "query": "site:arxiv.org/abs/2611 dense retrieval embedding compression distillation",
+      "result": "No additional exact November nearest-work securely selected in this batch; not evidence of absence."
+    },
+    {
+      "id": "S9",
+      "query": "site:aclanthology.org/2026.emnlp-main dense retrieval compression distillation dimension",
+      "result": "Jasper-Flash and NCWP selected for metadata screening; excluded generic LLM/RAG compression hits."
+    },
+    {
+      "id": "S10",
+      "query": "\"Dimension vs. Precision\" \"2511.13057\"",
+      "result": "Primary metadata + PDF; HTML unavailable."
+    },
+    {
+      "id": "S11",
+      "query": "\"Lost in a Single Vector\" \"2606.18781\"",
+      "result": "Mirror discovery then primary arXiv fulltext."
+    }
+  ],
+  "sources": [
+    {
+      "id": "score_only_v3",
+      "title": "What Score Distillation Transfers to Compact Dense Retrievers",
+      "version": "arXiv:2607.11465v3",
+      "version_date": "2026-11-11",
+      "metadata_url": "https://arxiv.org/abs/2607.11465v3",
+      "fulltext_url": "https://arxiv.org/html/2607.11465v3",
+      "access": "M+F",
+      "read_sections": [
+        "3",
+        "4",
+        "5.1-5.5",
+        "Tables 1-2"
+      ],
+      "author_code_url": "https://github.com/kdubovikov/score-vector-distillation",
+      "code_run": false,
+      "overlap": "score KD, candidate mining, label-only controls, scale-free loss",
+      "limitations": "two students; three target collections; some one-seed controls; PairMSE learning rate not retuned",
+      "prior_version_warning": "v1 title/results in old matrix do not represent v3"
+    },
+    {
+      "id": "rrc",
+      "title": "Relevance-Guided Residual Calibration for Spectral Compression of Dense Retrieval Embeddings",
+      "version": "arXiv:2610.37707v1",
+      "version_date": "2026-10-26",
+      "metadata_url": "https://arxiv.org/abs/2610.37707v1",
+      "fulltext_url": "https://arxiv.org/html/2610.37707v1",
+      "access": "M+F",
+      "read_sections": [
+        "3",
+        "Algorithm 1",
+        "4",
+        "Tables 3-4"
+      ],
+      "author_code_url": "https://anonymous.4open.science/r/rrc-spectral-compression-B5CE/",
+      "code_run": false,
+      "publication_status": "Under Review as shown on arXiv",
+      "overlap": "qrel-guided frozen spectral map; matched storage",
+      "limitations": "reported results group averages; not MiniLM/SciFact evidence"
+    },
+    {
+      "id": "crossq",
+      "title": "CrossQ: Task-Aligned Cross-Token Conditional Quantization for Late Interaction Retrieval",
+      "version": "arXiv:2608.19204v1",
+      "displayed_version_date": "2026-06-10",
+      "metadata_url": "https://arxiv.org/abs/2608.19204v1",
+      "fulltext_url": "https://arxiv.org/html/2608.19204v1",
+      "access": "M+F",
+      "read_sections": [
+        "3-5",
+        "7-8",
+        "Appendix B passages"
+      ],
+      "anomalies": [
+        "Identifier 2608 conflicts with displayed June 10 submission date. Not silently corrected; chronology requires further source verification."
+      ],
+      "code_run": false,
+      "overlap": "ranking-aware quantization, near-tie protection, matched footprint/candidates",
+      "limitations": "multi-vector MaxSim; extra indexing work; not fixed single-vector PCA"
+    },
+    {
+      "id": "beyond_hard_negatives",
+      "title": "Beyond Hard Negatives: The Importance of Score Distribution in Knowledge Distillation",
+      "version": "arXiv:2604.04734v2",
+      "version_date": "2026-04-28",
+      "fulltext_url": "https://arxiv.org/html/2604.04734v2",
+      "access": "F",
+      "read_sections": [
+        "3",
+        "Table 2"
+      ],
+      "publication": "SIGIR 2026 as printed",
+      "overlap": "fixed-pool sampling, score-distribution diversity",
+      "limitations": "MS MARCO training; specified teachers/objectives"
+    },
+    {
+      "id": "margin_mse",
+      "title": "Improving Efficient Neural Ranking Models with Cross-Architecture Knowledge Distillation",
+      "version": "arXiv:2010.02666v2",
+      "version_date": "2021-01-22",
+      "fulltext_url": "https://arxiv.org/html/2010.02666v2",
+      "access": "F",
+      "read_sections": [
+        "3",
+        "5",
+        "6"
+      ],
+      "overlap": "margin-score KD",
+      "limitations": "offset invariant but scale dependent; teacher may disagree with qrel"
+    },
+    {
+      "id": "pairdistill",
+      "title": "PairDistill: Pairwise Relevance Distillation for Dense Retrieval",
+      "version": "EMNLP 2024 proceedings",
+      "metadata_url": "https://aclanthology.org/2024.emnlp-main.1013/",
+      "fulltext_url": "https://aclanthology.org/2024.emnlp-main.1013.pdf",
+      "access": "M+F",
+      "read_sections": [
+        "4.1-4.3",
+        "Table 1"
+      ],
+      "author_code_url": "https://github.com/MiuLab/PairDistill",
+      "overlap": "near-rank pair selection; pairwise teacher; iterative refresh",
+      "code_run": false
+    },
+    {
+      "id": "rankdistil",
+      "title": "RankDistil: Knowledge Distillation for Ranking",
+      "version": "AISTATS 2021 proceedings",
+      "fulltext_url": "https://proceedings.mlr.press/v130/reddi21a/reddi21a.pdf",
+      "access": "F",
+      "read_sections": [
+        "method overview",
+        "Algorithm 1"
+      ],
+      "overlap": "teacher prefix preservation; sampled hard tail",
+      "numerical_results": "Not transcribed in this pass"
+    },
+    {
+      "id": "gpl",
+      "title": "GPL: Generative Pseudo Labeling for Unsupervised Domain Adaptation of Dense Retrieval",
+      "version": "NAACL 2022 proceedings",
+      "fulltext_url": "https://aclanthology.org/2022.naacl-main.168.pdf",
+      "access": "F",
+      "read_sections": [
+        "1-3"
+      ],
+      "overlap": "synthetic queries, mined negatives, pseudo-margin KD"
+    },
+    {
+      "id": "rocketqav2",
+      "title": "RocketQAv2: A Joint Training Method for Dense Passage Retrieval and Passage Re-ranking",
+      "version": "EMNLP 2021 proceedings",
+      "fulltext_url": "https://aclanthology.org/2021.emnlp-main.224.pdf",
+      "access": "F-selected",
+      "read_sections": [
+        "1-3 selected passages"
+      ],
+      "overlap": "dynamic listwise distillation; joint retriever/reranker",
+      "numerical_results": "Not extracted"
+    },
+    {
+      "id": "jpq",
+      "title": "Jointly Optimizing Query Encoder and Product Quantization to Improve Retrieval Performance",
+      "version": "arXiv:2108.00644v2 / CIKM 2021",
+      "version_date": "2021-08-22",
+      "fulltext_url": "https://arxiv.org/html/2108.00644v2",
+      "access": "F",
+      "read_sections": [
+        "3.1-3.5",
+        "5"
+      ],
+      "author_code_url": "https://github.com/jingtaozhan/JPQ",
+      "overlap": "ranking-oriented compressed-index training, compressed-index mining",
+      "code_run": false
+    },
+    {
+      "id": "distill_vq",
+      "title": "Distill-VQ: Learning Retrieval Oriented Vector Quantization By Distilling Knowledge from Dense Embeddings",
+      "version": "arXiv:2204.00185v2 / SIGIR 2022",
+      "version_date": "2022-04-28",
+      "fulltext_url": "https://arxiv.org/html/2204.00185v2",
+      "access": "F",
+      "read_sections": [
+        "3 overview",
+        "4 overview"
+      ],
+      "overlap": "frozen dense teacher scores to IVF/PQ",
+      "numerical_results": "No new table values transcribed"
+    },
+    {
+      "id": "matryoshka_adaptor",
+      "title": "Matryoshka-Adaptor: Unsupervised and Supervised Tuning for Smaller Embedding Dimensions",
+      "version": "EMNLP 2024 proceedings",
+      "metadata_url": "https://aclanthology.org/2024.emnlp-main.576/",
+      "fulltext_url": "https://aclanthology.org/2024.emnlp-main.576.pdf",
+      "access": "M+F",
+      "read_sections": [
+        "3",
+        "4",
+        "5 overview"
+      ],
+      "overlap": "frozen adaptor; pairwise/top-neighbor cosine preservation; supervised width compression"
+    },
+    {
+      "id": "spectemp",
+      "title": "Spectral Tempering for Embedding Compression in Dense Passage Retrieval",
+      "version": "arXiv:2603.19339v2 / SIGIR 2026",
+      "version_date": "2026-04-16",
+      "fulltext_url": "https://arxiv.org/html/2603.19339v2",
+      "access": "F",
+      "read_sections": [
+        "3 overview",
+        "4 overview"
+      ],
+      "author_code_url": "https://github.com/liyongkang123/SpecTemp",
+      "overlap": "learning-free spectral compression stronger than plain PCA",
+      "code_run": false
+    },
+    {
+      "id": "dive",
+      "title": "DIVE: Embedding Compression via Self-Limiting Gradient Updates",
+      "version": "arXiv:2605.20689v2",
+      "version_date": "2026-07-14",
+      "fulltext_url": "https://arxiv.org/html/2605.20689v2",
+      "access": "F",
+      "read_sections": [
+        "3.1-3.2",
+        "4.4-4.7",
+        "Table 3"
+      ],
+      "overlap": "hinge-gated supervision, geometry KD, frozen compression adaptor"
+    },
+    {
+      "id": "dimension_precision",
+      "title": "Dimension vs. Precision: A Comparative Analysis of Autoencoders and Quantization for Efficient Vector Retrieval on BEIR SciFact",
+      "version": "arXiv:2511.13057v2",
+      "version_date": "2025-11-18",
+      "metadata_url": "https://arxiv.org/abs/2511.13057v2",
+      "fulltext_url": "https://arxiv.org/pdf/2511.13057v2",
+      "access": "M+F",
+      "read_sections": [
+        "3.1-3.4"
+      ],
+      "important_correction": "AE retrieval evaluates reconstructed 384D vectors, not direct latent-space cosine. Compact-storage/decoding/scan claims require care.",
+      "failed_html_url": "https://arxiv.org/html/2511.13057v2",
+      "failed_html_status": "404"
+    },
+    {
+      "id": "quantization_limits",
+      "title": "What Limits Does Quantization Place on Dense Top-k Retrieval? A Theoretical Study",
+      "version": "arXiv:2606.11780v1",
+      "version_date": "2026-06-10",
+      "fulltext_url": "https://arxiv.org/html/2606.11780v1",
+      "access": "F",
+      "read_sections": [
+        "3-8 selected setup/claims"
+      ],
+      "overlap": "precision/dimension universal capacity bounds",
+      "limitations": "existence and finite-alphabet assumptions; not dataset-specific quality prediction"
+    },
+    {
+      "id": "clear",
+      "title": "Complement Lexical Retrieval Model with Semantic Residual Embeddings",
+      "version": "ECIR 2021 author PDF",
+      "fulltext_url": "https://www.cs.cmu.edu/~callan/Papers/ecir21-Luyu-Gao-a.pdf",
+      "access": "F",
+      "read_sections": [
+        "1",
+        "3",
+        "Eqs 5-7"
+      ],
+      "overlap": "lexical-error negatives and residual-margin dense training",
+      "limitations": "deployed hybrid keeps both signals"
+    },
+    {
+      "id": "fusion_tax",
+      "title": "The Fusion Tax: A Diagnostic Analysis of When Hybrid Retrieval Hurts",
+      "version": "arXiv:2610.30612v1",
+      "version_date": "2026-10-22",
+      "fulltext_url": "https://arxiv.org/html/2610.30612v1",
+      "access": "F",
+      "read_sections": [
+        "III-V selected passages"
+      ],
+      "overlap": "per-query hybrid harm, agreement and routing",
+      "limitations": "within-corpus predictability does not ensure cross-corpus routing"
+    },
+    {
+      "id": "dice",
+      "title": "Lost in a Single Vector: Improving Long-Document Retrieval with Chunk Evidence Aggregation",
+      "version": "arXiv:2606.18781v1",
+      "version_date": "2026-06-17",
+      "fulltext_url": "https://arxiv.org/html/2606.18781v1",
+      "access": "F",
+      "read_sections": [
+        "2-4 selected passages"
+      ],
+      "author_code_url": "https://github.com/PunchlineAAAA/DICE",
+      "overlap": "evidence dilution diagnostic; chunk-to-single-vector aggregation",
+      "limitations": "long-document setting; extra offline encoding",
+      "code_run": false
+    },
+    {
+      "id": "limit",
+      "title": "On the Theoretical Limitations of Embedding-Based Retrieval",
+      "version": "arXiv:2508.21038v2 / ICLR 2026",
+      "version_date": "2026-03-12",
+      "metadata_url": "https://arxiv.org/abs/2508.21038v2",
+      "fulltext_url": "https://arxiv.org/html/2508.21038v2",
+      "access": "M+F",
+      "read_sections": [
+        "3-5 setup/overview"
+      ],
+      "author_code_url": "https://github.com/google-deepmind/limit",
+      "limitations": "capacity/existence/learnability/precision assumptions must not be merged into a SciFact64 impossibility claim",
+      "code_run": false
+    },
+    {
+      "id": "scifact",
+      "title": "Fact or Fiction: Verifying Scientific Claims",
+      "version": "EMNLP 2020 proceedings",
+      "metadata_url": "https://aclanthology.org/2020.emnlp-main.609/",
+      "access": "M/A",
+      "overlap": "retrieval, rationale and stance are distinct targets",
+      "fulltext_read": false
+    },
+    {
+      "id": "leaf",
+      "title": "LEAF: Knowledge Distillation of Text Embedding Models with Teacher-Aligned Representations",
+      "version": "ACL 2026 proceedings",
+      "metadata_url": "https://aclanthology.org/2026.acl-long.2008/",
+      "fulltext_url": "https://aclanthology.org/2026.acl-long.2008.pdf",
+      "access": "M+F",
+      "read_sections": [
+        "3 Eq 3",
+        "Figure 1",
+        "Appendix B selected passages"
+      ],
+      "important_correction": "Printed loss Eq 3 is L2 norm, not squared L2/MSE. Model parameter compression does not automatically reduce teacher-space vector width.",
+      "overlap": "black-box embedding alignment; asymmetric encoder compression"
+    },
+    {
+      "id": "jasper_flash",
+      "title": "Jasper-Flash: Elastic Token Compression and Progressive Distillation for Inference-Scalable Text Embedding Models",
+      "version": "EMNLP 2026 proceedings",
+      "metadata_url": "https://aclanthology.org/2026.emnlp-main.1125/",
+      "access": "M/A",
+      "fulltext_read": false,
+      "unknown": [
+        "exact loss",
+        "tensor implementation",
+        "gradient",
+        "table values"
+      ],
+      "overlap": "encoder token compression and progressive multi-teacher distillation"
+    },
+    {
+      "id": "ncwp",
+      "title": "Label-Free Post-hoc Alignment of Frozen Language Model Hidden States for Sentence-Similarity Retrieval",
+      "version": "EMNLP 2026 proceedings",
+      "metadata_url": "https://aclanthology.org/2026.emnlp-main.2323/",
+      "access": "M/A",
+      "fulltext_read": false,
+      "unknown": [
+        "exact equations",
+        "implementation",
+        "table values"
+      ],
+      "overlap": "label-free post-hoc geometry and compression"
+    },
+    {
+      "id": "ptq_breaks",
+      "title": "Where Post-Training Quantization Breaks Text Embedders: A Measured Map Across Four Embedder Families",
+      "version": "arXiv:2609.16391v1",
+      "version_date": "2026-09-14",
+      "fulltext_url": "https://arxiv.org/html/2609.16391v1",
+      "access": "F",
+      "read_sections": [
+        "4.2-4.4",
+        "Tables 5,7,8"
+      ],
+      "overlap": "boundary eviction and qrel-aware ranking-stability audit",
+      "limitations": "weight quantization; measured fake quantization not kernel speed claim"
+    },
+    {
+      "id": "balancing_hierarchical",
+      "title": "Balancing hierarchical representation and quantization: A performance trade-off in text embeddings",
+      "version": "arXiv:2611.06859v1",
+      "version_date": "2026-11-04",
+      "metadata_url": "https://arxiv.org/abs/2611.06859v1",
+      "fulltext_url": "https://arxiv.org/html/2611.06859v1",
+      "access": "M+F",
+      "read_sections": [
+        "3",
+        "abstract/results summary",
+        "limitations headings"
+      ],
+      "publication": "Information Sciences 763 (2027) 124271; author version says online 2026-10-08",
+      "overlap": "width, bits and inference-layer factorial benchmark",
+      "limitations": "theoretical payload; single-run evaluation times; no controlled alternative-compression comparison"
+    },
+    {
+      "id": "tct_colbert",
+      "title": "Distilling Dense Representations for Ranking using Tightly-Coupled Teachers",
+      "version": "arXiv:2010.11386v1",
+      "version_date": "2020-10-22",
+      "fulltext_url": "https://arxiv.org/html/2010.11386v1",
+      "access": "F",
+      "read_sections": [
+        "3.1",
+        "3.2"
+      ],
+      "overlap": "frozen ColBERT MaxSim teacher to mean-pooled single-vector student, label CE plus KL",
+      "limitations": "relevance score transfer does not establish annotated-rationale transfer",
+      "numerical_results": "No new numerical table transcription"
+    },
+    {
+      "id": "learn_to_pool",
+      "title": "Learn to Pool — Lightweight Fine-Tuning for Flexible Multi-Vector Compression",
+      "inherited_primary_url": "https://arxiv.org/html/2607.06036",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "binary_filter",
+      "title": "Training-Free Binary Projection Filtering for Dense Retrieval",
+      "inherited_primary_url": "https://www.mdpi.com/2078-2489/17/5/514",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "more_than_efficiency",
+      "title": "More Than Efficiency: Embedding Compression Improves Domain Adaptation in Dense Retrieval",
+      "inherited_primary_url": "https://arxiv.org/html/2601.13525v3",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "rd_suite",
+      "title": "RD-Suite — A Benchmark for Ranking Distillation",
+      "inherited_primary_url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/701eba0f98c6f28ffee0de5969d8d034-Paper-Datasets_and_Benchmarks.pdf",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "adam",
+      "title": "ADAM — Dense Retrieval Distillation with Adaptive Dark Examples",
+      "inherited_primary_url": "https://aclanthology.org/2024.findings-acl.692.pdf",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "adaptive_gkl",
+      "title": "On Adaptive Knowledge Distillation with Generalized KL-Divergence Loss for Ranking Model Refinement",
+      "inherited_primary_url": "https://sites.cs.ucsb.edu/~tyang/papers/tir24.pdf",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "embeddistill",
+      "title": "EmbedDistill — A Geometric Knowledge Distillation for Information Retrieval",
+      "inherited_primary_url": "https://arxiv.org/html/2301.12005",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "align_then_adapt",
+      "title": "Align Then Adapt: Label-Efficient Adapter Learning for Asymmetric Dense Retrieval",
+      "inherited_primary_url": "https://aclanthology.org/2026.emnlp-main.715.pdf",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "householder",
+      "title": "Distilling Large Embeddings via Hyperspherical Householder Quantization",
+      "inherited_primary_url": "https://aclanthology.org/2026.acl-long.482.pdf",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "smec",
+      "title": "SMEC — Rethinking Matryoshka Representation Learning for Retrieval",
+      "inherited_primary_url": "https://aclanthology.org/2025.emnlp-main.1332.pdf",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "mrl",
+      "title": "Matryoshka Representation Learning",
+      "inherited_primary_url": "https://arxiv.org/html/2205.13147",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    },
+    {
+      "id": "rrf",
+      "title": "Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods",
+      "inherited_primary_url": "https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf",
+      "version": "Inherited matrix version; not independently checked this pass",
+      "access": "inherited-unverified",
+      "fulltext_read": false,
+      "results_reused": false,
+      "reason": "Coverage inventory only. Not an independent support for current novelty or numerical claims."
+    }
+  ],
+  "failed_accesses": [
+    {
+      "url": "https://arxiv.org/html/2508.21038v3",
+      "status": "404",
+      "resolution": "Metadata latest is v2; opened v2."
+    },
+    {
+      "url": "https://arxiv.org/html/2509.12539v3",
+      "status": "404",
+      "resolution": "Used ACL proceedings PDF for LEAF; did not infer absence of paper."
+    },
+    {
+      "url": "https://arxiv.org/html/2511.13057v2",
+      "status": "404",
+      "resolution": "Primary PDF accessible."
+    }
+  ],
+  "not_done": [
+    "No code cloning/runs or external reproduction",
+    "No exhaustive database export/citation graph",
+    "No novel method claimed",
+    "No silent correction of CrossQ date anomaly",
+    "No results invented for metadata-only papers"
+  ],
+  "inherited_matrix_coverage": [
+    {
+      "original_row": 1,
+      "source_id": "ptq_breaks",
+      "titles_and_urls": [
+        {
+          "title": "Where Post-Training Quantization Breaks Text Embedders",
+          "url": "https://arxiv.org/html/2609.16391"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[Where Post-Training Quantization Breaks Text Embedders](https://arxiv.org/html/2609.16391) · arXiv v1 · 2026"
+    },
+    {
+      "original_row": 2,
+      "source_id": "score_only_v3",
+      "titles_and_urls": [
+        {
+          "title": "Score-Only Distillation for Compact Dense Retrieval",
+          "url": "https://arxiv.org/html/2607.11465v1"
+        }
+      ],
+      "current_status": "rechecked: M+F",
+      "inherited_metadata": "[Score-Only Distillation for Compact Dense Retrieval](https://arxiv.org/html/2607.11465v1) · arXiv v1 · 2026"
+    },
+    {
+      "original_row": 3,
+      "source_id": "dive",
+      "titles_and_urls": [
+        {
+          "title": "DIVE — Embedding Compression via Self-Limiting Gradient Updates",
+          "url": "https://arxiv.org/html/2605.20689v2"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[DIVE — Embedding Compression via Self-Limiting Gradient Updates](https://arxiv.org/html/2605.20689v2) · arXiv v2 · 2026"
+    },
+    {
+      "original_row": 4,
+      "source_id": "matryoshka_adaptor",
+      "titles_and_urls": [
+        {
+          "title": "Matryoshka-Adaptor: Unsupervised and Supervised Tuning for Smaller Embedding Dimensions",
+          "url": "https://aclanthology.org/2024.emnlp-main.576/"
+        }
+      ],
+      "current_status": "rechecked: M+F",
+      "inherited_metadata": "[Matryoshka-Adaptor: Unsupervised and Supervised Tuning for Smaller Embedding Dimensions](https://aclanthology.org/2024.emnlp-main.576/) · EMNLP · 2024"
+    },
+    {
+      "original_row": 5,
+      "source_id": "rrc",
+      "titles_and_urls": [
+        {
+          "title": "Relevance-Guided Residual Calibration for Spectral Compression of Dense Retrieval Embeddings",
+          "url": "https://arxiv.org/html/2610.37707"
+        }
+      ],
+      "current_status": "rechecked: M+F",
+      "inherited_metadata": "[Relevance-Guided Residual Calibration for Spectral Compression of Dense Retrieval Embeddings](https://arxiv.org/html/2610.37707) · arXiv v1 · 2026"
+    },
+    {
+      "original_row": 6,
+      "source_id": "pairdistill",
+      "titles_and_urls": [
+        {
+          "title": "PairDistill — Pairwise Relevance Distillation for Dense Retrieval",
+          "url": "https://aclanthology.org/2024.emnlp-main.1013.pdf"
+        }
+      ],
+      "current_status": "rechecked: M+F",
+      "inherited_metadata": "[PairDistill — Pairwise Relevance Distillation for Dense Retrieval](https://aclanthology.org/2024.emnlp-main.1013.pdf) · EMNLP · 2024"
+    },
+    {
+      "original_row": 7,
+      "source_id": "crossq",
+      "titles_and_urls": [
+        {
+          "title": "CrossQ — Task-Aligned Cross-Token Conditional Quantization for Late Interaction Retrieval",
+          "url": "https://arxiv.org/html/2608.19204"
+        }
+      ],
+      "current_status": "rechecked: M+F",
+      "inherited_metadata": "[CrossQ — Task-Aligned Cross-Token Conditional Quantization for Late Interaction Retrieval](https://arxiv.org/html/2608.19204) · arXiv · 2026"
+    },
+    {
+      "original_row": 8,
+      "source_id": "distill_vq",
+      "titles_and_urls": [
+        {
+          "title": "Distill-VQ — Learning Retrieval Oriented Vector Quantization by Distilling Knowledge from Dense Embeddings",
+          "url": "https://arxiv.org/pdf/2204.00185"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[Distill-VQ — Learning Retrieval Oriented Vector Quantization by Distilling Knowledge from Dense Embeddings](https://arxiv.org/pdf/2204.00185) · SIGIR · 2022"
+    },
+    {
+      "original_row": 9,
+      "source_id": "learn_to_pool",
+      "titles_and_urls": [
+        {
+          "title": "Learn to Pool — Lightweight Fine-Tuning for Flexible Multi-Vector Compression",
+          "url": "https://arxiv.org/html/2607.06036"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[Learn to Pool — Lightweight Fine-Tuning for Flexible Multi-Vector Compression](https://arxiv.org/html/2607.06036) · LIR@ECIR · 2026"
+    },
+    {
+      "original_row": 10,
+      "source_id": "binary_filter",
+      "titles_and_urls": [
+        {
+          "title": "Training-Free Binary Projection Filtering for Dense Retrieval",
+          "url": "https://www.mdpi.com/2078-2489/17/5/514"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[Training-Free Binary Projection Filtering for Dense Retrieval](https://www.mdpi.com/2078-2489/17/5/514) · Information · 2026"
+    },
+    {
+      "original_row": 11,
+      "source_id": "more_than_efficiency",
+      "titles_and_urls": [
+        {
+          "title": "More Than Efficiency: Embedding Compression Improves Domain Adaptation in Dense Retrieval",
+          "url": "https://arxiv.org/html/2601.13525v3"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[More Than Efficiency: Embedding Compression Improves Domain Adaptation in Dense Retrieval](https://arxiv.org/html/2601.13525v3) · SURGeLLM@ACL · 2026"
+    },
+    {
+      "original_row": 12,
+      "source_id": "fusion_tax",
+      "titles_and_urls": [
+        {
+          "title": "The Fusion Tax — A Diagnostic Analysis of When Hybrid Retrieval Hurts",
+          "url": "https://arxiv.org/html/2610.30612"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[The Fusion Tax — A Diagnostic Analysis of When Hybrid Retrieval Hurts](https://arxiv.org/html/2610.30612) · IEEE Access · 2026"
+    },
+    {
+      "original_row": 13,
+      "source_id": "balancing_hierarchical",
+      "titles_and_urls": [
+        {
+          "title": "Balancing hierarchical representation and quantization — A performance trade-off in text embeddings",
+          "url": "https://arxiv.org/html/2611.06859"
+        }
+      ],
+      "current_status": "rechecked: M+F",
+      "inherited_metadata": "[Balancing hierarchical representation and quantization — A performance trade-off in text embeddings](https://arxiv.org/html/2611.06859) · bản công khai 04/11/2026, Information Sciences vol. 763 ghi 2027"
+    },
+    {
+      "original_row": 14,
+      "source_id": "margin_mse",
+      "titles_and_urls": [
+        {
+          "title": "Improving Efficient Neural Ranking Models with Cross-Architecture Knowledge Distillation",
+          "url": "https://arxiv.org/html/2010.02666"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[Improving Efficient Neural Ranking Models with Cross-Architecture Knowledge Distillation](https://arxiv.org/html/2010.02666) · arXiv v1 2020, v2 2021"
+    },
+    {
+      "original_row": 15,
+      "source_id": "rankdistil",
+      "titles_and_urls": [
+        {
+          "title": "RankDistil — Knowledge Distillation for Ranking",
+          "url": "https://proceedings.mlr.press/v130/reddi21a/reddi21a.pdf"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[RankDistil — Knowledge Distillation for Ranking](https://proceedings.mlr.press/v130/reddi21a/reddi21a.pdf) · AISTATS · 2021"
+    },
+    {
+      "original_row": 16,
+      "source_id": "rd_suite",
+      "titles_and_urls": [
+        {
+          "title": "RD-Suite — A Benchmark for Ranking Distillation",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/701eba0f98c6f28ffee0de5969d8d034-Paper-Datasets_and_Benchmarks.pdf"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[RD-Suite — A Benchmark for Ranking Distillation](https://proceedings.neurips.cc/paper_files/paper/2023/file/701eba0f98c6f28ffee0de5969d8d034-Paper-Datasets_and_Benchmarks.pdf) · NeurIPS Datasets and Benchmarks · 2023"
+    },
+    {
+      "original_row": 17,
+      "source_id": "gpl",
+      "titles_and_urls": [
+        {
+          "title": "GPL — Generative Pseudo Labeling for Unsupervised Domain Adaptation of Dense Retrieval",
+          "url": "https://aclanthology.org/2022.naacl-main.168.pdf"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[GPL — Generative Pseudo Labeling for Unsupervised Domain Adaptation of Dense Retrieval](https://aclanthology.org/2022.naacl-main.168.pdf) · NAACL · 2022"
+    },
+    {
+      "original_row": 18,
+      "source_id": "rocketqav2",
+      "titles_and_urls": [
+        {
+          "title": "RocketQAv2 — A Joint Training Method for Dense Passage Retrieval and Passage Re-ranking",
+          "url": "https://aclanthology.org/2021.emnlp-main.224.pdf"
+        }
+      ],
+      "current_status": "rechecked: F-selected",
+      "inherited_metadata": "[RocketQAv2 — A Joint Training Method for Dense Passage Retrieval and Passage Re-ranking](https://aclanthology.org/2021.emnlp-main.224.pdf) · EMNLP · 2021"
+    },
+    {
+      "original_row": 19,
+      "source_id": "adam",
+      "titles_and_urls": [
+        {
+          "title": "ADAM — Dense Retrieval Distillation with Adaptive Dark Examples",
+          "url": "https://aclanthology.org/2024.findings-acl.692.pdf"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[ADAM — Dense Retrieval Distillation with Adaptive Dark Examples](https://aclanthology.org/2024.findings-acl.692.pdf) · Findings ACL · 2024"
+    },
+    {
+      "original_row": 20,
+      "source_id": "adaptive_gkl",
+      "titles_and_urls": [
+        {
+          "title": "On Adaptive Knowledge Distillation with Generalized KL-Divergence Loss for Ranking Model Refinement",
+          "url": "https://sites.cs.ucsb.edu/~tyang/papers/tir24.pdf"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[On Adaptive Knowledge Distillation with Generalized KL-Divergence Loss for Ranking Model Refinement](https://sites.cs.ucsb.edu/~tyang/papers/tir24.pdf) · ICTIR · 2024"
+    },
+    {
+      "original_row": 21,
+      "source_id": "embeddistill",
+      "titles_and_urls": [
+        {
+          "title": "EmbedDistill — A Geometric Knowledge Distillation for Information Retrieval",
+          "url": "https://arxiv.org/html/2301.12005"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[EmbedDistill — A Geometric Knowledge Distillation for Information Retrieval](https://arxiv.org/html/2301.12005) · ICLR · 2023"
+    },
+    {
+      "original_row": 22,
+      "source_id": "align_then_adapt",
+      "titles_and_urls": [
+        {
+          "title": "Align Then Adapt: Label-Efficient Adapter Learning for Asymmetric Dense Retrieval",
+          "url": "https://aclanthology.org/2026.emnlp-main.715.pdf"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[Align Then Adapt: Label-Efficient Adapter Learning for Asymmetric Dense Retrieval](https://aclanthology.org/2026.emnlp-main.715.pdf) · EMNLP · 2026"
+    },
+    {
+      "original_row": 23,
+      "source_id": "leaf",
+      "titles_and_urls": [
+        {
+          "title": "LEAF — Knowledge Distillation of Text Embedding Models with Teacher-Aligned Representations",
+          "url": "https://aclanthology.org/2026.acl-long.2008.pdf"
+        }
+      ],
+      "current_status": "rechecked: M+F",
+      "inherited_metadata": "[LEAF — Knowledge Distillation of Text Embedding Models with Teacher-Aligned Representations](https://aclanthology.org/2026.acl-long.2008.pdf) · ACL · 2026"
+    },
+    {
+      "original_row": 24,
+      "source_id": "tct_colbert",
+      "titles_and_urls": [
+        {
+          "title": "Distilling Dense Representations for Ranking using Tightly-Coupled Teachers",
+          "url": "https://arxiv.org/html/2010.11386"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[Distilling Dense Representations for Ranking using Tightly-Coupled Teachers](https://arxiv.org/html/2010.11386) · arXiv · 2020"
+    },
+    {
+      "original_row": 25,
+      "source_id": "dice",
+      "titles_and_urls": [
+        {
+          "title": "Lost in a Single Vector: Improving Long-Document Retrieval with Chunk Evidence Aggregation",
+          "url": "https://arxiv.org/html/2606.18781"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[Lost in a Single Vector: Improving Long-Document Retrieval with Chunk Evidence Aggregation](https://arxiv.org/html/2606.18781) · arXiv v1 · 2026"
+    },
+    {
+      "original_row": 26,
+      "source_id": "householder",
+      "titles_and_urls": [
+        {
+          "title": "Distilling Large Embeddings via Hyperspherical Householder Quantization",
+          "url": "https://aclanthology.org/2026.acl-long.482.pdf"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[Distilling Large Embeddings via Hyperspherical Householder Quantization](https://aclanthology.org/2026.acl-long.482.pdf) · ACL · 2026"
+    },
+    {
+      "original_row": 27,
+      "source_id": "jpq",
+      "titles_and_urls": [
+        {
+          "title": "Joint Optimization of Query Encoder and Product Quantization to Improve Retrieval Performance",
+          "url": "https://arxiv.org/html/2108.00644"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[Joint Optimization of Query Encoder and Product Quantization to Improve Retrieval Performance](https://arxiv.org/html/2108.00644) · CIKM · 2021"
+    },
+    {
+      "original_row": 28,
+      "source_id": "spectemp",
+      "titles_and_urls": [
+        {
+          "title": "Spectral Tempering for Embedding Compression in Dense Passage Retrieval",
+          "url": "https://arxiv.org/html/2603.19339"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[Spectral Tempering for Embedding Compression in Dense Passage Retrieval](https://arxiv.org/html/2603.19339) · SIGIR · 2026"
+    },
+    {
+      "original_row": 29,
+      "source_id": "smec",
+      "titles_and_urls": [
+        {
+          "title": "SMEC — Rethinking Matryoshka Representation Learning for Retrieval",
+          "url": "https://aclanthology.org/2025.emnlp-main.1332.pdf"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[SMEC — Rethinking Matryoshka Representation Learning for Retrieval](https://aclanthology.org/2025.emnlp-main.1332.pdf) · EMNLP · 2025"
+    },
+    {
+      "original_row": 30,
+      "source_id": "mrl",
+      "titles_and_urls": [
+        {
+          "title": "Matryoshka Representation Learning",
+          "url": "https://arxiv.org/html/2205.13147"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[Matryoshka Representation Learning](https://arxiv.org/html/2205.13147) · NeurIPS · 2022"
+    },
+    {
+      "original_row": 31,
+      "source_id": "dimension_precision",
+      "titles_and_urls": [
+        {
+          "title": "Dimension vs. Precision — A Comparative Analysis of Autoencoders and Quantization for Efficient Vector Retrieval on BEIR SciFact",
+          "url": "https://arxiv.org/abs/2511.13057"
+        }
+      ],
+      "current_status": "rechecked: M+F",
+      "inherited_metadata": "[Dimension vs. Precision — A Comparative Analysis of Autoencoders and Quantization for Efficient Vector Retrieval on BEIR SciFact](https://arxiv.org/abs/2511.13057) · arXiv v2 · 2025"
+    },
+    {
+      "original_row": 32,
+      "source_id": "quantization_limits",
+      "titles_and_urls": [
+        {
+          "title": "What Limits Does Quantization Place on Dense Top-k Retrieval? A Theoretical Study",
+          "url": "https://arxiv.org/html/2606.11780"
+        }
+      ],
+      "current_status": "rechecked: F",
+      "inherited_metadata": "[What Limits Does Quantization Place on Dense Top-k Retrieval? A Theoretical Study](https://arxiv.org/html/2606.11780) · arXiv · 2026"
+    },
+    {
+      "original_row": 33,
+      "source_id": "rrf",
+      "titles_and_urls": [
+        {
+          "title": "Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods",
+          "url": "https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf"
+        }
+      ],
+      "current_status": "inherited-unverified",
+      "inherited_metadata": "[Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods](https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf) · SIGIR · 2009"
+    },
+    {
+      "original_row": 34,
+      "source_id": "scifact",
+      "titles_and_urls": [
+        {
+          "title": "Fact or Fiction — Verifying Scientific Claims",
+          "url": "https://aclanthology.org/2020.emnlp-main.609/"
+        },
+        {
+          "title": "BEIR",
+          "url": "https://arxiv.org/abs/2104.08663"
+        }
+      ],
+      "current_status": "rechecked: M/A",
+      "inherited_metadata": "[Fact or Fiction — Verifying Scientific Claims](https://aclanthology.org/2020.emnlp-main.609/) · EMNLP · 2020 và [BEIR](https://arxiv.org/abs/2104.08663) · NeurIPS Datasets and Benchmarks · 2021"
+    }
+  ],
+  "selection_criteria": {
+    "include": [
+      "Directly changes GR2 novelty, comparison or interpretation",
+      "Primary public source on or before cutoff",
+      "Compression, candidate/mining/KD attribution, hybrid complementarity, evidence or encoder efficiency"
+    ],
+    "exclude": [
+      "Generic LLM generation/KV-cache/prompt compression without retrieval mechanism transfer",
+      "Secondary/mirror sources as final support",
+      "Unverified exact future version or paper claims"
+    ],
+    "notes": "No exhaustive search hit count or all-paper fulltext reading claimed. All 34 inherited rows mapped explicitly; grouped SciFact+BEIR row retained."
+  }
+}

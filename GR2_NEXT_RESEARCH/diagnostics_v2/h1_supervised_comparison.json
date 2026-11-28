@@ -1,0 +1,575 @@
+{
+  "interpretation": "Historical supervised 64D projection versus strong precision baseline; this is not new KD training.",
+  "conditional_ci_warning": "Query bootstrap conditions on these two archived seeds. Two-level query+seed intervals exploratory with n=2 seeds.",
+  "storage": {
+    "full384_fp32": {
+      "dimensions": 384,
+      "dtype": "float32",
+      "vector_bytes": 7961088,
+      "scale_bytes": 0,
+      "index_bytes": 7961088,
+      "index_bytes_per_document": 1536.0,
+      "transform_bytes": 0,
+      "index_plus_transform_bytes": 7961088,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    },
+    "full384_fp16": {
+      "dimensions": 384,
+      "dtype": "float16",
+      "vector_bytes": 3980544,
+      "scale_bytes": 0,
+      "index_bytes": 3980544,
+      "index_bytes_per_document": 768.0,
+      "transform_bytes": 0,
+      "index_plus_transform_bytes": 3980544,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    },
+    "full384_int8_row": {
+      "dimensions": 384,
+      "dtype": "int8",
+      "vector_bytes": 1990272,
+      "scale_bytes": 20732,
+      "index_bytes": 2011004,
+      "index_bytes_per_document": 388.0,
+      "transform_bytes": 0,
+      "index_plus_transform_bytes": 2011004,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    },
+    "pca64_fp32": {
+      "dimensions": 64,
+      "dtype": "float32",
+      "vector_bytes": 1326848,
+      "scale_bytes": 0,
+      "index_bytes": 1326848,
+      "index_bytes_per_document": 256.0,
+      "transform_bytes": 99840,
+      "index_plus_transform_bytes": 1426688,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    },
+    "pca128_fp16": {
+      "dimensions": 128,
+      "dtype": "float16",
+      "vector_bytes": 1326848,
+      "scale_bytes": 0,
+      "index_bytes": 1326848,
+      "index_bytes_per_document": 256.0,
+      "transform_bytes": 198144,
+      "index_plus_transform_bytes": 1524992,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    },
+    "pca256_int8_row": {
+      "dimensions": 256,
+      "dtype": "int8",
+      "vector_bytes": 1326848,
+      "scale_bytes": 20732,
+      "index_bytes": 1347580,
+      "index_bytes_per_document": 260.0,
+      "transform_bytes": 394752,
+      "index_plus_transform_bytes": 1742332,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    },
+    "pca256_int8_global": {
+      "dimensions": 256,
+      "dtype": "int8",
+      "vector_bytes": 1326848,
+      "scale_bytes": 4,
+      "index_bytes": 1326852,
+      "index_bytes_per_document": 256.0007717538105,
+      "transform_bytes": 394752,
+      "index_plus_transform_bytes": 1721604,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    },
+    "archived_sft64_seed42": {
+      "dimensions": 64,
+      "dtype": "float32",
+      "vector_bytes": 1326848,
+      "scale_bytes": 0,
+      "index_bytes": 1326848,
+      "index_bytes_per_document": 256.0,
+      "transform_bytes": 99840,
+      "index_plus_transform_bytes": 1426688,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    },
+    "archived_random64_seed42": {
+      "dimensions": 64,
+      "dtype": "float32",
+      "vector_bytes": 1326848,
+      "scale_bytes": 0,
+      "index_bytes": 1326848,
+      "index_bytes_per_document": 256.0,
+      "transform_bytes": 99840,
+      "index_plus_transform_bytes": 1426688,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    },
+    "archived_sft64_seed73": {
+      "dimensions": 64,
+      "dtype": "float32",
+      "vector_bytes": 1326848,
+      "scale_bytes": 0,
+      "index_bytes": 1326848,
+      "index_bytes_per_document": 256.0,
+      "transform_bytes": 99840,
+      "index_plus_transform_bytes": 1426688,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    },
+    "archived_random64_seed73": {
+      "dimensions": 64,
+      "dtype": "float32",
+      "vector_bytes": 1326848,
+      "scale_bytes": 0,
+      "index_bytes": 1326848,
+      "index_bytes_per_document": 256.0,
+      "transform_bytes": 99840,
+      "index_plus_transform_bytes": 1426688,
+      "excludes": [
+        "doc IDs",
+        "archive headers",
+        "metadata JSON",
+        "reconstructed float32 search copy",
+        "encoder"
+      ]
+    }
+  },
+  "comparisons": {
+    "fit": {
+      "sft": {
+        "seeds": [
+          42,
+          73
+        ],
+        "ndcg_per_seed": [
+          0.8395915005106784,
+          0.8365075293579443
+        ],
+        "ndcg_seed_mean": 0.8380495149343113,
+        "ndcg_seed_sd": 0.0021806969150820307,
+        "versus": {
+          "pca64_fp32": {
+            "delta_ndcg": 0.240786527632336,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              0.21723280075959325,
+              0.2648446548963449
+            ],
+            "win_tie_loss_queries": [
+              327,
+              305,
+              8
+            ],
+            "delta_per_seed": [
+              0.2423285132087031,
+              0.23924454205596887
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              0.21705790408568756,
+              0.2647403144672046
+            ]
+          },
+          "pca128_fp16": {
+            "delta_ndcg": 0.18923192502987027,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              0.16731850327944026,
+              0.2118879664708835
+            ],
+            "win_tie_loss_queries": [
+              278,
+              343,
+              19
+            ],
+            "delta_per_seed": [
+              0.19077391060623744,
+              0.18768993945350315
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              0.16727687510984388,
+              0.21229699904268842
+            ]
+          },
+          "pca256_int8_global": {
+            "delta_ndcg": 0.1673554237345209,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              0.14605087252464813,
+              0.18929433658018158
+            ],
+            "win_tie_loss_queries": [
+              254,
+              356,
+              30
+            ],
+            "delta_per_seed": [
+              0.16889740931088806,
+              0.1658134381581538
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              0.1460630020595111,
+              0.18968704775011117
+            ]
+          },
+          "full384_fp32": {
+            "delta_ndcg": 0.1660264934986789,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              0.1442752672746321,
+              0.1883566063932291
+            ],
+            "win_tie_loss_queries": [
+              256,
+              355,
+              29
+            ],
+            "delta_per_seed": [
+              0.16756847907504605,
+              0.16448450792231178
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              0.14447915646733972,
+              0.18854886737377477
+            ]
+          }
+        }
+      },
+      "random": {
+        "seeds": [
+          42,
+          73
+        ],
+        "ndcg_per_seed": [
+          0.5261589280780171,
+          0.5403146500512592
+        ],
+        "ndcg_seed_mean": 0.5332367890646381,
+        "ndcg_seed_sd": 0.010009606999870909,
+        "versus": {
+          "pca64_fp32": {
+            "delta_ndcg": -0.0640261982373372,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.0830649939529979,
+              -0.04657476189941209
+            ],
+            "win_tie_loss_queries": [
+              126,
+              282,
+              232
+            ],
+            "delta_per_seed": [
+              -0.07110405922395822,
+              -0.056948337250716165
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.08740065410782588,
+              -0.04139789680142787
+            ]
+          },
+          "pca128_fp16": {
+            "delta_ndcg": -0.11558080083980286,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.13277333899999363,
+              -0.0981276185109062
+            ],
+            "win_tie_loss_queries": [
+              71,
+              300,
+              269
+            ],
+            "delta_per_seed": [
+              -0.1226586618264239,
+              -0.10850293985318185
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.13703522248866176,
+              -0.09264821834463689
+            ]
+          },
+          "pca256_int8_global": {
+            "delta_ndcg": -0.13745730213515225,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.15520109078247568,
+              -0.11928812700164569
+            ],
+            "win_tie_loss_queries": [
+              58,
+              300,
+              282
+            ],
+            "delta_per_seed": [
+              -0.14453516312177328,
+              -0.13037944114853123
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.15992003111590836,
+              -0.11442512499955063
+            ]
+          },
+          "full384_fp32": {
+            "delta_ndcg": -0.13878623237099427,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.15619529319064437,
+              -0.12110685477796461
+            ],
+            "win_tie_loss_queries": [
+              54,
+              300,
+              286
+            ],
+            "delta_per_seed": [
+              -0.14586409335761533,
+              -0.13170837138437325
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.16109844678887472,
+              -0.11572883599061125
+            ]
+          }
+        }
+      }
+    },
+    "dev": {
+      "sft": {
+        "seeds": [
+          42,
+          73
+        ],
+        "ndcg_per_seed": [
+          0.6552903380491738,
+          0.6603597300984732
+        ],
+        "ndcg_seed_mean": 0.6578250340738234,
+        "ndcg_seed_sd": 0.003584601494552738,
+        "versus": {
+          "pca64_fp32": {
+            "delta_ndcg": 0.09486881170665602,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              0.05992239967294183,
+              0.13086915644000408
+            ],
+            "win_tie_loss_queries": [
+              52,
+              97,
+              16
+            ],
+            "delta_per_seed": [
+              0.09233411568200628,
+              0.09740350773130577
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              0.06066341516810399,
+              0.13089984226140622
+            ]
+          },
+          "pca128_fp16": {
+            "delta_ndcg": 0.03681327594173362,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.0014829960908443243,
+              0.07324305369661746
+            ],
+            "win_tie_loss_queries": [
+              36,
+              106,
+              23
+            ],
+            "delta_per_seed": [
+              0.03427857991708388,
+              0.039347971966383365
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.0017786304780694252,
+              0.07466205255957147
+            ]
+          },
+          "pca256_int8_global": {
+            "delta_ndcg": 0.005432470672000068,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.03503185469150806,
+              0.04465285427857689
+            ],
+            "win_tie_loss_queries": [
+              28,
+              103,
+              34
+            ],
+            "delta_per_seed": [
+              0.0028977746473503184,
+              0.007967166696649812
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.03566229044391084,
+              0.0454379264029153
+            ]
+          },
+          "full384_fp32": {
+            "delta_ndcg": 0.003906704424333648,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.03656558165427442,
+              0.043004923826656404
+            ],
+            "win_tie_loss_queries": [
+              28,
+              102,
+              35
+            ],
+            "delta_per_seed": [
+              0.0013720083996838993,
+              0.006441400448983389
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.0365177979468416,
+              0.043348273885163505
+            ]
+          }
+        }
+      },
+      "random": {
+        "seeds": [
+          42,
+          73
+        ],
+        "ndcg_per_seed": [
+          0.5482104087527397,
+          0.5086094611429206
+        ],
+        "ndcg_seed_mean": 0.5284099349478302,
+        "ndcg_seed_sd": 0.028002098596316312,
+        "versus": {
+          "pca64_fp32": {
+            "delta_ndcg": -0.03454628741933733,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.06398301213324956,
+              -0.006210439073938929
+            ],
+            "win_tie_loss_queries": [
+              34,
+              76,
+              55
+            ],
+            "delta_per_seed": [
+              -0.014745813614427747,
+              -0.05434676122424691
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.07679262438599944,
+              0.009526696525318455
+            ]
+          },
+          "pca128_fp16": {
+            "delta_ndcg": -0.09260182318425972,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.12263216095173377,
+              -0.06443359755652313
+            ],
+            "win_tie_loss_queries": [
+              22,
+              74,
+              69
+            ],
+            "delta_per_seed": [
+              -0.07280134937935015,
+              -0.1124022969891693
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.13632405858501248,
+              -0.05076897393484828
+            ]
+          },
+          "pca256_int8_global": {
+            "delta_ndcg": -0.12398262845399327,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.15464087031877533,
+              -0.09376528986308073
+            ],
+            "win_tie_loss_queries": [
+              14,
+              73,
+              78
+            ],
+            "delta_per_seed": [
+              -0.10418215464908369,
+              -0.14378310225890287
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.16983156078526898,
+              -0.08292838782024321
+            ]
+          },
+          "full384_fp32": {
+            "delta_ndcg": -0.12550839470165967,
+            "paired_query_bootstrap95_conditional_on_fixed_arms": [
+              -0.15906089312797575,
+              -0.0938990944918055
+            ],
+            "win_tie_loss_queries": [
+              15,
+              73,
+              77
+            ],
+            "delta_per_seed": [
+              -0.10570792089675012,
+              -0.1453088685065693
+            ],
+            "exploratory_query_and_seed_bootstrap95": [
+              -0.17055195106310106,
+              -0.0834970897627224
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "survey_date": "2026-11-28",
+  "scope": "Public coauthor-proxy survey, not official lab roster; only filesystem . used for outputs/reading task material. One initial system skill read outside scope disclosed to parent; no external filesystem writes.",
+  "not_exhaustive": true,
+  "fulltext_review_definition": "Selected method/results/version sections inspected. Availability of full text does not mean every page, table, appendix or code line reviewed.",
+  "identity_sources": [
+    "https://users.soict.hust.edu.vn/linhnv/",
+    "https://aclanthology.org/people/linh-ngo/",
+    "https://dblp.org/pid/125/3578.html"
+  ],
+  "identity": {
+    "name": "Linh Ngo Van",
+    "aliases": [
+      "Linh Ngo",
+      "Ngo Van Linh 0001",
+      "Linh Van Ngo 0001"
+    ],
+    "orcid": "0000-0002-0011-5137",
+    "affiliation": "SoICT, Hanoi University of Science and Technology",
+    "official_lab_roster_verified": false
+  },
+  "sources": [
+    {
+      "id": "TALAS",
+      "title": "TALAS: Teacher-Anchored Layer Alignment with Adaptive Sharpness-Aware Minimization for Embedding Distillation",
+      "version": "ACL 2026 long.1509; pp32705–32723; 19 pages; arXiv2606.21851v1 2026-06-20",
+      "url": "https://aclanthology.org/2026.acl-long.1509/",
+      "review_status": "online_fulltext_sections",
+      "fulltext_or_code_url": "https://aclanthology.org/2026.acl-long.1509.pdf",
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "EMO",
+      "title": "EMO: Embedding Model Distillation via Intra-Model Relation and Optimal Transport Alignments",
+      "version": "EMNLP2025 main.385; pp7594–7606; 13 pages",
+      "url": "https://aclanthology.org/2025.emnlp-main.385/",
+      "review_status": "online_fulltext_sections",
+      "fulltext_or_code_url": "https://aclanthology.org/2025.emnlp-main.385.pdf",
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "PGA-KD",
+      "title": "PGA-KD: Principal Geometry Alignment and Semantic Consistency for VLM2Vec Distillation",
+      "version": "EMNLP2026 main.257; pp5827–5847; 21 pages",
+      "url": "https://aclanthology.org/2026.emnlp-main.257/",
+      "review_status": "online_fulltext_sections",
+      "fulltext_or_code_url": "https://aclanthology.org/2026.emnlp-main.257.pdf",
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "HieRD",
+      "title": "HieRD: Hierarchical Relational Distillation for Vision-Language Embedding Models",
+      "version": "ICML2026; PMLR306; pp63008–63032; 2026-07-06/11",
+      "url": "https://proceedings.mlr.press/v306/le26b.html",
+      "review_status": "online_metadata_local_fulltext_sections",
+      "fulltext_or_code_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/le26b/le26b.pdf",
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "SUGAR",
+      "title": "SUGAR: Spectral and Geometry-Aware Alignment for Matryoshka Representation Distillation",
+      "version": "EMNLP2026 main.228; pp5257–5271; 15 pages",
+      "url": "https://aclanthology.org/2026.emnlp-main.228/",
+      "review_status": "online_fulltext_sections",
+      "fulltext_or_code_url": "https://aclanthology.org/2026.emnlp-main.228.pdf",
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "MIPIC",
+      "title": "MIPIC: Matryoshka Representation Learning via Self-Distilled Intra-Relational and Progressive Information Chaining",
+      "version": "FindingsACL2026 .676; pp13824–13838; arXiv2604.24374v2 2026-06-02",
+      "url": "https://aclanthology.org/2026.findings-acl.676/",
+      "review_status": "online_fulltext_sections",
+      "fulltext_or_code_url": "https://arxiv.org/html/2604.24374v2",
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "MoL",
+      "title": "MoL: Mixture of Layers in Cross-Tokenizer embedding model distillation",
+      "version": "Knowledge-Based Systems343:116001; DOI10.1016/j.knosys.2026.116001; 2026; exact online date not verified",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0950705126007276",
+      "review_status": "publisher_indexed_preview_direct403",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "SAMD",
+      "title": "SAMD: Span-Aware Matryoshka Distillation for Cross-Tokenizer Embedding Models",
+      "version": "Machine Learning115 article143; published2026-06-05; DOI10.1007/s10994-026-07076-0",
+      "url": "https://link.springer.com/article/10.1007/s10994-026-07076-0",
+      "review_status": "publisher_preview_and_author_readme",
+      "fulltext_or_code_url": "https://github.com/Thang1703hrsh/SAMD",
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "DWA-KD",
+      "title": "DWA-KD: Dual-Space Weighting and Time-Warped Alignment for Cross-Tokenizer Knowledge Distillation",
+      "version": "FindingsEACL2026 .181",
+      "url": "https://aclanthology.org/2026.findings-eacl.181/",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "SRA",
+      "title": "SRA: Span Representation Alignment for Large Language Model Distillation",
+      "version": "ACL2026 long.1522 pp32961–32975; arXiv2605.01205v2 2026-06-02",
+      "url": "https://aclanthology.org/2026.acl-long.1522/",
+      "review_status": "online_fulltext_sections",
+      "fulltext_or_code_url": "https://arxiv.org/html/2605.01205v2",
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "MTA",
+      "title": "MTA: Multi-Granular Trajectory Alignment for Large Language Model Distillation",
+      "version": "ACL2026 long.1507",
+      "url": "https://aclanthology.org/2026.acl-long.1507/",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "MCW-KD",
+      "title": "MCW-KD: Multi-Cost Wasserstein Knowledge Distillation for Large Language Models",
+      "version": "AAAI2026 article40619 claimed by inherited matrix; contemporary bibliography agrees but direct page blocked",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/40619",
+      "review_status": "bot_blocked_inherited_fulltext_claim",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "CTPD",
+      "title": "CTPD: Cross Tokenizer Preference Distillation",
+      "version": "arXiv2601.11865v1 2026-01-17; commentsAAAI2026; directAAAI blocked",
+      "url": "https://arxiv.org/abs/2601.11865",
+      "review_status": "arxiv_metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "EventKD",
+      "title": "EventKD: Event-Aware Knowledge Distillation for Generative Event Extraction",
+      "version": "FindingsEMNLP2026 .154",
+      "url": "https://aclanthology.org/2026.findings-emnlp.154/",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "VLM-survey",
+      "title": "A Survey on Knowledge Distillation of Vision-Language Models",
+      "version": "FindingsEMNLP2026 .180 pp3806–3846",
+      "url": "https://aclanthology.org/2026.findings-emnlp.180/",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "VI-EN-retrieval",
+      "title": "Improving Vietnamese-English Cross-Lingual Retrieval for Legal and General Domains",
+      "version": "NAACL2025 short.12 pp142–153",
+      "url": "https://aclanthology.org/2025.naacl-short.12/",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "Align-SAM",
+      "title": "Align-SAM: Seeking Flatter Minima for Better Cross-Subset Alignment",
+      "version": "ICLR2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/4b7db8c3de6bf80d549e5831fed5f1c0-Abstract-Conference.html",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "SAM-topic",
+      "title": "Sharpness-Aware Minimization for Topic Models with High-Quality Document Representations",
+      "version": "NAACL2025 long.231 pp4507–4524",
+      "url": "https://aclanthology.org/2025.naacl-long.231/",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "GloCTM-Plus",
+      "title": "A framework for cross-lingual topic modeling using global context spaces and unified decoding with semantic knowledge distillation",
+      "version": "Neurocomputing698 2026 inherited; not independently verified",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0925231226016760",
+      "review_status": "direct403_inherited_only",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "Beyond-Coherence",
+      "title": "Beyond Coherence: Improving Temporal Consistency and Interpretability in Dynamic Topic Models",
+      "version": "FindingsEACL2026 .187 pp3609–3629",
+      "url": "https://aclanthology.org/2026.findings-eacl.187/",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "MemORAI",
+      "title": "MemORAI: Memory Organization and Retrieval via Adaptive Graph Intelligence for LLM Conversational Agents",
+      "version": "FindingsACL2026 .1408; author index verified directarticle timeout",
+      "url": "https://aclanthology.org/2026.findings-acl.1408/",
+      "review_status": "author_index_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "HyperProve",
+      "title": "HyperProve: Answer-Guided Hypergraph Expansion for Multi-Hop Question Answering",
+      "version": "EMNLP2026 main.212 pp4867–4882",
+      "url": "https://aclanthology.org/2026.emnlp-main.212/",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "Octopus",
+      "title": "Octopus: Gated Selective Attention for Memory-Bounded Long-Context Inference in Large Language Models",
+      "version": "ACL2026 long.1631 pp35311–35323",
+      "url": "https://aclanthology.org/2026.acl-long.1631/",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "CRISP",
+      "title": "CRISP: Cliff-awaRe Input-adaptive Sparse Prefilling with Structural-Mass-Motivated Routing",
+      "version": "EMNLP2026 main.184",
+      "url": "https://aclanthology.org/2026.emnlp-main.184/",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": true,
+      "code_executed": false
+    },
+    {
+      "id": "M-VLM2Vec",
+      "title": "M-VLM2Vec: Structure-Preserving Matryoshka Representation Learning for Vision-Language Embeddings",
+      "version": "FindingsEMNLP2026 .308 pp6515–6537; 23pages",
+      "url": "https://aclanthology.org/2026.findings-emnlp.308/",
+      "review_status": "online_fulltext_sections",
+      "fulltext_or_code_url": "https://aclanthology.org/2026.findings-emnlp.308.pdf",
+      "prior24": false,
+      "code_executed": false
+    },
+    {
+      "id": "CLC",
+      "title": "Complementary Lattice Correction for Post-Training Quantization",
+      "version": "FindingsEMNLP2026 .158 pp3309–3334",
+      "url": "https://aclanthology.org/2026.findings-emnlp.158/",
+      "review_status": "metadata_abstract_pdf_timeout",
+      "fulltext_or_code_url": "https://aclanthology.org/2026.findings-emnlp.158.pdf",
+      "prior24": false,
+      "code_executed": false
+    },
+    {
+      "id": "DISCORD",
+      "title": "Discord: Enhancing knowledge distillation via cross-chain of thought and optimal transport alignment between models with different tokenizers",
+      "version": "KBS351 PartA:116606; issue2026-10-09; DOI10.1016/j.knosys.2026.116606",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0950705126013328",
+      "review_status": "publisher_indexed_preview_direct403",
+      "fulltext_or_code_url": null,
+      "prior24": false,
+      "code_executed": false
+    },
+    {
+      "id": "SWIFT",
+      "title": "Token-Level Self-Play with Importance-Aware Guidance for Large Language Models",
+      "version": "NeurIPS2025 volume38; DOI10.52202/085713-4030",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/aec7c15af9de0979b7c138e46d057c80-Abstract-Conference.html",
+      "review_status": "metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": false,
+      "code_executed": false
+    },
+    {
+      "id": "AQS-IDETR",
+      "title": "AQS-IDETR: Adaptive Query Selection for Efficient Inference in Real-Time Detection Transformers",
+      "version": "Image and Vision Computing173:106097; Sep2026",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0262885626002040",
+      "review_status": "publisher_indexed_preview",
+      "fulltext_or_code_url": null,
+      "prior24": false,
+      "code_executed": false
+    },
+    {
+      "id": "MIC",
+      "title": "MIC: Maximizing Informational Capacity in Adaptive Representations via Isotropic Subspace Alignment",
+      "version": "arXiv2605.29987v2 2026-05-31; not in proxy lab authors",
+      "url": "https://arxiv.org/abs/2605.29987",
+      "review_status": "arxiv_metadata_abstract_rechecked",
+      "fulltext_or_code_url": null,
+      "prior24": false,
+      "code_executed": false
+    }
+  ],
+  "local_extractions": [
+    {
+      "file": ".paper_scratch/talas.txt",
+      "sha256": "2A9EE8BB741793679055B0056CAA885DAB9935A1655D9807A63C94C521F9B86F"
+    },
+    {
+      "file": ".paper_scratch/emo.txt",
+      "sha256": "FFC586A090CE82B6185F9305DEA05DD01A68E4F5DC15C1479AD5C1B82B249DB8"
+    },
+    {
+      "file": ".paper_scratch/pga.txt",
+      "sha256": "9566DD7EA420EFAD42DDB037842C82130A028B3BAA25BD13DE7807BEAC3918EB"
+    },
+    {
+      "file": ".paper_scratch/hie.txt",
+      "sha256": "55704604739456551C033100017EB0DECD171D793722CA834210691C99D19BEC"
+    },
+    {
+      "file": ".paper_scratch/sugar.txt",
+      "sha256": "C9F535A85ABA7C214F0B08D351E0183EDE47FE4E01A8D6949C0B56B46839AFF0"
+    },
+    {
+      "file": ".paper_scratch/mipic.txt",
+      "sha256": "70FD96F111539B499ED5F2BB86B110F41FDD945536F77AF69770C66C1CC0326C"
+    }
+  ],
+  "corrections": [
+    {
+      "paper": "SUGAR",
+      "location": "publishedEq15 printed5262 PDFpage6",
+      "published": "alpha*MRL+(1-alpha)*(point+erank+grass)+ortho",
+      "local_extraction": "alpha*MRL+(1-alpha)*(point+erank+grass+ortho)",
+      "status": "material_version_discrepancy"
+    },
+    {
+      "paper": "SRA",
+      "old": "arXivv1",
+      "latest_verified": "2605.01205v2 2026-06-02"
+    },
+    {
+      "paper": "MIPIC",
+      "latest_verified": "2604.24374v2 2026-06-02"
+    },
+    {
+      "paper": "EMO",
+      "primary_pages": "7594–7606",
+      "inconsistent_secondary_reference_in_MVLM2Vec": "7605–7617"
+    },
+    {
+      "paper": "SWIFT",
+      "primary_year": 2025,
+      "inconsistent_reference_in_MVLM2Vec": 2026
+    },
+    {
+      "url": "https://arxiv.org/abs/2503.04874",
+      "status": "not_EMO",
+      "actual_title": "Memory Is All You Need: Testing How Model Memory Affects LLM Performance in Annotation Tasks"
+    }
+  ],
+  "search_log": [
+    "Open HUST homepage, ACL author index, DBLP author; cross-check name and affiliation",
+    "Exact venue IDs and primary PDFs for six core papers",
+    "Exact full titles plus arxiv or site:arxiv.org for HieRD/TALAS/SUGAR/EMO/PGA-KD/MoL",
+    "\"Linh Ngo Van\" \"distillation\" embedding 2026 November",
+    "\"Linh Ngo Van\" compression quantization 2026",
+    "\"SAMD\" \"Span-Aware\" arxiv",
+    "\"EMO\" \"Truong\" \"arxiv.org/abs\"",
+    "\"DISCORD\" \"Ngo Van\" distillation",
+    "\"Token-level self-play\" \"importance-aware\"",
+    "\"AQS-IDETR\"",
+    "\"MIC: Maximizing Informational Capacity\"",
+    "Exact DOI 10.1016/j.knosys.2026.116001 and 10.1016/j.knosys.2026.116606",
+    "Backward reference chase M-VLM2Vec to SAMD/MIPIC/SRA/TALAS/DISCORD/SWIFT/MIC/AQS-IDETR",
+    "Direct primary URL checks for all prior24 items; not all full texts re-reviewed"
+  ],
+  "access_failures": [
+    {
+      "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/le26b/le26b.pdf",
+      "error": "unsupported application/octet-stream"
+    },
+    {
+      "url": "https://proceedings.mlr.press/v306/le26b/le26b.pdf",
+      "error": "not accessible via web tool"
+    },
+    {
+      "url": "https://openreview.net/forum?id=ZyqAd4xpT5",
+      "error": "browser verification challenge"
+    },
+    {
+      "url": "https://openreview.net/pdf?id=ZyqAd4xpT5",
+      "error": "browser verification challenge"
+    },
+    {
+      "url": "https://aclanthology.org/2026.findings-emnlp.158.pdf",
+      "error": "timeout repeated"
+    },
+    {
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/40619",
+      "error": "bot access denied"
+    },
+    {
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/41114",
+      "error": "bot access denied"
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0950705126007276",
+      "error": "403; indexed publisher preview retrievable in search"
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0950705126013328",
+      "error": "403; indexed publisher preview retrievable in search"
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0925231226016760",
+      "error": "403; retained inherited-only"
+    },
+    {
+      "url": "https://aclanthology.org/2026.findings-acl.1408/",
+      "error": "timeout; author index accessible"
+    }
+  ],
+  "limitations": [
+    "No official lab membership roster",
+    "No paid fulltext access",
+    "No complete cited-by graph",
+    "No proof every coauthor paper indexed by cutoff",
+    "No code-level detach audit or pinned commits",
+    "No experiments or replication",
+    "Blocked/unfound does not imply nonexistent",
+    "Historical audit numbers not replaced by paper-reported numbers"
+  ]
+}
