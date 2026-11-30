@@ -1,0 +1,494 @@
+{
+  "records": [
+    {
+      "run": "even_d8_s42_damage_ce",
+      "status": "completed",
+      "seed": 42,
+      "selection": "damage",
+      "initial_cache": "d8",
+      "objective": "ce",
+      "depth": 8,
+      "rule": "even",
+      "parameters": 96296451,
+      "training_seconds": 382.2555422000587,
+      "steps": 1000,
+      "dev_accuracy": 0.764,
+      "p50_ms": 4.715699935331941,
+      "peak_cuda": 1953133056,
+      "gradient_norm": 0.13964125514030457,
+      "weight_delta": 0.4893397390842438
+    },
+    {
+      "run": "even_d8_s42_hard_ce",
+      "status": "completed",
+      "seed": 42,
+      "selection": "hard",
+      "initial_cache": "d8",
+      "objective": "ce",
+      "depth": 8,
+      "rule": "even",
+      "parameters": 96296451,
+      "training_seconds": 383.3514551001135,
+      "steps": 1000,
+      "dev_accuracy": 0.499,
+      "p50_ms": 4.949399968609214,
+      "peak_cuda": 1953133056,
+      "gradient_norm": 0.12549348175525665,
+      "weight_delta": 0.5468007922172546
+    },
+    {
+      "run": "even_d8_s42_js_ce",
+      "status": "completed",
+      "seed": 42,
+      "selection": "js",
+      "initial_cache": "d8",
+      "objective": "ce",
+      "depth": 8,
+      "rule": "even",
+      "parameters": 96296451,
+      "training_seconds": 383.5378927998245,
+      "steps": 1000,
+      "dev_accuracy": 0.6455,
+      "p50_ms": 4.763799952343106,
+      "peak_cuda": 1953133056,
+      "gradient_norm": 0.17234264314174652,
+      "weight_delta": 0.5247347354888916
+    },
+    {
+      "run": "even_d8_s42_random_ce",
+      "status": "completed",
+      "seed": 42,
+      "selection": "random",
+      "initial_cache": "d8",
+      "objective": "ce",
+      "depth": 8,
+      "rule": "even",
+      "parameters": 96296451,
+      "training_seconds": 382.6417217999697,
+      "steps": 1000,
+      "dev_accuracy": 0.769,
+      "p50_ms": 4.977599950507283,
+      "peak_cuda": 1953133056,
+      "gradient_norm": 0.12716418504714966,
+      "weight_delta": 0.5372950434684753
+    },
+    {
+      "run": "even_d8_s42_unsigned_ce",
+      "status": "completed",
+      "seed": 42,
+      "selection": "unsigned",
+      "initial_cache": "d8",
+      "objective": "ce",
+      "depth": 8,
+      "rule": "even",
+      "parameters": 96296451,
+      "training_seconds": 383.35357649996877,
+      "steps": 1000,
+      "dev_accuracy": 0.75,
+      "p50_ms": 4.800199996680021,
+      "peak_cuda": 1953133056,
+      "gradient_norm": 0.15659397840499878,
+      "weight_delta": 0.49365830421447754
+    },
+    {
+      "run": "warmup_full",
+      "status": "completed",
+      "seed": 2026,
+      "selection": "all",
+      "initial_cache": "d6",
+      "objective": "ce",
+      "depth": 12,
+      "rule": "suffix",
+      "parameters": 124647939,
+      "training_seconds": 1595.3869781999383,
+      "steps": 3000,
+      "dev_accuracy": null,
+      "p50_ms": null,
+      "peak_cuda": 2520162816,
+      "gradient_norm": 0.005635345354676247,
+      "weight_delta": 0.9137406945228577
+    },
+    {
+      "run": "warmup_teacher",
+      "status": "completed",
+      "seed": 2026,
+      "selection": "all",
+      "initial_cache": "d6",
+      "objective": "ce",
+      "depth": 24,
+      "rule": "suffix",
+      "parameters": 355362819,
+      "training_seconds": 4560.103921900038,
+      "steps": 3000,
+      "dev_accuracy": null,
+      "p50_ms": null,
+      "peak_cuda": 7140937216,
+      "gradient_norm": 0.07497454434633255,
+      "weight_delta": 1.122637391090393
+    }
+  ],
+  "baselines": [
+    {
+      "name": "baseline_even_d0_eval_dev",
+      "split": "dev",
+      "examples": 2000,
+      "accuracy": 0.8485,
+      "parameters": 124647939,
+      "predictions_seconds": 5.535972400102764,
+      "examples_per_second": 361.27347744054396,
+      "batch1_tokenize_forward_p50_ms": 6.6287999507039785,
+      "batch1_tokenize_forward_p95_ms": 7.199339801445603,
+      "hardware": {
+        "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.11.0+cu128",
+        "cuda_available": true,
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_total_bytes": 12884377600,
+        "threads": 4
+      },
+      "official_test": false,
+      "peak_cuda_allocated_bytes": 536672768,
+      "cpu_peak_ram_bytes": null,
+      "cpu_peak_ram_note": "Not measured; do not substitute model/checkpoint bytes for RAM.",
+      "slices": {
+        "label_contradiction": {
+          "n": 662,
+          "accuracy": 0.8368580060422961
+        },
+        "label_entailment": {
+          "n": 680,
+          "accuracy": 0.9058823529411765
+        },
+        "label_neutral": {
+          "n": 658,
+          "accuracy": 0.8009118541033434
+        },
+        "tokens_le64": {
+          "n": 1838,
+          "accuracy": 0.8487486398258978
+        },
+        "tokens_gt64": {
+          "n": 162,
+          "accuracy": 0.845679012345679
+        },
+        "lexical_overlap_ge80": {
+          "n": 98,
+          "accuracy": 0.9081632653061225
+        },
+        "lexical_overlap_lt80": {
+          "n": 1902,
+          "accuracy": 0.8454258675078864
+        },
+        "genre_fiction": {
+          "n": 366,
+          "accuracy": 0.8497267759562842
+        },
+        "genre_government": {
+          "n": 409,
+          "accuracy": 0.8606356968215159
+        },
+        "genre_slate": {
+          "n": 385,
+          "accuracy": 0.8571428571428571
+        },
+        "genre_telephone": {
+          "n": 416,
+          "accuracy": 0.8317307692307693
+        },
+        "genre_travel": {
+          "n": 424,
+          "accuracy": 0.8443396226415094
+        }
+      }
+    },
+    {
+      "name": "baseline_even_d8_eval_dev",
+      "split": "dev",
+      "examples": 2000,
+      "accuracy": 0.4505,
+      "parameters": 96296451,
+      "predictions_seconds": 3.990561000071466,
+      "examples_per_second": 501.18266578663565,
+      "batch1_tokenize_forward_p50_ms": 4.948500078171492,
+      "batch1_tokenize_forward_p95_ms": 5.342700099572539,
+      "hardware": {
+        "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.11.0+cu128",
+        "cuda_available": true,
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_total_bytes": 12884377600,
+        "threads": 4
+      },
+      "official_test": false,
+      "peak_cuda_allocated_bytes": 423266816,
+      "cpu_peak_ram_bytes": null,
+      "cpu_peak_ram_note": "Not measured; do not substitute model/checkpoint bytes for RAM.",
+      "slices": {
+        "label_contradiction": {
+          "n": 662,
+          "accuracy": 0.2930513595166163
+        },
+        "label_entailment": {
+          "n": 680,
+          "accuracy": 0.11029411764705882
+        },
+        "label_neutral": {
+          "n": 658,
+          "accuracy": 0.9604863221884499
+        },
+        "tokens_le64": {
+          "n": 1838,
+          "accuracy": 0.4575625680087051
+        },
+        "tokens_gt64": {
+          "n": 162,
+          "accuracy": 0.37037037037037035
+        },
+        "lexical_overlap_ge80": {
+          "n": 98,
+          "accuracy": 0.2755102040816326
+        },
+        "lexical_overlap_lt80": {
+          "n": 1902,
+          "accuracy": 0.45951629863301785
+        },
+        "genre_fiction": {
+          "n": 366,
+          "accuracy": 0.4453551912568306
+        },
+        "genre_government": {
+          "n": 409,
+          "accuracy": 0.4352078239608802
+        },
+        "genre_slate": {
+          "n": 385,
+          "accuracy": 0.4675324675324675
+        },
+        "genre_telephone": {
+          "n": 416,
+          "accuracy": 0.47115384615384615
+        },
+        "genre_travel": {
+          "n": 424,
+          "accuracy": 0.4339622641509434
+        }
+      }
+    },
+    {
+      "name": "teacher_eval_dev",
+      "split": "dev",
+      "examples": 2000,
+      "accuracy": 0.875,
+      "parameters": 355362819,
+      "predictions_seconds": 15.481647500069812,
+      "examples_per_second": 129.1852175287534,
+      "batch1_tokenize_forward_p50_ms": 12.663399800658226,
+      "batch1_tokenize_forward_p95_ms": 16.44648015499115,
+      "hardware": {
+        "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+        "torch": "2.11.0+cu128",
+        "cuda_available": true,
+        "gpu": "NVIDIA GeForce RTX 3060",
+        "gpu_total_bytes": 12884377600,
+        "threads": 4
+      },
+      "official_test": false,
+      "peak_cuda_allocated_bytes": 1466234368,
+      "cpu_peak_ram_bytes": null,
+      "cpu_peak_ram_note": "Not measured; do not substitute model/checkpoint bytes for RAM.",
+      "slices": {
+        "label_contradiction": {
+          "n": 662,
+          "accuracy": 0.8942598187311178
+        },
+        "label_entailment": {
+          "n": 680,
+          "accuracy": 0.8911764705882353
+        },
+        "label_neutral": {
+          "n": 658,
+          "accuracy": 0.8389057750759878
+        },
+        "tokens_le64": {
+          "n": 1838,
+          "accuracy": 0.8797606093579978
+        },
+        "tokens_gt64": {
+          "n": 162,
+          "accuracy": 0.8209876543209876
+        },
+        "lexical_overlap_ge80": {
+          "n": 98,
+          "accuracy": 0.8979591836734694
+        },
+        "lexical_overlap_lt80": {
+          "n": 1902,
+          "accuracy": 0.8738170347003155
+        },
+        "genre_fiction": {
+          "n": 366,
+          "accuracy": 0.8825136612021858
+        },
+        "genre_government": {
+          "n": 409,
+          "accuracy": 0.8875305623471883
+        },
+        "genre_slate": {
+          "n": 385,
+          "accuracy": 0.8623376623376623
+        },
+        "genre_telephone": {
+          "n": 416,
+          "accuracy": 0.875
+        },
+        "genre_travel": {
+          "n": 424,
+          "accuracy": 0.8679245283018868
+        }
+      }
+    }
+  ],
+  "recovery": [
+    {
+      "run": "even_d8_s42_damage_ce",
+      "initially_damaged": 919,
+      "repaired": 756,
+      "originally_correct_survivors": 778,
+      "new_losses_of_survivors": 93
+    },
+    {
+      "run": "even_d8_s42_hard_ce",
+      "initially_damaged": 919,
+      "repaired": 604,
+      "originally_correct_survivors": 778,
+      "new_losses_of_survivors": 492
+    },
+    {
+      "run": "even_d8_s42_js_ce",
+      "initially_damaged": 919,
+      "repaired": 711,
+      "originally_correct_survivors": 778,
+      "new_losses_of_survivors": 294
+    },
+    {
+      "run": "even_d8_s42_random_ce",
+      "initially_damaged": 919,
+      "repaired": 782,
+      "originally_correct_survivors": 778,
+      "new_losses_of_survivors": 109
+    },
+    {
+      "run": "even_d8_s42_unsigned_ce",
+      "initially_damaged": 919,
+      "repaired": 773,
+      "originally_correct_survivors": 778,
+      "new_losses_of_survivors": 140
+    }
+  ],
+  "comparisons": [
+    {
+      "damage_run": "even_d8_s42_damage_ce",
+      "control_run": "even_d8_s42_hard_ce",
+      "delta": 0.265,
+      "ci95": [
+        0.23939280510349692,
+        0.2901166456494325
+      ],
+      "premise_groups": 1882,
+      "interpretation": "Within this seed/checkpoint, resampling evaluation premise groups; not cross-seed uncertainty."
+    },
+    {
+      "damage_run": "even_d8_s42_damage_ce",
+      "control_run": "even_d8_s42_js_ce",
+      "delta": 0.1185,
+      "ci95": [
+        0.09818443931513822,
+        0.14007051961151962
+      ],
+      "premise_groups": 1882,
+      "interpretation": "Within this seed/checkpoint, resampling evaluation premise groups; not cross-seed uncertainty."
+    },
+    {
+      "damage_run": "even_d8_s42_damage_ce",
+      "control_run": "even_d8_s42_random_ce",
+      "delta": -0.005,
+      "ci95": [
+        -0.022932638865014152,
+        0.012531800132862272
+      ],
+      "premise_groups": 1882,
+      "interpretation": "Within this seed/checkpoint, resampling evaluation premise groups; not cross-seed uncertainty."
+    },
+    {
+      "damage_run": "even_d8_s42_damage_ce",
+      "control_run": "even_d8_s42_unsigned_ce",
+      "delta": 0.014,
+      "ci95": [
+        -0.0010040918962860505,
+        0.028971390927912666
+      ],
+      "premise_groups": 1882,
+      "interpretation": "Within this seed/checkpoint, resampling evaluation premise groups; not cross-seed uncertainty."
+    }
+  ],
+  "groups": [
+    {
+      "selection": "damage",
+      "objective": "ce",
+      "depth": 8,
+      "rule": "even",
+      "initial_cache": "d8",
+      "runs": 1,
+      "unique_seeds": 1,
+      "mean_accuracy": 0.764,
+      "three_seed_t_ci95": null
+    },
+    {
+      "selection": "hard",
+      "objective": "ce",
+      "depth": 8,
+      "rule": "even",
+      "initial_cache": "d8",
+      "runs": 1,
+      "unique_seeds": 1,
+      "mean_accuracy": 0.499,
+      "three_seed_t_ci95": null
+    },
+    {
+      "selection": "js",
+      "objective": "ce",
+      "depth": 8,
+      "rule": "even",
+      "initial_cache": "d8",
+      "runs": 1,
+      "unique_seeds": 1,
+      "mean_accuracy": 0.6455,
+      "three_seed_t_ci95": null
+    },
+    {
+      "selection": "random",
+      "objective": "ce",
+      "depth": 8,
+      "rule": "even",
+      "initial_cache": "d8",
+      "runs": 1,
+      "unique_seeds": 1,
+      "mean_accuracy": 0.769,
+      "three_seed_t_ci95": null
+    },
+    {
+      "selection": "unsigned",
+      "objective": "ce",
+      "depth": 8,
+      "rule": "even",
+      "initial_cache": "d8",
+      "runs": 1,
+      "unique_seeds": 1,
+      "mean_accuracy": 0.75,
+      "three_seed_t_ci95": null
+    }
+  ],
+  "missing_metrics_are_null": true,
+  "official_test": false,
+  "negative_results_policy": "CI crossing zero or no stable advantage is inconclusive/negative, not method success."
+}
