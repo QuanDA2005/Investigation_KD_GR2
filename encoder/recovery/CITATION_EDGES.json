@@ -1,0 +1,130 @@
+[
+  {
+    "source": "repair_selection",
+    "target": "shortgpt",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "tter (Section 7).\n2\nRelated work\nChoosing layers to remove.\nShortGPT removes\nthe layers whose output is most similar to their\ninput (Men et al., 2025); Gromov et al. (2025) re-\nmove the contiguous block with the smallest"
+  },
+  {
+    "source": "repair_selection",
+    "target": "sleb",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "repair that will be applied. A greedy search\nat the cost of SLEB lowers perplexity by 20%\nto 66% relative to ReplaceMe on five models\nup to 27B parameters, and with a task objec-\ntive it is up to 25 points more accurate "
+  },
+  {
+    "source": "repair_selection",
+    "target": "replace_me",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "he cost of SLEB lowers perplexity by 20%\nto 66% relative to ReplaceMe on five models\nup to 27B parameters, and with a task objec-\ntive it is up to 25 points more accurate given\nthe same data. A second-order expansion of\n"
+  },
+  {
+    "source": "repair_selection",
+    "target": "gptq",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "oss (LeCun et al., 1990; Hassibi\nand Stork, 1993), and OBC, GPTQ and SparseGPT\napply it layer by layer (Frantar and Alistarh, 2022;\nFrantar et al., 2023; Frantar and Alistarh, 2023).\nFisher pruning and Taylor importance "
+  },
+  {
+    "source": "minitron",
+    "target": "llm_pruner",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "he-art depth and width-pruned baselines\nin Table 4; namely, LLM-Pruner [33], SliceGPT [4], LaCo [55], ShortGPT [34], and Sheared\nLLaMa [53]. Table 5 lists the architecture details of the Nemotron and MINITRON models show"
+  },
+  {
+    "source": "minitron",
+    "target": "slicegpt",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "width-pruned baselines\nin Table 4; namely, LLM-Pruner [33], SliceGPT [4], LaCo [55], ShortGPT [34], and Sheared\nLLaMa [53]. Table 5 lists the architecture details of the Nemotron and MINITRON models shown in\n7\n\n\nPAGE 8\n8"
+  },
+  {
+    "source": "minitron",
+    "target": "sheared_llama",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "LM-Pruner [33], SliceGPT [4], LaCo [55], ShortGPT [34], and Sheared\nLLaMa [53]. Table 5 lists the architecture details of the Nemotron and MINITRON models shown in\n7\n\n\nPAGE 8\n8 Billion\nModels\nBenchmark\nMetric\nLLMPruner\nS"
+  },
+  {
+    "source": "what_breaks",
+    "target": "paser",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": " models of 7B parameters or more.\nAllocating recovery data.\nPASER [8] clusters recovery instructions, scores how much each cluster has\ndegraded, allocates the data budget in proportion and selects samples within each clu"
+  },
+  {
+    "source": "what_breaks",
+    "target": "shortened_llama",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": ", T.-H. Kim, T. Castells, S. Choi, J. Shin, and H.-K. Song. Shortened LLaMA: Depth\npruning for large language models with comparison of retraining methods, 2024. arXiv:2402.02834.\n[4] J. Song, K. Oh, T. Kim, H. Kim, Y. K"
+  },
+  {
+    "source": "robust_kd",
+    "target": "compression_hooker",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "ng Moorosi, Gregory Clark, Samy Ben-\ngio, and Emily Denton.\nCharacterising bias in com-\npressed models. arXiv preprint arXiv:2010.03058, 2020.\nAhmet Iscen, André Araujo, Boqing Gong, and Cordelia\nSchmid. Class-balanced d"
+  },
+  {
+    "source": "robust_kd",
+    "target": "group_dro",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "t-class performance with manageable computational\noverhead [Sagawa et al., 2020a, Sohoni et al., 2020]. How-\never, the evaluation of these techniques has thus far primarily\nfocused on the standard training setting involv"
+  },
+  {
+    "source": "cofi",
+    "target": "minilm",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "u Wei, Li Dong, Hangbo Bao, Nan\nYang, and Ming Zhou. 2020a. MiniLM: Deep self-\nattention distillation for task-agnostic compression\nof pre-trained Transformers. In Advances in Neural\nInformation Processing Systems (NeurI"
+  },
+  {
+    "source": "cofi",
+    "target": "dropping_layers",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "l., 2017), from re-\nmoving entire layers (Fan et al., 2020; Sajjad et al.,\n2020), to pruning heads (Michel et al., 2019; Voita\net al., 2019), intermediate dimensions (McCarley\net al., 2019; Wang et al., 2020b) and blocks"
+  },
+  {
+    "source": "clc",
+    "target": "gptq",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "r layer-wise error prop-\nagation (Arai and Ichikawa, 2025). GPTQ (Frantar\net al., 2023) is a canonical example of this direc-\ntion, using Hessian-aware sequential updates to\ncompensate quantization errors across remainin"
+  },
+  {
+    "source": "clc",
+    "target": "smoothquant",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "Mickaël Seznec, Hao Wu,\nJulien Demouth, and Song Han. 2023. Smoothquant:\nAccurate and efficient post-training quantization for\nlarge language models. In International Conference\non Machine Learning, ICML 2023, 23-29 July"
+  },
+  {
+    "source": "clc",
+    "target": "awq",
+    "evidence": "references_or_related_work",
+    "term_found": true,
+    "target_primary_pdf_present": true,
+    "excerpt": "brates the quantization geometry through trans-\nformations. AWQ (Lin et al., 2024) represents\nactivation-aware channel scaling, a broader fam-\nily of methods that protect salient weights or mi-\ngrate activation difficult"
+  }
+]
