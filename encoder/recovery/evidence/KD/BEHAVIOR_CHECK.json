@@ -1,0 +1,69 @@
+{
+  "labels": [
+    "contradiction",
+    "entailment",
+    "neutral"
+  ],
+  "by_seed": {
+    "42": {
+      "step1000_full12_ce_vs_suffix_gated_kd": {
+        "both_correct": 1593,
+        "full_only": 69,
+        "student_only": 75,
+        "both_wrong_same": 237,
+        "both_wrong_different": 26
+      },
+      "step0_suffix_counts": {
+        "ce": {
+          "2": 2000
+        },
+        "kd": {
+          "2": 2000
+        },
+        "gated_kd": {
+          "2": 2000
+        }
+      }
+    },
+    "73": {
+      "step1000_full12_ce_vs_suffix_gated_kd": {
+        "both_correct": 1597,
+        "full_only": 71,
+        "student_only": 71,
+        "both_wrong_same": 238,
+        "both_wrong_different": 23
+      },
+      "step0_suffix_counts": {
+        "ce": {
+          "2": 2000
+        },
+        "kd": {
+          "2": 2000
+        },
+        "gated_kd": {
+          "2": 2000
+        }
+      }
+    },
+    "101": {
+      "step1000_full12_ce_vs_suffix_gated_kd": {
+        "both_correct": 1597,
+        "full_only": 72,
+        "student_only": 66,
+        "both_wrong_same": 245,
+        "both_wrong_different": 20
+      },
+      "step0_suffix_counts": {
+        "ce": {
+          "2": 2000
+        },
+        "kd": {
+          "2": 2000
+        },
+        "gated_kd": {
+          "2": 2000
+        }
+      }
+    }
+  }
+}

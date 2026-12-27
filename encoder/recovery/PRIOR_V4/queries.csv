@@ -1,0 +1,47 @@
+﻿source,query,seed,returned,total
+cit0,10.18653/v1/2021.blackboxnlp-1.42,Fine-Tuned Transformers Show Clusters of Similar Representations Across Layers,41,41
+cit1,10.18653/v1/2021.emnlp-main.832,Beyond Preserved Accuracy: Evaluating Loyalty and Robustness of BERT Compression,50,50
+cit10,10.18653/v1/2026.acl-long.1509,TALAS: Teacher-Anchored Layer Alignment with Adaptive Sharpness-Aware Minimization for Embedding Distillation,10,10
+cit11,10.18653/v1/2026.findings-acl.676,MIPIC: Matryoshka Representation Learning via Self-Distilled Intra-Relational and Progressive Information Chaining,7,7
+cit2,10.18653/v1/2021.acl-long.515,"Regression Bugs Are In Your Model! Measuring, Reducing and Analyzing Regressions In NLP Model Updates",39,39
+cit3,10.18653/v1/2022.acl-long.107,Structured Pruning Learns Compact and Accurate Models,50,362
+cit4,10.48550/arxiv.2305.19294,Investigating the Effects of Fairness Interventions Using Pointwise Representational Similarity,5,5
+cit5,10.48550/arxiv.1911.05248,What Do Compressed Deep Neural Networks Forget?,50,351
+cit6,10.48550/arxiv.2004.03844,On the effect of dropping layers of pre-trained transformer models,50,333
+cit7,10.18653/v1/2023.eacl-main.129,Robustness Challenges in Model Distillation and Pruning for Natural Language Understanding,44,44
+cit8,10.18653/v1/2024.findings-acl.132,Distilling Robustness into Natural Language Inference Models with Domain-Targeted Augmentation,12,12
+cit9,10.18653/v1/2025.emnlp-main.385,EMO: Embedding Model Distillation via Intra-Model Relation and Optimal Transport Alignments,27,27
+cut0,"""layer pruning"" BERT ""fine-tuning"" layer selection",,50,392
+cut1,"""layer dropping"" RoBERTa truncation GLUE",,15,15
+cut2,"""layer pruning"" recovery fine-tuning recoverability",,50,339
+cut3,"""layer pruning"" ""distillation"" recovery pruning layers",,50,337
+cut4,"""layer pruning"" ""hidden states"" stitching reconstruction",,4,4
+errors0,"""negative flips"" model updates regression distillation",,47,47
+errors1,"""model compression"" prediction flips errors disagreement pruning",,50,132
+errors2,"""model compression"" ""forget"" pruning robustness individual examples",,50,1824
+errors3,"""pruning"" compression ""disparate"" impact fairness generalization",,50,758
+errors4,"""knowledge distillation"" errors ""teacher"" wrong samples teacher correct",,50,3776
+geometry0,"""knowledge distillation"" ""relational"" similarity preserving representation student",,50,3188
+geometry1,"""relational knowledge distillation"" local neighbors graph neighborhood",,50,94
+geometry2,"""knowledge distillation"" ""CKA"" intermediate hidden layers BERT",,50,123
+geometry3,"""knowledge distillation"" representation alignment layers matching NLP BERT",,50,3231
+geometry4,"""pruning"" ""feature reconstruction"" layer activation repair calibration",,24,24
+KD0,"""knowledge distillation"" adaptive ""sample-wise"" weighting",,50,416
+KD1,"""knowledge distillation"" instance-wise teacher student difficulty example selection",,50,3298
+KD2,"""selective knowledge distillation"" teacher predictions confidence",,50,95
+KD3,"""knowledge distillation"" teacher errors correction wrong predictions",,50,1479
+KD4,"""knowledge distillation"" gradient conflict teacher student cross entropy",,50,3633
+KD5,"""knowledge distillation"" sample selection influence teacher utility",,50,3367
+method0,"""model compression"" knowledge distillation pruning ""recovery"" data selection",,50,1892
+method1,"""pruning"" data selection post pruning recovery language model",,50,15530
+method2,"""layer pruning"" distillation projection hidden activation alignment",,50,144
+method3,"""knowledge distillation"" pruning teacher compressed negative transfer BERT",,50,1176
+method4,"""pruning"" ""recoverability"" layer compensation fine tuning",,50,3030
+method5,"""knowledge distillation"" ""counterfactual"" teacher student sample weights",,50,1358
+method6,"""distillation"" ""negative flips"" backward compatible model updates",,30,30
+method7,"""model compression"" ""prediction consistency"" flip rate disagreement quantization",,4,4
+probe0,"""intermediate representations"" ""probing"" layer redundancy BERT early exit",,44,44
+probe1,"""representation similarity"" pruning BERT compression CKA",,46,46
+probe2,"""representation"" ""pruning"" layer redundancy CKA compression",,50,169
+probe3,"""representation similarity"" ""model stitching"" functional similarity",,50,98
+probe4,"""representation similarity"" instance local pointwise alignment",,50,80

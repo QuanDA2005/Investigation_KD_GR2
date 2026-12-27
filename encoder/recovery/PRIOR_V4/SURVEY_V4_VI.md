@@ -1,0 +1,62 @@
+# Giữ năng lực sau nén và chọn cách phục hồi
+
+GR2 · V4 · Đọc cùng [thiết kế và kết quả](FRAMEWORK_VI.md). Mã số trong ngoặc vuông tra trong pdf_inventory.csv hoặc index.csv. Mốc dữ liệu theo phiên làm việc 27/12/2026.
+
+## Kết luận nghiên cứu
+
+Các cơ chế sau đều có tiền lệ: bỏ tầng rồi huấn luyện lại head, so CKA, tính tương đồng từng mẫu, đếm câu bị sai sau pruning, chọn dữ liệu theo biểu diễn sau cắt, điều chỉnh KD theo độ tin cậy và đo ảnh hưởng mỗi tầng bằng Shapley. Không nên lấy tên một phép đo làm đóng góp.
+
+Câu hỏi đáng kiểm tra là **một cặp câu có dễ hỏng sau nén và một cặp câu có hưởng lợi từ KD có phải cùng một loại hay không**. Cụ thể hơn, khi hai câu có cùng nhãn, độ dài và mức tự tin gần nhau, phản ứng của chúng với việc trả lại từng block có giúp phân biệt lợi ích của KD so với CE sau 1.000 bước không? Nếu chỉ giúp nhận ra lỗi, có thể dùng nó cho kiểm toán model. Để dùng làm chính sách huấn luyện phải chứng minh cải thiện khi can thiệp thật.
+
+## 1. Sai sót của đợt trước và phạm vi vòng này
+
+Nhật ký v2 chủ yếu tra pruning, ranking, recovery và worst group. [Phang, Liu và Bowman](https://aclanthology.org/2021.blackboxnlp-1.42.pdf) dùng từ “Truncating Fine-tuned Models”, hình 3 đã có so sánh nguyên head, train head và đổi encoder. Bài xuất hiện khi V3 mở rộng trích dẫn từ Undivided Attention. Quy trình trước chưa đối chiếu đủ thuật ngữ đồng nghĩa trước khi đề xuất head-only. Cần ghi rõ đây là phép lặp có mở rộng.
+
+Vòng V4 có hai lượt tra OpenAlex. Mỗi truy vấn lấy tối đa 50 mục theo thứ tự của chỉ mục. 34 truy vấn từ khóa và 12 nguồn truy vết xuôi ở lượt một, thêm 11 truy vấn về cơ chế ở lượt hai. Có 1.899 + 481 bản ghi thô. Khử trùng theo tiêu đề chuẩn hóa còn 1.517 + 362 = 1.879 tiêu đề. Bản hội nghị đổi tên có thể vẫn tách riêng, các tiêu đề giống nhau có thể bị gộp. Không xem số này là 1.879 công trình đã đọc.
+
+- 1.754 mục có abstract ít nhất 200 ký tự được sàng lọc bằng từ khóa. 396 + 46 mục lọt bộ lọc sơ bộ. Đã xem danh sách tiêu đề rút gọn 396 mục đợt đầu và lọc theo phạm vi để giữ 260 ứng viên. Các mục lượt hai bổ sung riêng. Có sai số phân loại và nhiễu. Ví dụ ORBIT-KD [597] phải bổ sung từ cạnh trích dẫn TALAS vì bị bộ lọc bỏ qua.
+- Đã lấy 70 PDF trong vòng này. 17 bài được đối chiếu các đoạn phương pháp hoặc kết quả, 53 bài ở mức sàng lọc đoạn ngắn, có bài chỉ ở abstract. Một số đã có từ phiên trước. Không cộng số PDF các phiên. **Chưa hoàn tất đọc kỹ hàng trăm toàn văn.**
+- Chưa kiểm nghiệm lại kết quả tác giả. Dùng DOI, đường dẫn công bố hoặc URL arXiv, hash của PDF và dấu phiên bản. [52], [139], [2269] có header ICLR 2027 nhưng ở đây chỉ coi là bản arXiv, chưa xác nhận đăng chính thức. Chưa chứng minh không tồn tại phương pháp trùng.
+- reading_queue.csv gồm 260 đầu mục phương pháp và gợi ý câu trong abstract do máy trích. Đây là chỉ dẫn để tìm đoạn đọc, không phải kết luận học thuật. index.csv và mechanisms.csv là hai danh mục gốc, queries.csv và more_queries.csv lưu câu tìm. Ở lượt hai, mã PDF 2000 + số thứ tự trong mechanisms.csv. Ví dụ 2004 là số 4. Cờ C = cắt tầng, P = nén, G = hình học, E = thay đổi dự đoán, R = phục hồi, D = KD, W = chọn hoặc đặt trọng số mẫu, B = BERT/NLI, H = đầu dò, L = ngôn ngữ/Transformer. Cờ chỉ là từ khóa.
+
+## 2. Những công trình có thể trùng trực tiếp
+
+| Công trình | Họ đã làm và kết quả liên quan | Hệ quả cho thiết kế |
+|---|---|---|
+| [Phang 2021](https://aclanthology.org/2021.blackboxnlp-1.42.pdf), §4, hình 3 | Truncate RoBERTa, đo CKA và thử TUNED/UNTUNED. Ví dụ Yelp giữ tám tầng đạt 95,5 so với 96,1 ban đầu. | Head-only là đối chứng. Không trích số Yelp như kết quả MNLI. |
+| [As easy as PIE, NAACL 2025](https://aclanthology.org/2025.findings-naacl.364.pdf) [335], tr. 2–4 và 10 | So nhãn dự đoán chiếm đa số qua nhiều khởi tạo, tám cấu hình pruning. BERT trên SNLI, ở cột 50% bảng 4, IIBP-FT có 5% PIE và RP-AI 26%. Bài còn gợi ý ưu tiên câu dài hoặc phức tạp khi fine-tune lại. | Đã có phân tích theo câu và giả thuyết chọn dữ liệu. PIE có thể gồm đúng lên, sai đi và sai khác đáp án. GR2 tách hướng và thêm F+ để quan sát biến động khi train tiếp. |
+| [The Role of Retained-Layer Representations in Data Selection for Compressed Transformer Fine-Tuning](https://sol.sbc.org.br/index.php/kdmile/article/view/44994) [1] | **Chỉ abstract và trang nhà xuất bản.** KTA cho liên hệ tác vụ, CKA cho dư thừa, Nyström trên tầng giữ lại để chọn dữ liệu BERT. Báo cáo 12 seed, QNLI 61,36 ± 6,44 và SST-2 79,88 ± 6,08. Chưa xác minh cách tính 9/11 và mẫu số đối chiếu. | Không tuyên bố mới ở việc chọn training instances sau cắt. Phải đọc bản gốc trước khi đi vào nhánh chọn dữ liệu. |
+| [Self-Distillation as a Performance Recovery Mechanism](https://arxiv.org/pdf/2604.15794v2) [73], bảng 11–12 | Gemma-4-12B, Wanda 40%, Tooluse tăng 9,28 điểm, CKA giảm 0,015. Science tăng 3,53, CKA giảm 0,005. Ở mức 50%, CKA trên hai tác vụ còn đổi khác hướng. | CKA tăng không phải điều kiện cần phổ quát để phục hồi. Không đặt tối đa hóa CKA làm đích mặc định. Khác với xóa bốn block encoder. |
+| [Conditional Teacher-Student Learning](https://arxiv.org/pdf/1904.12399v1) [137] | Chuyển giữa posterior teacher và nhãn cứng theo việc teacher dự đoán đúng. | Gated KD có tiền lệ. V2 giữ CE mọi mẫu, chỉ khóa nhánh KL khi teacher sai. |
+| [RW-KD, EMNLP 2021](https://aclanthology.org/2021.findings-emnlp.270.pdf) [9], §3.2, bảng 1 | Meta-learner học trọng số CE và KD từng mẫu qua tương đồng gradient. MNLI-m/mm 82,1/80,8 so với vanilla 80,4/79,5. | Trọng số KD theo mẫu đã có ngay trên MNLI. Cần baseline adaptive có chi phí ghi rõ. |
+| [TGeo-KD, ICLR 2024](https://arxiv.org/pdf/2312.15112) [202], tr. 2, 5 | Học tỷ lệ trộn từ quan hệ giữa student, teacher, gold và thống kê theo lớp. | Kết hợp độ đúng teacher/student với hình học đầu ra đã có. So thêm score chỉ dùng logits. |
+| [When Does Knowledge Distillation Hurt?](https://aclanthology.org/2026.aacl-short.4.pdf) [230], tr. 1, 5–6 | CHAD ước lượng xung đột gradient rồi học gate. Trên BanSum, 51,3% trong 5.000 mẫu probe có gradient KD ngược hướng gradient validation. CHAD hơn KD 0,0173 ROUGE-L theo tác giả, bảng chính một lượt mỗi cách. | Không tuyên bố lần đầu học gate chống KD gây hại. Nếu làm lại phải dùng tập meta riêng trong train và tính chi phí thu gradient. |
+| [Invariance-Weighted Distillation](https://arxiv.org/pdf/2609.22566) [61], tr. 4–5 | Trọng số phụ thuộc khả năng ổn định trước thay đổi đầu vào, gồm NLI, có HANS. | Phân biệt can thiệp lên input với can thiệp lên cấu trúc. So metric phân phối trước khi thử biểu diễn đắt hơn. |
+| [Investigating Layer Importance in Large Language Models](https://aclanthology.org/2024.blackboxnlp-1.29.pdf) [2004], bảng 1 và hình 2 | Shapley để đánh giá tầng, kiểm chứng bằng ablation. Ba tầng nổi bật chiếm 29–37% đóng góp trung bình trong các thiết lập tác giả báo cáo. | V4 tính đúng trên bốn block đã xóa, từng mẫu, có điều kiện tám tầng còn lại. Không gọi đó là thuật toán Shapley mới. |
+| [CoopQ](https://aclanthology.org/2026.findings-acl.373.pdf) [2007] và [SV-NUP](https://arxiv.org/pdf/2505.01731) [2005] | Trò chơi giữa tầng để phân bổ precision, hoặc xấp xỉ Shapley theo cửa sổ để phân bổ pruning. | Tương tác giữa tầng cũng có tiền lệ. V4 đo phản ứng trước cắt và so với kết quả về sau, chưa học mask. |
+
+## 3. Những công trình làm thay đổi quyết định thiết kế
+
+### Hình học, khả năng đọc và chức năng
+
+- [Equivalent Geometry Does Not Imply Equivalent Distillation Targets](https://arxiv.org/pdf/2612.32418v1) [597], tr. 1 và 7. Hai đích có thể giữ cùng quan hệ nhưng cho kết quả khác. ORBIT-KD dùng Procrustes trực giao trên corpus để chọn hệ tọa độ, làm mới giữa epoch. Bài đối chiếu TALAS trong embedding khác chiều. GR2 cùng chiều 768, một phép quay vẫn có thể đổi hành vi của head cố định. Cần kiểm tra head trước khi kết luận thông tin bị mất.
+- [When Does Closeness in Distribution Imply Representational Similarity?](https://proceedings.neurips.cc/paper_files/paper/2025/file/93fce71def4e3cf418918805455d436f-Paper-Conference.pdf) [229] chỉ ra KL nhỏ chưa đủ. [Logit Distance Bounds Representational Similarity](https://arxiv.org/pdf/2602.15438v3) [90] đưa ra bảo đảm dưới metric và điều kiện khác. Không suy ra ba logits MNLI xác định toàn bộ 768 chiều.
+- [Flex-KD](https://arxiv.org/pdf/2507.10155v3) [20], tr. 2 và phụ lục tr. 13, xem độ nhạy đầu ra theo feature để chọn không gian có tác dụng. AD-KD [129], truyền attribution của token. [Barycentric Alignment](https://arxiv.org/pdf/2602.09225v1) [23] so biểu diễn từng kích thích sau căn chỉnh. PNKA không phải lựa chọn duy nhất.
+- [Rethinking CKA in Knowledge Distillation](https://www.ijcai.org/proceedings/2024/0628.pdf) [96] liên hệ CKA với MMD và thiết kế RCKA. [Beyond Output Matching](https://arxiv.org/pdf/2606.05682v2) [74] phân tích CKA trong quantization-aware distillation. [Tracing Representation Progression](https://arxiv.org/pdf/2406.14479) [176] xem cả cosine theo mẫu. Vì vậy cần baseline cosine rẻ và so giá trị tăng thêm.
+- [What Does Layer Pruning Remove?](https://arxiv.org/pdf/2612.27951v1) [10] tách khả năng trả lời theo format và kiến thức qua cloze, probes, ablation và huấn luyện ngắn. [Decision Representation Transitions](https://arxiv.org/pdf/2605.07271v1) [100] phân tích margin và tần suất lựa chọn. Đầu ra NLI ba lớp không có lỗi định dạng sinh, nhưng có thể bị lệch về một nhãn như suffix ban đầu.
+
+### Phục hồi, chọn tầng và cập nhật tương thích
+
+- [ReCal](https://arxiv.org/pdf/2610.11332v2) [52] dùng forward KL với pruned probe để ưu tiên tín hiệu đứt gãy khi hiệu chỉnh trước pruning. [In-Context Learning as a Rehearsal of Recovery](https://arxiv.org/pdf/2612.29360v1) [2269] dùng học trong ngữ cảnh để ước lượng khả năng sửa sau cắt. Không dùng ICL như thể RoBERTa là decoder.
+- [Two Pitfalls of Block-Replacement Search](https://arxiv.org/pdf/2611.35558v4) [224] cảnh báo score trước recovery có thể xếp sai thứ tự và tổng hiệu chỉnh theo cặp có thể đếm lặp. V4 chỉ dùng hiệu ứng cặp làm biến quan sát. Không cộng chúng vào Shapley để xếp hạng.
+- [A Simple Linear Patch](https://proceedings.neurips.cc/paper_files/paper/2025/file/e323ebf7c91a4ca061612ba4a2f2164d-Paper-Conference.pdf) [35] xét lệch độ lớn activation ở chỗ nối. [Post-Hoc Embedding Alignment](https://arxiv.org/pdf/2602.14635v2) [251] thêm adapter căn chỉnh. [Reassessing Layer Pruning](https://arxiv.org/pdf/2411.15558) [94] thử giữ phần lớn mạng cố định và sửa head cùng ít tầng cuối. Nếu chọn adapter phải báo chi phí inference.
+- [Gated Fusion](https://aclanthology.org/2023.findings-eacl.74.pdf) [149] trộn hai model khi cập nhật, [MUSCLE](https://aclanthology.org/2024.findings-emnlp.430.pdf) [67] dùng task adapter tương thích và báo negative flip, [ELODI](https://arxiv.org/pdf/2205.06265v3) [246] dùng ensemble khi train. GR2 chỉ cho phép một student khi dự đoán. Báo cả số tuyệt đối, chia cho tổng số mẫu và chia cho số câu gốc đúng khi so định nghĩa.
+- [Domain-Targeted Augmentation](https://aclanthology.org/2024.findings-acl.132.pdf) [340] bảng 1 đã xem upsampling trong NLI KD. [CaRE-KD](https://arxiv.org/pdf/2609.36734v1) [14] điều chỉnh theo bất định ở token và câu. [Rethinking Selective KD](https://arxiv.org/pdf/2602.01395v1) [28] tách chọn token, lớp, mẫu. Nếu chỉ đổi số mẫu có KD thì phải có gate ngẫu nhiên cùng tỷ lệ và cùng tổng trọng số.
+
+### Nhóm thầy và hướng embedding
+
+[HieRD](https://raw.githubusercontent.com/mlresearch/v306/main/assets/le26b/le26b.pdf) [63] giữ quan hệ phân cấp nội và liên phương thức. [SUGAR](https://aclanthology.org/2026.emnlp-main.228.pdf) [99] giữ cấu trúc ở nhiều chiều embedding lồng nhau. [CONTRA-KD](https://arxiv.org/pdf/2612.38488v1) [139] mô hình hóa đường biến đổi feature liên tục. Đọc cùng EMO, TALAS, MIPIC ở V3. [Towards Building Efficient Sentence BERT Models](https://arxiv.org/pdf/2409.14168v1) [58], bảng 1, cắt tầng encoder rồi huấn luyện NLI và STS tiếng Marathi. Đây là cầu nối khả thi sang embedding nếu giả thuyết trên MNLI được xác nhận. Không chuyển accuracy của cross-encoder thành kết luận retrieval.
+
+## 4. Các nguồn cần bổ sung
+
+Ưu tiên cao nhất là [KDMiLe 2026](https://doi.org/10.5753/kdmile.2026.32102). Máy chủ trả HTML ở cả liên kết tải PDF. [Positive-Congruent Training](https://doi.org/10.1109/CVPR46437.2021.01407) bị 403, [Mitigating Negative Flips via Margin Preserving Training](https://doi.org/10.1609/aaai.v40i11.37825) lỗi trang chủ. Các nguồn trong reading_queue.csv còn ở mức tên và abstract phải được nâng mức nếu quyết định đưa vào claim cụ thể. Không dùng hồ sơ này như chứng nhận novelty.

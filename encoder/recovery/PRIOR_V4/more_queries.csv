@@ -1,0 +1,12 @@
+﻿query,source,returned
+"""Shapley"" ""layer pruning"" transformer layer importance BERT",m0,21
+"Shapley ""pruning"" synergistic interactions block pruning transformer layers",m1,50
+"""distillation"" ""utility"" sample teacher student gradient matching selection",m10,50
+"""layer pruning"" interaction effects joint layer pruning transformer non additive",m2,50
+"""layer pruning"" ""recovery"" layer selection after fine tuning marginal contribution",m3,50
+"""pruning"" BERT ""interaction"" Transformer layers ablation Shapley importance NLP",m4,50
+"""pruning"" ""layer restoration"" transformer recover model accuracy",m5,10
+"""layer pruning"" ""interaction"" compensation language models per sample error",m6,50
+"""pruning"" ""repair"" activation patching pruning language models layer pruning",m7,50
+"""pruning"" ""recoverability"" data selection adaptive recovery distillation ""pruning""",m8,50
+"""distillation"" ""treatment effect"" sample selection teacher student counterfactual benefit",m9,50

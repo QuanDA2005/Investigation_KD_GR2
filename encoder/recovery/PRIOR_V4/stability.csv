@@ -1,0 +1,5 @@
+mask,method,any_win,win_at_least2,win_all3,any_harm,harm_at_least2,harm_all3,both_directions,mean_gain_pp,low,high
+suffix,kd,84,16,0,78,13,2,13,0.117,-0.381,0.622
+suffix,gated_kd,81,21,1,67,18,2,6,0.267,-0.267,0.813
+even,kd,108,19,2,93,14,0,4,0.367,-0.218,0.945
+even,gated_kd,94,14,2,95,16,0,9,-0.017,-0.568,0.536
