@@ -1,0 +1,28 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GR2 • Corrections and regressions</title><style>body{font:15px system-ui;background:#edf2f6;color:#162d40;margin:0}main{max-width:1050px;margin:auto;padding:12px}header{display:flex;align-items:center;flex-wrap:wrap;gap:10px}button{padding:9px 14px;border-radius:6px;background:#174966;color:white;cursor:pointer;border:0;font-weight:600}p{margin-right:auto}svg{width:100%;height:auto;display:block;background:white}text{cursor:text}text:hover{fill:#bc4d08}section{box-shadow:0 3px 18px #14243516;padding:20px;background:white} @media print{body,section,main{background:white;box-shadow:none;padding:0}header{display:none}svg{max-height:95vh}}</style><main><header><p>Nhấp đúp vào chữ để sửa. Xuất SVG để giữ bản đã sửa.</p><button id="undo">Hoàn tác</button><button id="vector">Xuất SVG</button><button id="raster">Xuất PNG</button></header><section><svg xmlns="http://www.w3.org/2000/svg" width="1440" height="495" viewBox="0 0 480 165" font-family="Arial, sans-serif"><rect width="480" height="165" fill="#fff"/>
+<text x="0" y="10" fill="#1a1a1a" text-anchor="start" font-size="10.7" font-weight="700">Change in correct decisions</text>
+<text x="480" y="10" fill="#1a1a1a" text-anchor="end" font-size="10.2" font-weight="400">Pair minus Repair + Guard</text>
+<text x="0" y="38" fill="#1a1a1a" text-anchor="start" font-size="10.4" font-weight="400">Targeted errors (R)</text>
+<rect x="349" y="25" width="37.82" height="18" rx="0" fill="#575757" stroke="none" stroke-width="0.75"/>
+<text x="392.82" y="38" fill="#1a1a1a" text-anchor="start" font-size="10.5" font-weight="700">+61</text>
+<text x="0" y="72" fill="#1a1a1a" text-anchor="start" font-size="10.4" font-weight="400">Other errors</text>
+<rect x="349" y="59" width="50.839999999999996" height="18" rx="0" fill="#575757" stroke="none" stroke-width="0.75"/>
+<text x="405.84" y="72" fill="#1a1a1a" text-anchor="start" font-size="10.5" font-weight="700">+82</text>
+<text x="0" y="106" fill="#1a1a1a" text-anchor="start" font-size="10.4" font-weight="400">Previously correct (K)</text>
+<rect x="180.98" y="93" width="168.02" height="18" rx="0" fill="#878787" stroke="none" stroke-width="0.75"/>
+<text x="174.98" y="106" fill="#1a1a1a" text-anchor="end" font-size="10.5" font-weight="700">-271</text>
+<line x1="0" y1="119" x2="480" y2="119" stroke="#b2b2b2" stroke-width="0.6"/>
+<text x="0" y="140" fill="#1a1a1a" text-anchor="start" font-size="10.4" font-weight="700">Net change</text>
+<rect x="269.64" y="127" width="79.36" height="18" rx="0" fill="#333333" stroke="none" stroke-width="0.6"/>
+<text x="263.64" y="140" fill="#1a1a1a" text-anchor="end" font-size="10.5" font-weight="700">-128</text>
+<line x1="349" y1="18" x2="349" y2="154" stroke="#424242" stroke-width="0.7"/>
+<text x="349" y="164" fill="#1a1a1a" text-anchor="middle" font-size="9" font-weight="400">0</text>
+</svg></section></main>
+<script>
+const svg=document.querySelector('svg'),edits=[];
+for(const t of svg.querySelectorAll('text')) t.ondblclick=()=>{let a=prompt('Sửa nhãn',t.textContent);if(a!==null){edits.push([t,t.textContent,t.getAttribute('font-size')]);let w=t.getComputedTextLength();t.textContent=a;let f=t.getComputedTextLength();if(f>w&&w)t.setAttribute('font-size',Number(t.getAttribute('font-size'))*w/f)}};
+document.getElementById('undo').onclick=()=>{if(edits.length){const [t,v,s]=edits.pop();t.textContent=v;t.setAttribute('font-size',s)}};
+function save(data,ext){const a=document.createElement('a');a.download='GR2_cost.'+ext;a.href=URL.createObjectURL(data);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function make(){return new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'})}
+document.getElementById('vector').onclick=()=>save(make(),'svg');
+document.getElementById('raster').onclick=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=2880;c.height=990;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);c.toBlob(b=>save(b,'png'))};im.src=URL.createObjectURL(make())}
+</script></html>

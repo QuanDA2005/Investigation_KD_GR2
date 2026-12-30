@@ -1,0 +1,119 @@
+{
+  "tests": "test_ci (__main__.Tests.test_ci) ... ok\ntest_exchange (__main__.Tests.test_exchange) ... ok\ntest_groups (__main__.Tests.test_groups) ... ok\ntest_signed (__main__.Tests.test_signed) ... ok\ntest_swap (__main__.Tests.test_swap) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.245s\n\nOK\n",
+  "old_code": {
+    "experiment.py": true,
+    "run_study.py": true,
+    "study_core.py": true,
+    "artifact_contract.py": true,
+    "research_core.py": true
+  },
+  "V8_selector_logic_only": {
+    "12042": {
+      "n": 2000,
+      "rescue": 178,
+      "protect": 1522,
+      "permuted_overlap": 78,
+      "by_gold_and_old_prediction": {
+        "(0, 1)": [
+          41,
+          83
+        ],
+        "(0, 2)": [
+          62,
+          127
+        ],
+        "(1, 0)": [
+          10,
+          40
+        ],
+        "(1, 2)": [
+          21,
+          57
+        ],
+        "(2, 0)": [
+          21,
+          74
+        ],
+        "(2, 1)": [
+          23,
+          97
+        ]
+      },
+      "swapped": 178
+    },
+    "14042": {
+      "n": 2000,
+      "rescue": 191,
+      "protect": 1504,
+      "permuted_overlap": 83,
+      "by_gold_and_old_prediction": {
+        "(0, 1)": [
+          30,
+          67
+        ],
+        "(0, 2)": [
+          72,
+          155
+        ],
+        "(1, 0)": [
+          12,
+          41
+        ],
+        "(1, 2)": [
+          47,
+          106
+        ],
+        "(2, 0)": [
+          19,
+          67
+        ],
+        "(2, 1)": [
+          11,
+          60
+        ]
+      },
+      "swapped": 191
+    },
+    "16042": {
+      "n": 2000,
+      "rescue": 186,
+      "protect": 1513,
+      "permuted_overlap": 69,
+      "by_gold_and_old_prediction": {
+        "(0, 1)": [
+          19,
+          51
+        ],
+        "(0, 2)": [
+          62,
+          138
+        ],
+        "(1, 0)": [
+          20,
+          55
+        ],
+        "(1, 2)": [
+          56,
+          120
+        ],
+        "(2, 0)": [
+          22,
+          73
+        ],
+        "(2, 1)": [
+          7,
+          50
+        ]
+      },
+      "swapped": 186
+    }
+  },
+  "slice": "8a8833b20077081e38739ba69b5e8bbfbb97a6cb4ffc40e8a5655285eef3a3f3",
+  "overlap_fit_premises": 0,
+  "not_run": [
+    "PyTorch gradient selftest",
+    "check and GPU replay",
+    "PC training",
+    "official test"
+  ]
+}

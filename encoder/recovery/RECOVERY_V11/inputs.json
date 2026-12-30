@@ -1,0 +1,114 @@
+{
+  "plan": {
+    "arms": [
+      [
+        12,
+        "ce"
+      ],
+      [
+        8,
+        "ce"
+      ],
+      [
+        8,
+        "kd"
+      ],
+      [
+        8,
+        "gated_kd"
+      ],
+      [
+        6,
+        "ce"
+      ],
+      [
+        6,
+        "kd"
+      ],
+      [
+        6,
+        "gated_kd"
+      ]
+    ],
+    "seeds": [
+      12042,
+      14042,
+      16042
+    ],
+    "source": {
+      "source": {
+        "config.json": "c0b895609257854e296c04973e953550eb5b9490ecdc7956aa70129bdc2b7839",
+        "model.safetensors": "6ed658d71a518d944b2e018ce606914a629c9a87df7e3719361fa91278fbf822",
+        "tokenizer.json": "21cddef2cd93b944cd4fcc0482dd6341786f0c70c8907e843eb42090de465661",
+        "tokenizer_config.json": "253e231e9ae9fd6e64762375b14c8f7f266c711b75d2b74a17170e6f3defe729",
+        "special_tokens_map.json": "8574792bfefae68f2ce2eae93a4145d95b1232c59e71094bcdcb49dbcb549c97",
+        "vocab.json": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      "fit": "2c50781c8d6b84f87e10b78487a53905fe9ea2b22179c06939e05c665a233469",
+      "selector": "605f4dd9d8fdd001bb881428e29a0a0a0a316107f403f64b687e50f96a5ce4e3",
+      "length": 192
+    },
+    "teacher": "2eaf1f2dc26cb3e8d074e3fc6be950356e05ae72a4672bb2f8f0ae4a5ee43f8e",
+    "code": {
+      "pc.py": "c36b53ebbe62289cb4b38ebcbbab697515ca357666e077aaaf7d478d11d44c1f",
+      "v2_lock.json": "d99c3514cead2afbea7b15ac637c4672828ec254630bd497012f80632dd42c88",
+      "run_study.py": "3e45843d6ab023f3b56a4a224e08e1983ff5e7c4f7c4b2d44334bcaeea33dd90",
+      "study_core.py": "e5a99c5c05b696319227e1811d6cfc8218cf5d5932316fad74187c953fed3906",
+      "experiment.py": "63f0bfd618bf3b0c5545d3a655eadb9db4c1b02678930dbae4dd905e12b196dd",
+      "research_core.py": "a6d1b4bb0c29a7b834b15c84ee1daa9f2cc13a209f0d2976605e2843f4030353",
+      "artifact_contract.py": "8711bed61d83d6e41ad292fd2d6de9e6d02fcc5898152ac701c6662ef0ec4959"
+    }
+  },
+  "slice_sha": "8a8833b20077081e38739ba69b5e8bbfbb97a6cb4ffc40e8a5655285eef3a3f3",
+  "original": {
+    "6_ce_s12042": {
+      "contract": "5666519d4d62cb70e577341e2b43825357339ddd4f87b2827ef4823c3dd23fd4",
+      "pred": "b5162cc2ef0a05a5013b820cb7746149a1056a20156a98de06abc21b91fb99d6"
+    },
+    "6_kd_s12042": {
+      "contract": "8660e12ff126ff0d6514f1bf6fbd1e5ad096abca3f9f0e91d914d829909f4420",
+      "pred": "41c2f2634d157d6c5944e1fe87f6f34af5de9db92ec17f6f7d608478d09ced1a"
+    },
+    "8_kd_s12042": {
+      "contract": "68b57655d8af0ae658975d10de5ba9cd2b62735172a394b8715e1b50c8527cc1",
+      "pred": "2c69fdc6235895d7dcd8926dd2d131f4b23e517e5127874dc581b98ca8a27840"
+    },
+    "12_ce_s12042": {
+      "contract": "28f150390ad0211e6dbbc33a50c5fe09fa293afa924b4fd377c438052cb86049",
+      "pred": "55692eb88e2e13bef0bd50b7f59d4ffb0b6aee3415cad3b87092f82c837b578f"
+    },
+    "6_ce_s14042": {
+      "contract": "6af9da221bda7c6dfd89f6c61a8e77402ad8e60a8b92257c471e93ac429bc670",
+      "pred": "1ed4f861d5ad61e7c001ea062a35cb77b49cf00d505a49075ca669b23f412078"
+    },
+    "6_kd_s14042": {
+      "contract": "d5611d3c9bde7fef9744e24302aaacf4fb2bd918452e98cd013bae91d279f327",
+      "pred": "90573bc345dc0c6f9a40a2e38c0cb45c4062205d3b5a093203281d931d445967"
+    },
+    "8_kd_s14042": {
+      "contract": "3d83cda95adb33add18786e554a500301fec8fac112f83a380f046b2830835ed",
+      "pred": "3d6a0980de6d23204a3c9e456632fe886d669b92d625f677bee2f6aa94cf3ba5"
+    },
+    "12_ce_s14042": {
+      "contract": "a0699c7b6f8a6125c6a95aabaa3c7953f9c08c753fe835f63df7ce038d5c2b37",
+      "pred": "55692eb88e2e13bef0bd50b7f59d4ffb0b6aee3415cad3b87092f82c837b578f"
+    },
+    "6_ce_s16042": {
+      "contract": "42effe180f940424b6647693443b6dd383aadd0b7ff602d38f59b096aa771728",
+      "pred": "a06f0d5e3f5b7a63eea02ef31f28a2194caca2b830b08ede4bcb9b3fbdd5b8b4"
+    },
+    "6_kd_s16042": {
+      "contract": "eca53a78f5a78afd8802bba9c5374bb6c2a221804ea44d10b5ba47ab0108d08f",
+      "pred": "1222eb0b4a8aef82f2fba8e321d12b105b1af75eb71c2e553256fc6117c8cff5"
+    },
+    "8_kd_s16042": {
+      "contract": "53c8912845b230b861c0ad205d668c0b86831791a14873dd9b58b17e55c1c7e0",
+      "pred": "c951ccd04e465b927c0325359c1b9ece53256688fcd60a1c3c054ee6e9c572a1"
+    },
+    "12_ce_s16042": {
+      "contract": "f2344ac57edd1eebd8ef384c3f5197bb81c809ef3edeb027c0e98e0da4327724",
+      "pred": "55692eb88e2e13bef0bd50b7f59d4ffb0b6aee3415cad3b87092f82c837b578f"
+    }
+  }
+}

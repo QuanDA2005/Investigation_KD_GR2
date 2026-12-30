@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1470" viewBox="0 0 480 490" font-family="Arial, sans-serif">
+<rect x="0" y="0" width="480" height="490" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0.1"/>
+<rect x="1" y="1" width="478" height="137" rx="6" fill="#f4f8fc" stroke="#b4cadd" stroke-width="0.8"/>
+<text x="9" y="16" font-size="10.3" fill="#17587d" text-anchor="start" font-weight="700">1    Prepare frozen targets</text>
+<text x="470" y="16" font-size="8.7" fill="#476376" text-anchor="end" font-weight="400">One MNLI pair per example ID</text>
+<rect x="10" y="24" width="202" height="29" rx="4" fill="#ffffff" stroke="#17587d" stroke-width="0.8"/>
+<text x="111.0" y="36.5" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">Premise and hypothesis</text>
+<text x="111.0" y="47.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Token IDs and mask  [N, L] each</text>
+<rect x="280" y="24" width="188" height="29" rx="4" fill="#ffffff" stroke="#17587d" stroke-width="0.8"/>
+<text x="374.0" y="36.5" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">True class y  [N]</text>
+<text x="374.0" y="47.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">One label per example</text>
+<polyline points="112,53 112,61 80,61 80,68" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="78.08229784558318,64.48966975243852 80,68 81.91770215441682,64.48966975243852" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="112,61 396,61 396,68" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="394.0822978455832,64.48966975243852 396,68 397.9177021544168,64.48966975243852" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="238,61 238,68" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="236.08229784558318,64.48966975243852 238,68 239.91770215441682,64.48966975243852" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="9" y="68" width="142" height="28" rx="4" fill="#ffffff" stroke="#17587d" stroke-width="0.8"/>
+<text x="80.0" y="80.0" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">S0   Old student, 6 blocks</text>
+<text x="80.0" y="91.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">h0 [N, 768]    z0 [N, 3]</text>
+<polyline points="80,96 80,105" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="78.08229784558318,101.48966975243852 80,105 81.91770215441682,101.48966975243852" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="167" y="68" width="142" height="28" rx="4" fill="#ffffff" stroke="#17587d" stroke-width="0.8"/>
+<text x="238.0" y="80.0" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">A   Assistant, 8 blocks</text>
+<text x="238.0" y="91.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">hA [N, 768]    zA [N, 3]</text>
+<polyline points="238,96 238,105" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="236.08229784558318,101.48966975243852 238,105 239.91770215441682,101.48966975243852" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="325" y="68" width="142" height="28" rx="4" fill="#ffffff" stroke="#17587d" stroke-width="0.8"/>
+<text x="396.0" y="80.0" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">F   Teacher, 12 blocks</text>
+<text x="396.0" y="91.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">zF [N, 3]</text>
+<polyline points="396,96 396,105" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="394.0822978455832,101.48966975243852 396,105 397.9177021544168,101.48966975243852" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="468,38 473,38 473,120 467,120" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="470.5103302475615,118.08229784558318 467,120 470.5103302475615,121.91770215441682" fill="none" stroke="#17587d" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="9" y="105" width="458" height="26" rx="4" fill="#e0effb" stroke="#17587d" stroke-width="0.8"/>
+<text x="238.0" y="116.0" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">Save targets by ID and compute two masks [N]</text>
+<text x="238.0" y="127.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">K marks correct S0 predictions. R marks S0 errors where A and F both predict y.</text>
+<text x="6" y="156" font-size="10.3" fill="#106d6a" text-anchor="start" font-weight="700">2    Train the six-block student S</text>
+<text x="474" y="156" font-size="8.7" fill="#476376" text-anchor="end" font-weight="400">Initialize from S0 at step 1,000</text>
+<rect x="6" y="166" width="93" height="33" rx="4" fill="#e0effb" stroke="#17587d" stroke-width="0.8"/>
+<text x="52.5" y="180.5" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">Same inputs</text>
+<text x="52.5" y="191.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">IDs, mask [N, L]</text>
+<polyline points="99,182 111,182" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="107.48966975243852,183.91770215441682 111,182 107.48966975243852,180.08229784558318" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="111" y="166" width="91" height="33" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="156.5" y="180.5" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">Encoder</text>
+<text x="156.5" y="191.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">First token h</text>
+<polyline points="202,182 216,182" fill="none" stroke="#106d6a" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="212.48966975243852,183.91770215441682 216,182 212.48966975243852,180.08229784558318" fill="none" stroke="#106d6a" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="216" y="166" width="111" height="33" rx="4" fill="#eee7fa" stroke="#624688" stroke-width="0.8"/>
+<text x="271.5" y="180.5" font-size="9.25" fill="#624688" text-anchor="middle" font-weight="700">Classifier</text>
+<text x="271.5" y="191.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">768 to 3</text>
+<polyline points="327,182 339,182" fill="none" stroke="#624688" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="335.4896697524385,183.91770215441682 339,182 335.4896697524385,180.08229784558318" fill="none" stroke="#624688" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="339" y="166" width="135" height="33" rx="4" fill="#eee7fa" stroke="#624688" stroke-width="0.8"/>
+<text x="406.5" y="180.5" font-size="9.25" fill="#624688" text-anchor="middle" font-weight="700">Class scores z</text>
+<text x="406.5" y="191.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">[N, 3]</text>
+<polyline points="156,199 156,209 97,209 97,218" fill="none" stroke="#106d6a" stroke-width="1.15" stroke-dasharray="none"/>
+<polyline points="95.08229784558318,214.48966975243852 97,218 98.91770215441682,214.48966975243852" fill="none" stroke="#106d6a" stroke-width="1.15" stroke-dasharray="none"/>
+<polyline points="407,199 407,209 332,209 332,218" fill="none" stroke="#624688" stroke-width="1.15" stroke-dasharray="none"/>
+<polyline points="330.0822978455832,214.48966975243852 332,218 333.9177021544168,214.48966975243852" fill="none" stroke="#624688" stroke-width="1.15" stroke-dasharray="none"/>
+<rect x="6" y="218" width="181" height="22" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="96.5" y="232.2" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">h of S   [N, 768]</text>
+<rect x="198" y="218" width="276" height="22" rx="4" fill="#eee7fa" stroke="#624688" stroke-width="0.8"/>
+<text x="336.0" y="232.2" font-size="9.25" fill="#624688" text-anchor="middle" font-weight="700">z of S   [N, 3]</text>
+<rect x="30" y="260" width="60" height="35" rx="4" fill="#e0effb" stroke="#17587d" stroke-width="0.8"/>
+<text x="60.0" y="275.5" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">S0 vector</text>
+<text x="60.0" y="286.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">h0 [N, 768]</text>
+<polyline points="17,240 17,312" fill="none" stroke="#106d6a" stroke-width="1.25" stroke-dasharray="none"/>
+<polyline points="15.082297845583188,308.4896697524385 17,312 18.917702154416812,308.4896697524385" fill="none" stroke="#106d6a" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="27" y="253" font-size="8.3" fill="#106d6a" text-anchor="middle" font-weight="700">h</text>
+<polyline points="62,295 62,312" fill="none" stroke="#17587d" stroke-width="1.05" stroke-dasharray="none"/>
+<polyline points="60.082297845583184,308.4896697524385 62,312 63.91770215441681,308.4896697524385" fill="none" stroke="#17587d" stroke-width="1.05" stroke-dasharray="none"/>
+<rect x="6" y="312" width="84" height="45" rx="4" fill="#ffead9" stroke="#875020" stroke-width="0.8"/>
+<text x="48" y="324" font-size="9.8" fill="#875020" text-anchor="middle" font-weight="700">Guard</text>
+<text x="48" y="337" font-size="8.15" fill="#152c40" text-anchor="middle" font-weight="400">Cosine distance</text>
+<text x="48" y="349" font-size="8.1" fill="#152c40" text-anchor="middle" font-weight="400">K only</text>
+<polyline points="48,357 48,382" fill="none" stroke="#875020" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="46.082297845583184,378.4896697524385 48,382 49.91770215441681,378.4896697524385" fill="none" stroke="#875020" stroke-width="0.9" stroke-dasharray="none"/>
+<text x="54" y="371" font-size="8" fill="#875020" text-anchor="start" font-weight="700">0.25 × wK</text>
+<rect x="126" y="260" width="60" height="35" rx="4" fill="#e0effb" stroke="#17587d" stroke-width="0.8"/>
+<text x="156.0" y="275.5" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">A vector</text>
+<text x="156.0" y="286.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">hA [N, 768]</text>
+<polyline points="113,240 113,312" fill="none" stroke="#106d6a" stroke-width="1.25" stroke-dasharray="none"/>
+<polyline points="111.08229784558318,308.4896697524385 113,312 114.91770215441682,308.4896697524385" fill="none" stroke="#106d6a" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="123" y="253" font-size="8.3" fill="#106d6a" text-anchor="middle" font-weight="700">h</text>
+<polyline points="158,295 158,312" fill="none" stroke="#17587d" stroke-width="1.05" stroke-dasharray="none"/>
+<polyline points="156.08229784558318,308.4896697524385 158,312 159.91770215441682,308.4896697524385" fill="none" stroke="#17587d" stroke-width="1.05" stroke-dasharray="none"/>
+<rect x="102" y="312" width="84" height="45" rx="4" fill="#ffead9" stroke="#875020" stroke-width="0.8"/>
+<text x="144" y="324" font-size="9.8" fill="#875020" text-anchor="middle" font-weight="700">Repair</text>
+<text x="144" y="337" font-size="8.15" fill="#152c40" text-anchor="middle" font-weight="400">Cosine distance</text>
+<text x="144" y="349" font-size="8.1" fill="#152c40" text-anchor="middle" font-weight="400">R only</text>
+<polyline points="144,357 144,382" fill="none" stroke="#875020" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="142.08229784558318,378.4896697524385 144,382 145.91770215441682,378.4896697524385" fill="none" stroke="#875020" stroke-width="0.9" stroke-dasharray="none"/>
+<text x="150" y="371" font-size="8" fill="#875020" text-anchor="start" font-weight="700">0.50 × wR</text>
+<rect x="222" y="260" width="60" height="35" rx="4" fill="#e0effb" stroke="#17587d" stroke-width="0.8"/>
+<text x="252.0" y="275.5" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">True label</text>
+<text x="252.0" y="286.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">y [N]</text>
+<polyline points="209,240 209,312" fill="none" stroke="#624688" stroke-width="1.25" stroke-dasharray="none"/>
+<polyline points="207.08229784558318,308.4896697524385 209,312 210.91770215441682,308.4896697524385" fill="none" stroke="#624688" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="219" y="253" font-size="8.3" fill="#624688" text-anchor="middle" font-weight="700">z</text>
+<polyline points="254,295 254,312" fill="none" stroke="#17587d" stroke-width="1.05" stroke-dasharray="none"/>
+<polyline points="252.08229784558318,308.4896697524385 254,312 255.91770215441682,308.4896697524385" fill="none" stroke="#17587d" stroke-width="1.05" stroke-dasharray="none"/>
+<rect x="198" y="312" width="84" height="45" rx="4" fill="#ffead9" stroke="#875020" stroke-width="0.8"/>
+<text x="240" y="324" font-size="9.8" fill="#875020" text-anchor="middle" font-weight="700">CE</text>
+<text x="240" y="337" font-size="8.15" fill="#152c40" text-anchor="middle" font-weight="400">Cross-entropy</text>
+<text x="240" y="349" font-size="8.1" fill="#152c40" text-anchor="middle" font-weight="400">Every pair</text>
+<polyline points="240,357 240,382" fill="none" stroke="#875020" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="238.08229784558318,378.4896697524385 240,382 241.91770215441682,378.4896697524385" fill="none" stroke="#875020" stroke-width="0.9" stroke-dasharray="none"/>
+<text x="246" y="371" font-size="8" fill="#875020" text-anchor="start" font-weight="700">1.00</text>
+<rect x="318" y="260" width="60" height="35" rx="4" fill="#e0effb" stroke="#17587d" stroke-width="0.8"/>
+<text x="348.0" y="275.5" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">F at T = 2</text>
+<text x="348.0" y="286.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">pF [N, 3]</text>
+<polyline points="305,240 305,312" fill="none" stroke="#624688" stroke-width="1.25" stroke-dasharray="none"/>
+<polyline points="303.0822978455832,308.4896697524385 305,312 306.9177021544168,308.4896697524385" fill="none" stroke="#624688" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="338" y="253" font-size="8.3" fill="#624688" text-anchor="middle" font-weight="700">pS [N, 3]</text>
+<polyline points="350,295 350,312" fill="none" stroke="#17587d" stroke-width="1.05" stroke-dasharray="none"/>
+<polyline points="348.0822978455832,308.4896697524385 350,312 351.9177021544168,308.4896697524385" fill="none" stroke="#17587d" stroke-width="1.05" stroke-dasharray="none"/>
+<rect x="294" y="312" width="84" height="45" rx="4" fill="#ffead9" stroke="#875020" stroke-width="0.8"/>
+<text x="336" y="324" font-size="9.8" fill="#875020" text-anchor="middle" font-weight="700">Soft KD</text>
+<text x="336" y="337" font-size="8.15" fill="#152c40" text-anchor="middle" font-weight="400">KL from F to S</text>
+<text x="336" y="349" font-size="8.1" fill="#152c40" text-anchor="middle" font-weight="400">Every pair</text>
+<polyline points="336,357 336,382" fill="none" stroke="#875020" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="334.0822978455832,378.4896697524385 336,382 337.9177021544168,378.4896697524385" fill="none" stroke="#875020" stroke-width="0.9" stroke-dasharray="none"/>
+<text x="342" y="371" font-size="8" fill="#875020" text-anchor="start" font-weight="700">0.50 × T²</text>
+<rect x="414" y="260" width="60" height="35" rx="4" fill="#e0effb" stroke="#17587d" stroke-width="0.8"/>
+<text x="444.0" y="275.5" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">A gap</text>
+<text x="444.0" y="286.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">or mean [N]</text>
+<polyline points="401,240 401,312" fill="none" stroke="#624688" stroke-width="1.25" stroke-dasharray="none"/>
+<polyline points="399.0822978455832,308.4896697524385 401,312 402.9177021544168,308.4896697524385" fill="none" stroke="#624688" stroke-width="1.25" stroke-dasharray="none"/>
+<text x="434" y="253" font-size="8.3" fill="#624688" text-anchor="middle" font-weight="700">Gap [N]</text>
+<polyline points="446,295 446,312" fill="none" stroke="#17587d" stroke-width="1.05" stroke-dasharray="none"/>
+<polyline points="444.0822978455832,308.4896697524385 446,312 447.9177021544168,308.4896697524385" fill="none" stroke="#17587d" stroke-width="1.05" stroke-dasharray="none"/>
+<rect x="390" y="312" width="84" height="45" rx="4" fill="#f3f4f6" stroke="#616b78" stroke-width="0.8"/>
+<text x="432" y="324" font-size="9.8" fill="#616b78" text-anchor="middle" font-weight="700">Gap loss*</text>
+<text x="432" y="337" font-size="8.15" fill="#152c40" text-anchor="middle" font-weight="400">Squared shortfall</text>
+<text x="432" y="349" font-size="8.1" fill="#152c40" text-anchor="middle" font-weight="400">R only</text>
+<polyline points="432,357 432,382" fill="none" stroke="#616b78" stroke-width="0.9" stroke-dasharray="3 2"/>
+<polyline points="430.0822978455832,378.4896697524385 432,382 433.9177021544168,378.4896697524385" fill="none" stroke="#616b78" stroke-width="0.9" stroke-dasharray="none"/>
+<text x="438" y="371" font-size="8" fill="#616b78" text-anchor="start" font-weight="700">0.50 × wR</text>
+<rect x="6" y="382" width="468" height="31" rx="4" fill="#ffead9" stroke="#9b5020" stroke-width="0.8"/>
+<text x="240.0" y="395.5" font-size="9.25" fill="#9b5020" text-anchor="middle" font-weight="700">Sum the active terms for each pair [N]</text>
+<text x="240.0" y="406.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Continued KD = CE + Soft KD.     Repair + Guard adds both feature terms.</text>
+<polyline points="240,413 240,423" fill="none" stroke="#9b5020" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="238.08229784558318,419.4896697524385 240,423 241.91770215441682,419.4896697524385" fill="none" stroke="#9b5020" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="6" y="423" width="468" height="23" rx="4" fill="#ffffff" stroke="#9b5020" stroke-width="0.8"/>
+<text x="240.0" y="437.7" font-size="9.25" fill="#9b5020" text-anchor="middle" font-weight="700">Average over N pairs to obtain one scalar loss</text>
+<polyline points="74,446 74,456" fill="none" stroke="#9b5020" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="72.08229784558318,452.4896697524385 74,456 75.91770215441682,452.4896697524385" fill="none" stroke="#9b5020" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="6" y="456" width="135" height="29" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="73.5" y="468.5" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">Backpropagation</text>
+<text x="73.5" y="479.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Student gradients</text>
+<rect x="157" y="456" width="166" height="29" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="240.0" y="468.5" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">Accumulate 8 microbatches</text>
+<text x="240.0" y="479.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">4 pairs each, 32 draws per update</text>
+<rect x="339" y="456" width="135" height="29" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="406.5" y="468.5" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">AdamW updates S</text>
+<text x="406.5" y="479.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">250 additional steps</text>
+<polyline points="141,470 157,470" fill="none" stroke="#106d6a" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="153.48966975243852,471.9177021544168 157,470 153.48966975243852,468.0822978455832" fill="none" stroke="#106d6a" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="323,470 339,470" fill="none" stroke="#106d6a" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="335.4896697524385,471.9177021544168 339,470 335.4896697524385,468.0822978455832" fill="none" stroke="#106d6a" stroke-width="0.9" stroke-dasharray="none"/>
+</svg>

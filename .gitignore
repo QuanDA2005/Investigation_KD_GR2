@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv*/
+.env*
+*.zip
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+models/
+studies/
+runs/
+data/
+checkpoints/

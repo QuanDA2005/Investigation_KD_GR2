@@ -1,0 +1,41 @@
+﻿spec,subgroup,n0,n1,8_kd0,8_kd1,6_kd0,6_kd1,6_gated_kd0,6_gated_kd1,8_ce0,8_ce1,6_ce0,6_ce1,contrast
+no never nobody nothing,all,573,119,82.897,93.277,65.387,92.717,65.561,92.717,83.13,92.997,63.176,93.277,16.95
+no never nobody nothing,P0,538,116,83.519,93.103,65.737,92.529,65.861,92.529,83.457,92.816,63.259,93.103,17.207
+no never nobody nothing,P1,35,3,73.333,100.0,60.0,100.0,60.952,100.0,78.095,100.0,61.905,100.0,13.333
+no never nobody nothing,telephone,116,28,77.586,91.667,58.333,91.667,58.621,91.667,78.736,90.476,56.609,89.286,19.253
+no never nobody nothing,fiction,112,18,85.714,87.037,65.179,90.741,65.476,92.593,84.821,88.889,61.905,92.593,24.239
+no never nobody nothing,travel,109,23,85.933,97.101,70.948,92.754,70.948,92.754,85.321,97.101,68.196,92.754,10.637
+no never nobody nothing,slate,112,28,75.298,90.476,59.226,89.286,59.226,88.095,77.381,89.286,58.333,92.857,14.881
+no never nobody nothing,government,124,22,89.516,100.0,72.849,100.0,73.118,100.0,88.978,100.0,70.43,100.0,16.667
+not,all,537,155,82.868,90.968,66.17,83.656,66.17,84.301,83.302,90.108,64.494,81.72,9.386
+not,P0,449,140,82.999,94.048,67.409,87.143,67.632,87.857,83.37,93.095,65.627,85.238,8.685
+not,P1,88,15,82.197,62.222,59.848,51.111,58.712,51.111,82.955,62.222,58.712,48.889,11.237
+not,telephone,109,35,77.982,87.619,59.327,81.905,59.021,83.81,78.899,87.619,57.187,80.952,12.94
+not,fiction,103,27,84.142,92.593,67.314,74.074,67.961,74.074,83.495,92.593,65.372,69.136,-1.69
+not,travel,104,28,86.218,94.048,70.513,90.476,70.513,90.476,86.218,91.667,67.949,89.286,12.134
+not,slate,112,28,75.0,91.667,59.821,86.905,59.226,88.095,77.381,89.286,60.417,84.524,10.417
+not,government,109,37,91.437,90.09,74.312,84.685,74.618,84.685,90.826,90.09,71.865,83.784,11.72
+no not never,all,433,259,80.446,91.763,59.507,87.773,59.507,88.16,81.062,91.12,57.198,87.001,16.949
+no not never,P0,335,228,79.801,94.444,60.0,90.497,60.199,90.789,80.199,93.713,57.313,89.62,15.854
+no not never,P1,98,31,82.653,72.043,57.823,67.742,57.143,68.817,84.014,72.043,56.803,67.742,20.529
+no not never,telephone,84,60,74.206,88.889,49.603,86.111,49.206,87.222,75.794,88.333,47.222,85.0,21.825
+no not never,fiction,88,42,84.091,89.683,63.636,79.365,64.015,80.159,82.955,90.476,60.985,76.984,10.137
+no not never,travel,85,47,83.137,96.454,64.706,92.908,64.706,92.908,83.137,95.035,61.569,92.199,14.885
+no not never,slate,88,52,71.212,90.385,51.136,89.103,50.758,89.103,74.621,88.462,50.758,89.744,18.794
+no not never,government,88,58,89.394,93.678,68.182,90.23,68.561,90.23,88.636,93.678,65.152,89.655,17.764
+no not never neither nobody nothing nowhere none nor without,all,415,277,80.0,91.697,58.233,87.846,58.233,88.207,80.643,91.095,55.904,87.004,17.916
+no not never neither nobody nothing nowhere none nor without,P0,310,243,79.57,94.102,58.387,90.261,58.71,90.535,79.892,93.416,55.699,89.438,17.342
+no not never neither nobody nothing nowhere none nor without,P1,105,34,81.27,74.51,57.778,70.588,56.825,71.569,82.857,74.51,56.508,69.608,19.57
+no not never neither nobody nothing nowhere none nor without,telephone,83,61,73.896,89.071,48.996,86.339,48.594,87.432,75.502,88.525,46.988,84.699,22.167
+no not never neither nobody nothing nowhere none nor without,fiction,82,48,82.927,90.972,60.976,81.944,61.382,82.639,81.707,91.667,58.13,79.861,12.923
+no not never neither nobody nothing nowhere none nor without,travel,79,53,82.7,95.597,63.291,91.824,63.291,91.824,82.7,94.34,59.916,91.195,15.636
+no not never neither nobody nothing nowhere none nor without,slate,84,56,71.032,89.286,50.0,88.095,49.603,88.095,74.603,87.5,49.603,88.69,19.841
+no not never neither nobody nothing nowhere none nor without,government,87,59,89.272,93.785,67.816,90.395,68.199,90.395,88.506,93.785,64.751,89.831,18.066
+no not never neither nobody nothing nowhere none nor without hardly seldom rarely cannot unable lack lacks absent,all,411,281,79.886,91.696,57.989,87.782,57.989,88.138,80.535,91.103,55.718,86.833,17.983
+no not never neither nobody nothing nowhere none nor without hardly seldom rarely cannot unable lack lacks absent,P0,305,244,79.344,93.989,58.142,90.027,58.47,90.301,79.672,93.306,55.519,89.071,17.24
+no not never neither nobody nothing nowhere none nor without hardly seldom rarely cannot unable lack lacks absent,P1,106,37,81.447,76.577,57.547,72.973,56.604,73.874,83.019,76.577,56.289,72.072,20.296
+no not never neither nobody nothing nowhere none nor without hardly seldom rarely cannot unable lack lacks absent,telephone,83,61,73.896,89.071,48.996,86.339,48.594,87.432,75.502,88.525,46.988,84.699,22.167
+no not never neither nobody nothing nowhere none nor without hardly seldom rarely cannot unable lack lacks absent,fiction,81,49,82.716,91.156,60.494,82.313,60.905,82.993,81.481,91.837,57.613,80.272,13.379
+no not never neither nobody nothing nowhere none nor without hardly seldom rarely cannot unable lack lacks absent,travel,79,53,82.7,95.597,63.291,91.824,63.291,91.824,82.7,94.34,59.916,91.195,15.636
+no not never neither nobody nothing nowhere none nor without hardly seldom rarely cannot unable lack lacks absent,slate,82,58,70.732,89.08,49.593,87.356,49.187,87.356,74.39,87.356,49.593,87.356,19.414
+no not never neither nobody nothing nowhere none nor without hardly seldom rarely cannot unable lack lacks absent,government,86,60,89.147,93.889,67.442,90.556,67.829,90.556,88.372,93.889,64.341,90.0,18.372

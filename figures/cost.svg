@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="495" viewBox="0 0 480 165" font-family="Arial, sans-serif"><rect width="480" height="165" fill="#fff"/>
+<text x="0" y="10" fill="#1a1a1a" text-anchor="start" font-size="10.7" font-weight="700">Change in correct decisions</text>
+<text x="480" y="10" fill="#1a1a1a" text-anchor="end" font-size="10.2" font-weight="400">Pair minus Repair + Guard</text>
+<text x="0" y="38" fill="#1a1a1a" text-anchor="start" font-size="10.4" font-weight="400">Targeted errors (R)</text>
+<rect x="349" y="25" width="37.82" height="18" rx="0" fill="#575757" stroke="none" stroke-width="0.75"/>
+<text x="392.82" y="38" fill="#1a1a1a" text-anchor="start" font-size="10.5" font-weight="700">+61</text>
+<text x="0" y="72" fill="#1a1a1a" text-anchor="start" font-size="10.4" font-weight="400">Other errors</text>
+<rect x="349" y="59" width="50.839999999999996" height="18" rx="0" fill="#575757" stroke="none" stroke-width="0.75"/>
+<text x="405.84" y="72" fill="#1a1a1a" text-anchor="start" font-size="10.5" font-weight="700">+82</text>
+<text x="0" y="106" fill="#1a1a1a" text-anchor="start" font-size="10.4" font-weight="400">Previously correct (K)</text>
+<rect x="180.98" y="93" width="168.02" height="18" rx="0" fill="#878787" stroke="none" stroke-width="0.75"/>
+<text x="174.98" y="106" fill="#1a1a1a" text-anchor="end" font-size="10.5" font-weight="700">-271</text>
+<line x1="0" y1="119" x2="480" y2="119" stroke="#b2b2b2" stroke-width="0.6"/>
+<text x="0" y="140" fill="#1a1a1a" text-anchor="start" font-size="10.4" font-weight="700">Net change</text>
+<rect x="269.64" y="127" width="79.36" height="18" rx="0" fill="#333333" stroke="none" stroke-width="0.6"/>
+<text x="263.64" y="140" fill="#1a1a1a" text-anchor="end" font-size="10.5" font-weight="700">-128</text>
+<line x1="349" y1="18" x2="349" y2="154" stroke="#424242" stroke-width="0.7"/>
+<text x="349" y="164" fill="#1a1a1a" text-anchor="middle" font-size="9" font-weight="400">0</text>
+</svg>

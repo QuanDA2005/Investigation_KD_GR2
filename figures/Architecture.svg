@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1470" viewBox="0 0 480 490" font-family="Arial, sans-serif">
+<rect x="0" y="0" width="480" height="490" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0.1"/>
+<rect x="1" y="1" width="478" height="125" rx="6" fill="#f4f8fc" stroke="#abc2d5" stroke-width="0.8"/>
+<text x="10" y="16" font-size="10.3" fill="#17587d" text-anchor="start" font-weight="700">1    Six-block student at inference</text>
+<text x="469" y="16" font-size="8.75" fill="#476376" text-anchor="end" font-weight="400">N = pairs in a batch     L = padded length</text>
+<rect x="9" y="30" width="96" height="35" rx="4" fill="#ffffff" stroke="#476376" stroke-width="0.8"/>
+<text x="57.0" y="45.5" font-size="9.25" fill="#476376" text-anchor="middle" font-weight="700">Sentence pair</text>
+<text x="57.0" y="56.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">N pairs of texts</text>
+<rect x="119" y="30" width="90" height="35" rx="4" fill="#e0effb" stroke="#17587d" stroke-width="0.8"/>
+<text x="164.0" y="45.5" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">Tokenizer</text>
+<text x="164.0" y="56.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Two N × L arrays</text>
+<rect x="223" y="30" width="85" height="35" rx="4" fill="#e0effb" stroke="#17587d" stroke-width="0.8"/>
+<text x="265.5" y="45.5" font-size="9.25" fill="#17587d" text-anchor="middle" font-weight="700">Embeddings</text>
+<text x="265.5" y="56.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">N × L × 768</text>
+<rect x="322" y="30" width="149" height="35" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="396.5" y="45.5" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">6 encoder blocks (panel 2)</text>
+<text x="396.5" y="56.5" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">N × L × 768 after each</text>
+<polyline points="105,47 119,47" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="115.48966975243852,48.917702154416816 119,47 115.48966975243852,45.082297845583184" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="209,47 223,47" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="219.48966975243852,48.917702154416816 223,47 219.48966975243852,45.082297845583184" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="308,47 322,47" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="318.4896697524385,48.917702154416816 322,47 318.4896697524385,45.082297845583184" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="396,65 396,82" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="394.0822978455832,78.48966975243852 396,82 397.9177021544168,78.48966975243852" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="322" y="82" width="149" height="34" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="396.5" y="97.0" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">Last states H</text>
+<text x="396.5" y="108.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">N × L × 768</text>
+<rect x="194" y="82" width="112" height="34" rx="4" fill="#eee7fa" stroke="#624688" stroke-width="0.8"/>
+<text x="250.0" y="97.0" font-size="9.25" fill="#624688" text-anchor="middle" font-weight="700">Classifier (panel 3)</text>
+<text x="250.0" y="108.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">N × 3 logits z</text>
+<rect x="88" y="82" width="90" height="34" rx="4" fill="#ffffff" stroke="#476376" stroke-width="0.8"/>
+<text x="133.0" y="97.0" font-size="9.25" fill="#476376" text-anchor="middle" font-weight="700">Argmax</text>
+<text x="133.0" y="108.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">N labels</text>
+<polyline points="322,99 306,99" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="309.5103302475615,97.08229784558318 306,99 309.5103302475615,100.91770215441682" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="194,99 178,99" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="181.51033024756148,97.08229784558318 178,99 181.51033024756148,100.91770215441682" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<text x="10" y="92" font-size="9.2" fill="#17587d" text-anchor="start" font-weight="700">Output</text>
+<text x="10" y="106" font-size="8.5" fill="#476376" text-anchor="start" font-weight="400">One per pair</text>
+<rect x="1" y="135" width="270" height="326" rx="7" fill="#f1fbf9" stroke="#93bfb7" stroke-width="0.8"/>
+<rect x="278" y="135" width="201" height="326" rx="7" fill="#faf7fd" stroke="#c3b4d6" stroke-width="0.8"/>
+<text x="10" y="151" font-size="10.3" fill="#106d6a" text-anchor="start" font-weight="700">2    Inside one encoder block</text>
+<text x="286" y="151" font-size="10.3" fill="#624688" text-anchor="start" font-weight="700">3    Classification head</text>
+<text x="136" y="167" font-size="9" fill="#152c40" text-anchor="middle" font-weight="700">Input X   [N, L, 768]</text>
+<text x="378" y="167" font-size="9" fill="#152c40" text-anchor="middle" font-weight="700">Last states H   [N, L, 768]</text>
+<polyline points="136,169 136,179" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="134.08229784558318,175.48966975243852 136,179 137.91770215441682,175.48966975243852" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="34" y="179" width="204" height="30" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="136.0" y="192.0" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">Project queries, keys and values</text>
+<text x="136.0" y="203.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Each [N, 12, L, 64]</text>
+<polyline points="136,209 136,219" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="134.08229784558318,215.48966975243852 136,219 137.91770215441682,215.48966975243852" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="34" y="219" width="204" height="30" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="136.0" y="232.0" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">Attention with padding mask</text>
+<text x="136.0" y="243.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Attention weights [N, 12, L, L]</text>
+<polyline points="136,249 136,259" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="134.08229784558318,255.48966975243852 136,259 137.91770215441682,255.48966975243852" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="34" y="259" width="204" height="30" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="136.0" y="272.0" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">Join weighted values, project, apply dropout</text>
+<text x="136.0" y="283.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Output U   [N, L, 768]</text>
+<polyline points="136,289 136,299" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="134.08229784558318,295.4896697524385 136,299 137.91770215441682,295.4896697524385" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="34" y="299" width="204" height="30" rx="4" fill="#ffffff" stroke="#106d6a" stroke-width="0.8"/>
+<text x="136.0" y="312.0" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">LayerNorm 1 on X + U</text>
+<text x="136.0" y="323.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Output Y   [N, L, 768]</text>
+<polyline points="136,329 136,339" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="134.08229784558318,335.4896697524385 136,339 137.91770215441682,335.4896697524385" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="34" y="339" width="204" height="30" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="136.0" y="352.0" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">Dense layer and GELU</text>
+<text x="136.0" y="363.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">[N, L, 3072]</text>
+<polyline points="136,369 136,379" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="134.08229784558318,375.4896697524385 136,379 137.91770215441682,375.4896697524385" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="34" y="379" width="204" height="30" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="136.0" y="392.0" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">Dense layer and dropout</text>
+<text x="136.0" y="403.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Output V   [N, L, 768]</text>
+<polyline points="136,409 136,419" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="134.08229784558318,415.4896697524385 136,419 137.91770215441682,415.4896697524385" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="34" y="419" width="204" height="30" rx="4" fill="#ffffff" stroke="#106d6a" stroke-width="0.8"/>
+<text x="136.0" y="432.0" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">LayerNorm 2 on Y + V</text>
+<text x="136.0" y="443.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Output H   [N, L, 768]</text>
+<polyline points="136,174 16,174 16,314 34,314" fill="none" stroke="#106d6a" stroke-width="1.2" stroke-dasharray="none"/>
+<polyline points="30.48966975243851,315.9177021544168 34,314 30.48966975243851,312.0822978455832" fill="none" stroke="#106d6a" stroke-width="1.2" stroke-dasharray="none"/>
+<polyline points="136,334 255,334 255,434 238,434" fill="none" stroke="#106d6a" stroke-width="1.2" stroke-dasharray="none"/>
+<polyline points="241.51033024756148,432.0822978455832 238,434 241.51033024756148,435.9177021544168" fill="none" stroke="#106d6a" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="13" y="250" font-size="9.5" fill="#106d6a" text-anchor="end" font-weight="700">X</text>
+<text x="256" y="388" font-size="9.5" fill="#106d6a" text-anchor="start" font-weight="700">Y</text>
+<polyline points="378,169 378,179" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="376.0822978455832,175.48966975243852 378,179 379.9177021544168,175.48966975243852" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="288" y="179" width="181" height="30" rx="4" fill="#d7f3ed" stroke="#106d6a" stroke-width="0.8"/>
+<text x="378.5" y="192.0" font-size="9.25" fill="#106d6a" text-anchor="middle" font-weight="700">Take the first token h</text>
+<text x="378.5" y="203.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">[N, 768]</text>
+<polyline points="378,209 378,219" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="376.0822978455832,215.48966975243852 378,219 379.9177021544168,215.48966975243852" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="288" y="219" width="181" height="30" rx="4" fill="#eee7fa" stroke="#624688" stroke-width="0.8"/>
+<text x="378.5" y="232.0" font-size="9.25" fill="#624688" text-anchor="middle" font-weight="700">Dropout</text>
+<text x="378.5" y="243.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">[N, 768]</text>
+<polyline points="378,249 378,259" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="376.0822978455832,255.48966975243852 378,259 379.9177021544168,255.48966975243852" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="288" y="259" width="181" height="30" rx="4" fill="#eee7fa" stroke="#624688" stroke-width="0.8"/>
+<text x="378.5" y="272.0" font-size="9.25" fill="#624688" text-anchor="middle" font-weight="700">Dense layer   768 to 768</text>
+<text x="378.5" y="283.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">[N, 768]</text>
+<polyline points="378,289 378,299" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="376.0822978455832,295.4896697524385 378,299 379.9177021544168,295.4896697524385" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="288" y="299" width="181" height="30" rx="4" fill="#eee7fa" stroke="#624688" stroke-width="0.8"/>
+<text x="378.5" y="312.0" font-size="9.25" fill="#624688" text-anchor="middle" font-weight="700">tanh</text>
+<text x="378.5" y="323.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">[N, 768]</text>
+<polyline points="378,329 378,339" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="376.0822978455832,335.4896697524385 378,339 379.9177021544168,335.4896697524385" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="288" y="339" width="181" height="30" rx="4" fill="#eee7fa" stroke="#624688" stroke-width="0.8"/>
+<text x="378.5" y="352.0" font-size="9.25" fill="#624688" text-anchor="middle" font-weight="700">Dropout</text>
+<text x="378.5" y="363.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">[N, 768]</text>
+<polyline points="378,369 378,379" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="376.0822978455832,375.4896697524385 378,379 379.9177021544168,375.4896697524385" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="288" y="379" width="181" height="30" rx="4" fill="#eee7fa" stroke="#624688" stroke-width="0.8"/>
+<text x="378.5" y="392.0" font-size="9.25" fill="#624688" text-anchor="middle" font-weight="700">Output layer   768 to 3</text>
+<text x="378.5" y="403.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Logits z   [N, 3]</text>
+<polyline points="378,409 378,419" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<polyline points="376.0822978455832,415.4896697524385 378,419 379.9177021544168,415.4896697524385" fill="none" stroke="#152c40" stroke-width="0.9" stroke-dasharray="none"/>
+<rect x="288" y="419" width="181" height="30" rx="4" fill="#ffffff" stroke="#476376" stroke-width="0.8"/>
+<text x="378.5" y="432.0" font-size="9.25" fill="#476376" text-anchor="middle" font-weight="700">Highest logit per pair</text>
+<text x="378.5" y="443.0" font-size="8.2" fill="#152c40" text-anchor="middle" font-weight="400">Predicted labels   [N]</text>
+<text x="240" y="478" font-size="9.5" fill="#152c40" text-anchor="middle" font-weight="400">The side paths carry the inputs of the two sublayers. Dropout is off at inference.</text>
+</svg>

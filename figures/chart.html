@@ -1,0 +1,34 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GR2 • Class recall</title><style>body{font:15px system-ui;background:#edf2f6;color:#162d40;margin:0}main{max-width:1050px;margin:auto;padding:12px}header{display:flex;align-items:center;flex-wrap:wrap;gap:10px}button{padding:9px 14px;border-radius:6px;background:#174966;color:white;cursor:pointer;border:0;font-weight:600}p{margin-right:auto}svg{width:100%;height:auto;display:block;background:white}text{cursor:text}text:hover{fill:#bc4d08}section{box-shadow:0 3px 18px #14243516;padding:20px;background:white} @media print{body,section,main{background:white;box-shadow:none;padding:0}header{display:none}svg{max-height:95vh}}</style><main><header><p>Nhấp đúp vào chữ để sửa. Xuất SVG để giữ bản đã sửa.</p><button id="undo">Hoàn tác</button><button id="vector">Xuất SVG</button><button id="raster">Xuất PNG</button></header><section><svg xmlns="http://www.w3.org/2000/svg" width="1440" height="513" viewBox="0 0 480 171" font-family="Arial, sans-serif"><rect width="480" height="171" fill="#fff"/>
+<text x="0" y="10" fill="#1a1a1a" text-anchor="start" font-size="10.5" font-weight="700">Correct answers by true label</text>
+<rect x="285" y="1" width="9" height="9" rx="0" fill="#3b3b3b" stroke="none" stroke-width="0.75"/>
+<text x="300" y="10" fill="#1a1a1a" text-anchor="start" font-size="9.8" font-weight="400">Repair + Guard</text>
+<rect x="417" y="1" width="9" height="9" rx="0" fill="#adadad" stroke="none" stroke-width="0.75"/>
+<text x="432" y="10" fill="#1a1a1a" text-anchor="start" font-size="9.8" font-weight="400">Pair</text>
+<text x="0" y="45" fill="#1a1a1a" text-anchor="start" font-size="10" font-weight="700">Contradiction</text>
+<rect x="92" y="27" width="239.75129533678756" height="14" rx="0" fill="#3b3b3b" stroke="none" stroke-width="0.75"/>
+<text x="336.75129533678756" y="37.5" fill="#1a1a1a" text-anchor="start" font-size="9.7" font-weight="400">74.92%</text>
+<rect x="92" y="43" width="244.83592400690844" height="14" rx="0" fill="#adadad" stroke="none" stroke-width="0.75"/>
+<text x="341.83592400690844" y="53.5" fill="#1a1a1a" text-anchor="start" font-size="9.7" font-weight="400">76.51%</text>
+<line x1="92" y1="27" x2="92" y2="57" stroke="#666666" stroke-width="0.5"/>
+<text x="0" y="93" fill="#1a1a1a" text-anchor="start" font-size="10" font-weight="700">Entailment</text>
+<rect x="92" y="75" width="261.798729521899" height="14" rx="0" fill="#3b3b3b" stroke="none" stroke-width="0.5"/>
+<text x="358.798729521899" y="85.5" fill="#1a1a1a" text-anchor="start" font-size="9.7" font-weight="400">81.81%</text>
+<rect x="92" y="91" width="268.538950183885" height="14" rx="0" fill="#adadad" stroke="none" stroke-width="0.5"/>
+<text x="365.538950183885" y="101.5" fill="#1a1a1a" text-anchor="start" font-size="9.7" font-weight="400">83.92%</text>
+<line x1="92" y1="75" x2="92" y2="105" stroke="#666666" stroke-width="0.5"/>
+<text x="0" y="141" fill="#1a1a1a" text-anchor="start" font-size="10" font-weight="700">Neutral</text>
+<rect x="92" y="123" width="243.44251766217084" height="14" rx="0" fill="#3b3b3b" stroke="none" stroke-width="0.5"/>
+<text x="340.44251766217087" y="133.5" fill="#1a1a1a" text-anchor="start" font-size="9.7" font-weight="400">76.08%</text>
+<rect x="92" y="139" width="219.08798972382786" height="14" rx="0" fill="#adadad" stroke="none" stroke-width="0.5"/>
+<text x="316.08798972382783" y="149.5" fill="#1a1a1a" text-anchor="start" font-size="9.7" font-weight="400">68.46%</text>
+<line x1="92" y1="123" x2="92" y2="153" stroke="#666666" stroke-width="0.5"/>
+</svg></section></main>
+<script>
+const svg=document.querySelector('svg'),edits=[];
+for(const t of svg.querySelectorAll('text')) t.ondblclick=()=>{let a=prompt('Sửa nhãn',t.textContent);if(a!==null){edits.push([t,t.textContent,t.getAttribute('font-size')]);let w=t.getComputedTextLength();t.textContent=a;let f=t.getComputedTextLength();if(f>w&&w)t.setAttribute('font-size',Number(t.getAttribute('font-size'))*w/f)}};
+document.getElementById('undo').onclick=()=>{if(edits.length){const [t,v,s]=edits.pop();t.textContent=v;t.setAttribute('font-size',s)}};
+function save(data,ext){const a=document.createElement('a');a.download='GR2_chart.'+ext;a.href=URL.createObjectURL(data);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function make(){return new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'})}
+document.getElementById('vector').onclick=()=>save(make(),'svg');
+document.getElementById('raster').onclick=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=2880;c.height=1026;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);c.toBlob(b=>save(b,'png'))};im.src=URL.createObjectURL(make())}
+</script></html>
